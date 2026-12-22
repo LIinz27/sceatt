@@ -1,0 +1,1286 @@
+#!/usr/bin/env node
+/* Uji headless UI Keuangan (M3a): Beranda + kerangka + token, bridge di-mock.
+   Jalankan: NODE_PATH=<playwright> node test-ui.js <folder-aset> [--verbose] */
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+
+const DIR = path.resolve(process.argv[2] || '.');
+const VERBOSE = process.argv.includes('--verbose');
+const INDEX = 'file://' + path.join(DIR, 'index.html');
+
+/* Versi Playwright dan cache browser bisa tidak cocok; pakai headless shell yang benar-benar ada. */
+function cariChrome() {
+  if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
+  const cache = path.join(process.env.HOME || '', '.cache/ms-playwright');
+  if (!fs.existsSync(cache)) return undefined;
+  const kandidat = [];
+  for (const nama of fs.readdirSync(cache)) {
+    if (nama.startsWith('chromium_headless_shell-')) {
+      kandidat.push(path.join(cache, nama, 'chrome-headless-shell-linux64/chrome-headless-shell'));
+    } else if (nama.startsWith('chromium-')) {
+      kandidat.push(path.join(cache, nama, 'chrome-linux/chrome'));
+    }
+  }
+  kandidat.sort().reverse();
+  return kandidat.find((p) => fs.existsSync(p));
+}
+
+let lulus = 0, gagal = 0;
+const pesanGagal = [];
+
+function ok(nama, syarat, detail) {
+  if (syarat) { lulus++; if (VERBOSE) console.log('  LULUS ' + nama); }
+  else { gagal++; pesanGagal.push(nama + (detail ? ' — ' + detail : '')); console.log('  GAGAL ' + nama + (detail ? ' — ' + detail : '')); }
+}
+
+function sama(nama, dapat, harap) {
+  const sen = (x) => (typeof x === 'object' && x !== null ? JSON.stringify(x) : String(x));
+  const a = sen(dapat), b = sen(harap);
+  ok(nama, a === b, 'dapat ' + a + ', harap ' + b);
+}
+
+// ── data contoh ────────────────────────────────────────────────────────────
+const HARGA = { id: 1, diambil_at: '2026-12-18T10:12:00Z', harga_beli: 2293800, harga_buyback: 2155000, sumber: 'UBS Lifestyle', halaman_tanggal: '2026-12-18', url: 'https://ubslifestyle.com' };
+const RINGKASAN = {
+  bulan: '2026-12',
+  total_kekayaan: 58730000,
+  dompet_total: 22095000,
+  saldo: [
+    { akun_id: 1, nama: 'blu', saldo: 12345000 },
+    { akun_id: 2, nama: 'Jago', saldo: 5000000 },
+    { akun_id: 3, nama: 'GoPay', saldo: 550000 },
+    { akun_id: 4, nama: 'Tunai', saldo: 4200000 },
+  ],
+  emas: { gram_mg: 17000, nilai: 36635000, modal: 35270000, selisih: 1365000, persen: 3.87 },
+  bulan_ini: { pemasukan: 12376000, pengeluaran: 4461000, sisa: 7915000 },
+  notif_menunggu: 3,
+  harga: HARGA,
+};
+
+const SKENARIO = {
+  data: RINGKASAN,
+  'notif-0': Object.assign({}, RINGKASAN, { notif_menunggu: 0 }),
+  'tanpa-harga': Object.assign({}, RINGKASAN, {
+    harga: null,
+    total_kekayaan: 22095000,
+    emas: { gram_mg: 17000, nilai: 0, modal: 35270000, selisih: -35270000, persen: null },
+  }),
+  kosong: {
+    bulan: '2026-12', total_kekayaan: 0, dompet_total: 0,
+    saldo: [{ akun_id: 1, nama: 'blu', saldo: 0 }, { akun_id: 2, nama: 'Jago', saldo: 0 }],
+    emas: { gram_mg: 0, nilai: 0, modal: 0, selisih: 0, persen: null },
+    bulan_ini: { pemasukan: 0, pengeluaran: 0, sisa: 0 }, notif_menunggu: 0, harga: null,
+  },
+  error: null, // dibalas amplop error
+};
+
+// ── data contoh Dompet (M3b) ──────────────────────────────────────────────
+const AKUN = [
+  { id: 1, nama: 'blu', saldo_awal: 1000000, urutan: 1, aktif: 1, saldo: 12345000 },
+  { id: 2, nama: 'Jago', saldo_awal: 4000000, urutan: 2, aktif: 1, saldo: 5000000 },
+  { id: 3, nama: 'GoPay', saldo_awal: 500000, urutan: 3, aktif: 1, saldo: 550000 },
+  { id: 4, nama: 'Tunai', saldo_awal: 600000, urutan: 4, aktif: 1, saldo: 4200000 },
+];
+const TX = [
+  { id: 11, jenis: 'keluar', nominal: 45000, kategori: 'Makan', akun_id: 1, akun: 'blu', tanggal: '2026-12-18', catatan: 'QRIS Warung Bu Sri', sumber: 'manual', created_at: '2026-12-18 10:00:00', updated_at: '2026-12-18 10:00:00' },
+  { id: 12, jenis: 'masuk', nominal: 8500000, kategori: 'Gaji', akun_id: 1, akun: 'blu', tanggal: '2026-12-17', catatan: 'Gaji Desember', sumber: 'manual', created_at: '2026-12-17 09:00:00', updated_at: '2026-12-17 09:00:00' },
+  { id: 13, jenis: 'keluar', nominal: 285000, kategori: 'Tagihan', akun_id: 2, akun: 'Jago', tanggal: '2026-12-16', catatan: 'Listrik PLN', sumber: 'manual', created_at: '2026-12-16 08:00:00', updated_at: '2026-12-16 08:00:00' },
+  { id: 14, jenis: 'keluar', nominal: 52000, kategori: 'Transport', akun_id: 3, akun: 'GoPay', tanggal: '2026-11-30', catatan: 'Gojek ke kantor', sumber: 'manual', created_at: '2026-11-30 07:00:00', updated_at: '2026-11-30 07:00:00' },
+];
+const DOMPET_DATA = Object.assign({}, RINGKASAN, { akun: AKUN, tx: TX });
+
+// ── data contoh M3c: Emas, Notifikasi, Pengaturan ────────────────────────
+const EMAS = [
+  { id: 1, gram_mg: 5000, harga_per_gram: 2293800, modal_total: 11469000, tanggal_beli: '2026-12-01', catatan: 'Antam 5 g' },
+  { id: 2, gram_mg: 12000, harga_per_gram: 1983416, modal_total: 23801000, tanggal_beli: '2026-11-10', catatan: null },
+];
+const USULAN = [
+  { id: 7, package: 'com.bca.blu', app: 'blu', judul: 'Mutasi', teks_mentah: 'Transfer masuk Rp250.000 dari BUDI', arah: 'masuk', nominal: 250000, akun_id: 1, kategori: 'Transfer', merchant: 'BUDI', waktu_notif: '2026-12-18 09:00:00', tanggal_usulan: '2026-12-18', status: 'menunggu', transaksi_id: null, decided_at: null },
+  { id: 8, package: 'com.gojek.gopay', app: 'GoPay', judul: 'Pembayaran', teks_mentah: 'Pembayaran Rp45.000 di WARUNG BU SRI', arah: 'keluar', nominal: 45000, akun_id: 3, kategori: 'Makan', merchant: 'WARUNG BU SRI', waktu_notif: '2026-12-18 12:30:00', tanggal_usulan: '2026-12-18', status: 'menunggu', transaksi_id: null, decided_at: null },
+  { id: 9, package: 'com.jago.digitalBanking', app: 'Jago', judul: 'Mutasi', teks_mentah: 'Kredit Rp8.500.000 GAJI DESEMBER', arah: 'masuk', nominal: 8500000, akun_id: 2, kategori: 'Gaji', merchant: 'GAJI DESEMBER', waktu_notif: '2026-12-17 08:00:00', tanggal_usulan: '2026-12-17', status: 'dicatat', transaksi_id: 12, decided_at: '2026-12-17 08:05:00' },
+  { id: 10, package: 'com.gojek.gopay', app: 'GoPay', judul: 'Pembayaran', teks_mentah: 'Pembayaran Rp20.000', arah: 'keluar', nominal: 20000, akun_id: 3, kategori: 'Lainnya', merchant: null, waktu_notif: '2026-12-16 19:00:00', tanggal_usulan: '2026-12-16', status: 'diabaikan', transaksi_id: null, decided_at: '2026-12-16 19:10:00' },
+];
+
+
+// ── helper di halaman ─────────────────────────────────────────────────────
+const CEK_HALAMAN = () => {
+  const gelap = (el) => {
+    // elemen atau leluhurnya hidden?
+    for (let n = el; n; n = n.parentElement) {
+      const st = getComputedStyle(n);
+      if (n.hidden || st.display === 'none' || st.visibility === 'hidden') return true;
+    }
+    return false;
+  };
+  const rect = (el) => el.getBoundingClientRect();
+  const terlihat = (el) => !gelap(el) && rect(el).width > 0 && rect(el).height > 0;
+
+  const hasil = { overflow: [], sentuh: [], font: [], radius: [], shadow: [], kontras: [], teksKecil: [] };
+
+  // overflow horizontal
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) {
+    hasil.overflow.push('documentElement ' + document.documentElement.scrollWidth + ' > ' + document.documentElement.clientWidth);
+  }
+  document.querySelectorAll('body *').forEach((el) => {
+    if (!terlihat(el)) return;
+    const r = rect(el);
+    if (r.right > window.innerWidth + 0.5 || r.left < -0.5) {
+      hasil.overflow.push((el.id || el.className || el.tagName) + ' [' + Math.round(r.left) + ',' + Math.round(r.right) + ']');
+    }
+  });
+
+  // target sentuh
+  document.querySelectorAll('a, button, select, input, [role="button"], .chip').forEach((el) => {
+    if (!terlihat(el)) return;
+    const r = rect(el);
+    if (r.width < 44 || r.height < 44) hasil.sentuh.push((el.id || el.className || el.tagName) + ' ' + Math.round(r.width) + '×' + Math.round(r.height));
+  });
+
+  // font, radius, shadow
+  const fontSet = new Set(), radiusSet = new Set(), shadowSet = new Set();
+  document.querySelectorAll('body *').forEach((el) => {
+    if (!terlihat(el)) return;
+    const st = getComputedStyle(el);
+    if (el.textContent.trim()) {
+      fontSet.add(st.fontSize);
+      if (parseFloat(st.fontSize) < 15) hasil.teksKecil.push((el.id || el.className) + ' ' + st.fontSize);
+    }
+    if (st.borderRadius && st.borderRadius !== '0px') radiusSet.add(st.borderRadius);
+    if (st.boxShadow && st.boxShadow !== 'none') shadowSet.add(st.boxShadow);
+  });
+  hasil.font = [...fontSet].sort();
+  hasil.radius = [...radiusSet].sort();
+  hasil.shadow = [...shadowSet];
+
+  // kontras teks
+  const rgba = (s) => {
+    const m = s.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const p = m[1].split(',').map((x) => parseFloat(x));
+    return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+  };
+  const lum = (c) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  };
+  const rasio = (a, b) => {
+    const la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  document.querySelectorAll('body *').forEach((el) => {
+    if (!terlihat(el)) return;
+    const punyaTeks = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!punyaTeks) return;
+    const st = getComputedStyle(el);
+    if (st.opacity !== '' && parseFloat(st.opacity) < 0.5) return;
+    let bg = null;
+    for (let n = el; n && !bg; n = n.parentElement) {
+      const c = rgba(getComputedStyle(n).backgroundColor);
+      if (c && c.a > 0.05) bg = c;
+    }
+    const fg = rgba(st.color);
+    if (!fg || !bg) return;
+    const r = rasio(fg, bg);
+    if (r < 4.5) hasil.kontras.push((el.id || el.className || el.tagName) + ' ' + r.toFixed(2) + ':1');
+  });
+
+  return hasil;
+};
+
+const ambil = (page, id) => page.evaluate((x) => {
+  const el = document.getElementById(x);
+  return el ? { teks: el.textContent.trim(), tampil: !!(el.offsetWidth || el.offsetHeight) && !el.closest('[hidden]'), kelas: el.className } : null;
+}, id);
+
+// ── mock bridge dengan Dompet (M3b) ───────────────────────────────────────
+// db adalah objek yang hidup di halaman; simpanTx/hapusTx mengubahnya supaya
+// daftar setelah simpan ikut berubah, seperti DB asli.
+const MOCK_DOMPET = (sk) => {
+  const db = { akun: sk.akun || [], tx: (sk.tx || []).slice() };
+  window.__db = db;
+  window.__nextId = 100;
+  window.NativeBridge = {
+    call: function (method, payload) {
+      const p = JSON.parse(payload || '{}');
+      window.__panggilan = (window.__panggilan || []).concat([[method, p]]);
+      const balas = (data) => JSON.stringify({ ok: true, data: data });
+      const gagal = (code, message) => JSON.stringify({ ok: false, error: { code: code, message: message } });
+      if (sk.error && method !== 'ringkasan') return gagal('DB_ERROR', sk.error);
+      if (method === 'ringkasan') return balas(sk.ringkasan || {});
+      if (method === 'akunList') return balas(db.akun.map((a) => Object.assign({}, a)));
+      if (method === 'transaksiList') {
+        let arr = db.tx.slice();
+        if (p.bulan) arr = arr.filter((t) => String(t.tanggal).slice(0, 7) === p.bulan);
+        if (p.akun_id != null) arr = arr.filter((t) => t.akun_id === p.akun_id);
+        arr.sort((a, b) => (a.tanggal === b.tanggal ? b.id - a.id : (a.tanggal < b.tanggal ? 1 : -1)));
+        return balas(arr);
+      }
+      if (method === 'transaksiSimpan') {
+        if (!(p.nominal > 0)) return gagal('VALIDASI', 'Nominal harus lebih dari 0');
+        if (!p.kategori) return gagal('VALIDASI', 'Kategori wajib diisi');
+        if (p.akun_id == null) return gagal('VALIDASI', 'Akun wajib diisi');
+        const akun = db.akun.find((a) => a.id === p.akun_id);
+        if (p.id != null) {
+          const t = db.tx.find((x) => x.id === p.id);
+          Object.assign(t, p, { akun: akun ? akun.nama : '', updated_at: '2026-12-19 10:00:00' });
+          return balas(t);
+        }
+        const t = Object.assign({ id: window.__nextId++, sumber: 'manual', akun: akun ? akun.nama : '', created_at: '2026-12-19 10:00:00', updated_at: '2026-12-19 10:00:00' }, p);
+        db.tx.push(t);
+        return balas(t);
+      }
+      if (method === 'transaksiHapus') {
+        const i = db.tx.findIndex((t) => t.id === p.id);
+        if (i < 0) return gagal('TIDAK_ADA', 'Transaksi tidak ditemukan');
+        db.tx.splice(i, 1);
+        return balas({ id: p.id });
+      }
+      return gagal('UNKNOWN_METHOD', 'mock: ' + method);
+    },
+  };
+};
+
+async function halamanBaru(browser, skenario, viewport) {
+  const page = await browser.newPage({ viewport: viewport || { width: 360, height: 640 } });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript((sk) => {
+    const data = sk.data;
+    window.NativeBridge = {
+      call: function (method, payload) {
+        window.__panggilan = (window.__panggilan || []).concat([[method, payload]]);
+        if (sk.error) return JSON.stringify({ ok: false, error: { code: 'DB_ERROR', message: sk.error } });
+        if (method === 'ringkasan') return JSON.stringify({ ok: true, data: data });
+        return JSON.stringify({ ok: false, error: { code: 'UNKNOWN_METHOD', message: 'mock: ' + method } });
+      },
+    };
+    const asli = window.setTimeout;
+    window.setTimeout = function (fn, ms) {
+      if (ms === 30) { window.__pendingMuat = fn; return 0; }
+      return asli.apply(window, arguments);
+    };
+    window.__jalankanMuat = function () {
+      const f = window.__pendingMuat;
+      window.__pendingMuat = null;
+      if (f) f();
+    };
+  }, { data: skenario === 'error' ? null : SKENARIO[skenario], error: skenario === 'error' ? 'Gagal baca database' : null });
+  await page.goto(INDEX);
+  await page.waitForLoadState('load');
+  return { page, errors };
+}
+
+// ── mock bridge M3c: emas, harga, notif, export ─────────────────────────
+// Berjalan di halaman: hanya boleh memakai `sk` (argumen), bukan variabel modul Node.
+const MOCK_M3C = (sk) => {
+  const db = {
+    harga: sk.harga,
+    emas: (sk.emas || []).slice(),
+    usulan: (sk.usulan || []).map((u) => Object.assign({}, u)),
+  };
+  window.__db = db;
+  window.__nextId = 100;
+  window.__izinNotif = !!sk.izin;
+  window.__bukaPengaturan = 0;
+  window.NativeBridge = {
+    izinNotifAktif: function () { return window.__izinNotif; },
+    bukaPengaturanNotif: function () { window.__bukaPengaturan++; },
+    pathExportCsv: function () { return '/sdcard/Download/keuangan.csv'; },
+    call: function (method, payload) {
+      const p = JSON.parse(payload || '{}');
+      window.__panggilan = (window.__panggilan || []).concat([[method, p]]);
+      const balas = (data) => JSON.stringify({ ok: true, data: data });
+      const gagal = (code, message) => JSON.stringify({ ok: false, error: { code: code, message: message } });
+      if (method === 'ringkasan') return balas(sk.ringkasan || {});
+      if (method === 'akunList') return balas(sk.akun || []);
+      if (method === 'emasList') {
+        if (sk.emasError) return gagal('DB_ERROR', sk.emasError);
+        const perGram = db.harga ? db.harga.harga_buyback : 0;
+        const items = db.emas.map((e) => Object.assign({}, e, {
+          nilai_sekarang: Math.round((e.gram_mg * perGram) / 1000),
+          selisih: Math.round((e.gram_mg * perGram) / 1000) - e.modal_total,
+        }));
+        const gram = items.reduce((s, e) => s + e.gram_mg, 0);
+        const modal = items.reduce((s, e) => s + e.modal_total, 0);
+        const nilai = items.reduce((s, e) => s + e.nilai_sekarang, 0);
+        return balas({ harga: db.harga, items: items, total: { gram_mg: gram, modal: modal, nilai: nilai, selisih: nilai - modal, persen: modal ? Math.round(((nilai - modal) / modal) * 10000) / 100 : null } });
+      }
+      if (method === 'hargaEmas') {
+        if (sk.hargaGagal) return balas({ status: 'gagal', harga: db.harga, pesan: 'Jaringan tidak tersedia' });
+        db.harga = Object.assign({}, db.harga, { diambil_at: '2026-12-19T03:00:00Z' });
+        return balas({ status: 'diambil', harga: db.harga });
+      }
+      if (method === 'emasSimpan') {
+        if (!(parseFloat(String(p.gram).replace(',', '.')) > 0)) return gagal('INVALID_INPUT', 'Gram harus lebih dari 0');
+        if (!(p.harga > 0)) return gagal('INVALID_INPUT', 'Harga harus lebih dari 0');
+        if (p.mode !== 'total' && p.mode !== 'per_gram') return gagal('INVALID_INPUT', "Mode harus 'total' atau 'per_gram'");
+        const gramMg = Math.round(parseFloat(String(p.gram).replace(',', '.')) * 1000);
+        const perGram = p.mode === 'total' ? Math.round((p.harga * 1000) / gramMg) : p.harga;
+        const modal = p.mode === 'total' ? p.harga : Math.round((p.harga * gramMg) / 1000);
+        const e = Object.assign({ id: window.__nextId++, gram_mg: gramMg, harga_per_gram: perGram, modal_total: modal, harga_input: p.harga, mode_input: p.mode }, p);
+        db.emas.push(e);
+        return balas(e);
+      }
+      if (method === 'notif') {
+        if (p.aksi === 'list') {
+          const arr = db.usulan.filter((u) => !p.status || u.status === p.status);
+          return balas(arr.map((u) => Object.assign({}, u)));
+        }
+        if (p.aksi === 'abaikan') {
+          const u = db.usulan.find((x) => x.id === p.id);
+          if (!u) return gagal('NOT_FOUND', 'Usulan tidak ditemukan');
+          u.status = 'diabaikan';
+          return balas({ id: p.id, status: 'diabaikan' });
+        }
+        return gagal('INVALID_INPUT', 'Aksi notif tidak dikenal: ' + p.aksi);
+      }
+      if (method === 'transaksiSimpan') {
+        if (p.usul_id != null) {
+          const u = db.usulan.find((x) => x.id === p.usul_id);
+          if (!u || u.status !== 'menunggu') return gagal('INVALID_INPUT', 'Usulan harus menunggu');
+          u.status = 'dicatat';
+          u.transaksi_id = window.__nextId++;
+          return balas(Object.assign({ id: u.transaksi_id, sumber: 'notif' }, p));
+        }
+        if (!(p.nominal > 0)) return gagal('VALIDASI', 'Nominal harus lebih dari 0');
+        return balas(Object.assign({ id: window.__nextId++, sumber: 'manual' }, p));
+      }
+      if (method === 'exportCsv') {
+        if (sk.exportError) return gagal('IO_ERROR', sk.exportError);
+        if (!p.dest || p.dest.charAt(0) !== '/') return gagal('INVALID_INPUT', 'Path harus absolut');
+        return balas({ path: p.dest, rows: { akun: 4, transaksi: 15, emas: db.emas.length, harga_emas: 1, notif_usulan: db.usulan.length } });
+      }
+      return gagal('UNKNOWN_METHOD', 'mock: ' + method);
+    },
+  };
+  const asli = window.setTimeout;
+  window.setTimeout = function (fn, ms) {
+    if (ms === 30) { (window.__antre = window.__antre || []).push(fn); return 0; }
+    return asli.apply(window, arguments);
+  };
+  window.__jalankanMuat = function () {
+    // Antrean bisa berisi callback lama (mis. muat Beranda yang sudah dibatalkan
+    // clearTimeout): jalankan semuanya berurutan sampai habis.
+    for (let i = 0; i < 20; i++) {
+      const f = (window.__antre || []).shift();
+      if (!f) return;
+      f();
+    }
+  };
+};
+
+async function halamanM3c(browser, sk, viewport) {
+  sk = Object.assign({ harga: HARGA, emas: EMAS, usulan: USULAN, akun: AKUN, ringkasan: RINGKASAN }, sk || {});
+  const page = await browser.newPage({ viewport: viewport || { width: 360, height: 640 } });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript(MOCK_M3C, sk);
+  await page.goto(INDEX);
+  await page.waitForLoadState('load');
+  return { page, errors };
+}
+
+async function ujiBeranda(browser) {
+  console.log('\n== Beranda: data lengkap (360×640) ==');
+  {
+    const { page, errors } = await halamanBaru(browser, 'data');
+    await page.evaluate(() => window.__jalankanMuat());
+
+    sama('total kekayaan', (await ambil(page, 'totalKekayaan')).teks, 'Rp58.730.000');
+    sama('meta total', (await ambil(page, 'totalMeta')).teks.slice(0, 15), 'Dompet + emas, ');
+    const akun = await page.evaluate(() => [...document.querySelectorAll('#acctRows .acct__row')].map((r) => [...r.children].map((c) => c.textContent.trim()).join(' ')));
+    sama('jumlah akun', akun.length, 4);
+    sama('akun 1', akun[0], 'blu Rp12.345.000');
+    sama('akun 4', akun[3], 'Tunai Rp4.200.000');
+    sama('saldo total', (await ambil(page, 'dompetTotal')).teks, 'Rp22.095.000');
+    sama('gram emas', (await ambil(page, 'emasGram')).teks, '17 g');
+    sama('nilai emas', (await ambil(page, 'emasNilai')).teks, 'Rp36.635.000');
+    sama('modal emas', (await ambil(page, 'emasModal')).teks, 'Rp35.270.000');
+    const sel = await ambil(page, 'emasSelisih');
+    sama('selisih emas', sel.teks, '+Rp1.365.000 (+3,87%)');
+    ok('selisih berwarna naik', /(^| )up( |$)/.test(sel.kelas), sel.kelas);
+    const harga = await ambil(page, 'emasHarga');
+    ok('harga tampil', harga.tampil);
+    ok('harga beli/buyback', harga.teks.includes('Rp2.293.800') && harga.teks.includes('Rp2.155.000'), harga.teks);
+    ok('sumber harga', (await ambil(page, 'emasSumber')).teks.includes('UBS Lifestyle'));
+    ok('alert tanpa harga sembunyi', !(await ambil(page, 'emasTanpaHarga')).tampil);
+    sama('pemasukan', (await ambil(page, 'sumMasuk')).teks, '+Rp12.376.000');
+    sama('pengeluaran', (await ambil(page, 'sumKeluar')).teks, '−Rp4.461.000');
+    sama('sisa', (await ambil(page, 'sumSisa')).teks, '+Rp7.915.000');
+    sama('judul bulan', (await ambil(page, 'bulanJudul')).teks, 'Desember 2026');
+    const strip = await ambil(page, 'notifStrip');
+    ok('strip notif tampil', strip.tampil);
+    ok('isi strip 3', strip.teks.includes('3 usulan transaksi'), strip.teks);
+    sama('badge appbar', (await ambil(page, 'bellBadge')).teks, '3');
+    sama('badge tab', (await ambil(page, 'tabBadge')).teks, '3');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow horizontal 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('target sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('font ≤4 ukuran', cek.font.length <= 4, cek.font.join(','));
+    ok('font dari skala', cek.font.every((f) => ['15px', '18px', '22px', '27px'].includes(f)), cek.font.join(','));
+    ok('radius ≤3', cek.radius.length <= 3, cek.radius.join(','));
+    ok('shadow ≤1', cek.shadow.length <= 1, cek.shadow.join('; '));
+    ok('kontras teks ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('teks ≥15px', cek.teksKecil.length === 0, cek.teksKecil.join('; '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: notif 0 ==');
+  {
+    const { page, errors } = await halamanBaru(browser, 'notif-0');
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('strip notif sembunyi', !(await ambil(page, 'notifStrip')).tampil);
+    ok('badge appbar sembunyi', !(await ambil(page, 'bellBadge')).tampil);
+    ok('badge tab sembunyi', !(await ambil(page, 'tabBadge')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: banner izin notifikasi belum aktif ==');
+  {
+    // NativeBridge tanpa helper izin = izinNotifAktif() false (seperti HP yang belum mengaktifkan).
+    const { page, errors } = await halamanBaru(browser, 'data');
+    await page.evaluate(() => window.__jalankanMuat());
+    const iz = await ambil(page, 'izinStrip');
+    ok('banner izin tampil', iz.tampil);
+    ok('banner izin menyebut akses notifikasi', iz.teks.includes('Akses notifikasi'), iz.teks);
+    sama('banner izin menuju layar notifikasi', await page.evaluate(() => document.getElementById('izinStrip').getAttribute('href')), '#/notifikasi');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: emas tanpa harga ==');
+  {
+    const { page, errors } = await halamanBaru(browser, 'tanpa-harga');
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('alert harga tampil', (await ambil(page, 'emasTanpaHarga')).tampil);
+    sama('nilai emas kosong', (await ambil(page, 'emasNilai')).teks, '—');
+    ok('selisih sembunyi', !(await ambil(page, 'emasSelisih')).tampil);
+    ok('harga sembunyi', !(await ambil(page, 'emasHarga')).tampil);
+    sama('gram tetap', (await ambil(page, 'emasGram')).teks, '17 g');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: kosong ==');
+  {
+    const { page, errors } = await halamanBaru(browser, 'kosong');
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('state kosong tampil', (await ambil(page, 'berandaKosong')).tampil);
+    ok('kartu data sembunyi', !(await ambil(page, 'berandaData')).tampil);
+    sama('total Rp0', (await ambil(page, 'totalKekayaan')).teks, 'Rp0');
+    sama('meta kosong', (await ambil(page, 'totalMeta')).teks, 'Dompet dan emas belum diisi');
+    ok('quick action tampil', (await ambil(page, 'berandaQuick')).tampil);
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow 0 (kosong)', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('target sentuh ≥44 (kosong)', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: loading lalu error ==');
+  {
+    const { page } = await halamanBaru(browser, 'data');
+    const awal = await page.evaluate(() => ({
+      loading: !!document.getElementById('berandaLoading').offsetHeight,
+      data: !!document.getElementById('berandaData').offsetHeight,
+      skel: !!document.querySelector('#totalKekayaan .skel'),
+      meta: document.getElementById('totalMeta').textContent,
+    }));
+    ok('loading tampil', awal.loading);
+    ok('data belum tampil', !awal.data);
+    ok('skeleton total', awal.skel);
+    sama('meta memuat', awal.meta, 'Memuat…');
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('data tampil setelah muat', !!(await ambil(page, 'berandaData')).tampil);
+    await page.close();
+  }
+  {
+    const { page, errors } = await halamanBaru(browser, 'error');
+    await page.evaluate(() => window.__jalankanMuat());
+    const err = await ambil(page, 'berandaError');
+    ok('error tampil', err.tampil);
+    ok('pesan error', err.teks.includes('Gagal baca database'), err.teks);
+    sama('total saat error', (await ambil(page, 'totalKekayaan')).teks, '—');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+}
+
+async function halamanDompet(browser, opsi, viewport) {
+  opsi = opsi || {};
+  const page = await browser.newPage({ viewport: viewport || { width: 360, height: 640 } });
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.addInitScript(MOCK_DOMPET, {
+    akun: opsi.akun || AKUN,
+    tx: opsi.tx || TX,
+    ringkasan: RINGKASAN,
+    error: opsi.error || null,
+  });
+  await page.goto(INDEX);
+  await page.waitForLoadState('load');
+  return { page, errors };
+}
+
+const barisTx = (page) => page.evaluate(() => [...document.querySelectorAll('#txList .row')].map((r) => ({
+  judul: r.querySelector('.row__title').textContent,
+  meta: [...r.querySelectorAll('.row__meta span')].map((s) => s.textContent),
+  amt: r.querySelector('.row__amt').textContent,
+  kelas: r.querySelector('.row__amt').className,
+  href: r.getAttribute('href'),
+})));
+
+const panggilan = (page) => page.evaluate(() => window.__panggilan || []);
+
+const klikChip = (page, grup, teks) => page.evaluate(([g, t]) => {
+  const c = [...document.querySelectorAll('#' + g + ' .chip')].find((x) => x.textContent.trim() === t);
+  if (!c) throw new Error('chip tidak ada: ' + t);
+  c.click();
+}, [grup, teks]);
+
+const bukaRute = async (page, hash) => {
+  await page.evaluate((h) => { location.hash = h; }, hash);
+  await page.waitForTimeout(30);
+};
+
+// Layar Emas saat dibuka memanggil hargaEmas {paksa:false} lewat setTimeout(30).
+// Jalankan antrean itu dulu lalu bersihkan log supaya hitungan panggilan per aksi bersih.
+const bukaEmas = async (page) => {
+  await bukaRute(page, '#/emas');
+  await page.evaluate(() => window.__jalankanMuat());
+  await page.evaluate(() => { window.__panggilan = []; });
+};
+
+async function ujiDompet(browser) {
+  console.log('\n== Dompet: daftar + saldo akun ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/domota');
+    await bukaRute(page, '#/dompet');
+    await page.selectOption('#fBulan', '2026-12');
+
+    sama('saldo total akun', (await ambil(page, 'dompetSaldoTotal')).teks, 'Rp22.095.000');
+    const akun = await page.evaluate(() => [...document.querySelectorAll('#dompetAcctRows .acct__row')].map((r) => r.textContent.trim()));
+    sama('jumlah akun', akun.length, 4);
+    sama('akun 1', akun[0], 'bluRp12.345.000');
+    sama('akun 3', akun[2], 'GoPayRp550.000');
+
+    const baris = await barisTx(page);
+    sama('jumlah baris Desember', baris.length, 3);
+    sama('baris 1 judul', baris[0].judul, 'Makan');
+    sama('baris 1 meta', baris[0].meta, ['blu', '18 Des 2026']);
+    sama('baris 1 nominal', baris[0].amt, '−Rp45.000');
+    ok('baris 1 warna keluar', /(^| )down( |$)/.test(baris[0].kelas), baris[0].kelas);
+    sama('baris 1 tautan', baris[0].href, '#/dompet/11');
+    sama('baris 2 nominal', baris[1].amt, '+Rp8.500.000');
+    ok('baris 2 warna masuk', /(^| )up( |$)/.test(baris[1].kelas), baris[1].kelas);
+    ok('state kosong sembunyi', !(await ambil(page, 'txKosong')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: filter akun ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet');
+    await page.selectOption('#fBulan', '2026-12');
+    await klikChip(page, 'fAkun', 'Jago');
+    const baris = await barisTx(page);
+    sama('baris akun Jago', baris.length, 1);
+    sama('judul baris Jago', baris[0].judul, 'Tagihan');
+    const panggil = await panggilan(page);
+    const terakhir = panggil.filter((p) => p[0] === 'transaksiList').pop();
+    sama('payload filter akun', terakhir[1], { bulan: '2026-12', akun_id: 2 });
+
+    await klikChip(page, 'fAkun', 'Semua');
+    sama('kembali semua akun', (await barisTx(page)).length, 3);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: state kosong ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet');
+    await klikChip(page, 'fAkun', 'Tunai');
+    sama('tidak ada baris', (await barisTx(page)).length, 0);
+    ok('state kosong tampil', (await ambil(page, 'txKosong')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: form masuk valid → transaksiSimpan ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet/baru/masuk');
+    sama('judul form masuk', (await ambil(page, 'txFormTitle')).teks, 'Catat pemasukan');
+    sama('seg masuk aktif', await page.evaluate(() => document.getElementById('segMasuk').getAttribute('aria-pressed')), 'true');
+    await page.fill('#inNominal', '250000');
+    await page.fill('#inKat', 'Bonus');
+    await page.fill('#inTgl', '2026-12-15');
+    await page.fill('#inCatatan', 'Bonus proyek');
+    await klikChip(page, 'chipsAkun', 'blu');
+    await page.click('#btnSimpanTx');
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('sekali transaksiSimpan', simpan.length, 1);
+    sama('payload simpan masuk', simpan[0][1], {
+      jenis: 'masuk', nominal: 250000, kategori: 'Bonus', akun_id: 1,
+      tanggal: '2026-12-15', catatan: 'Bonus proyek',
+    });
+    sama('kembali ke dompet', await page.evaluate(() => location.hash), '#/dompet');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: form keluar ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet/baru/keluar');
+    sama('judul form keluar', (await ambil(page, 'txFormTitle')).teks, 'Catat pengeluaran');
+    await page.fill('#inNominal', '15000');
+    await page.fill('#inKat', 'Makan');
+    await klikChip(page, 'chipsAkun', 'GoPay');
+    await page.click('#btnSimpanTx');
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('payload keluar', simpan[0][1].jenis, 'keluar');
+    sama('akun keluar', simpan[0][1].akun_id, 3);
+    sama('nominal keluar', simpan[0][1].nominal, 15000);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: validasi klien ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet/baru/keluar');
+
+    await page.fill('#inNominal', '0');
+    await page.fill('#inKat', 'Makan');
+    await klikChip(page, 'chipsAkun', 'blu');
+    await page.click('#btnSimpanTx');
+    ok('nominal 0 → error', (await ambil(page, 'errNominal')).tampil);
+    sama('pesan nominal 0', (await ambil(page, 'errNominalTxt')).teks, 'Nominal wajib angka dan lebih dari 0.');
+
+    await page.fill('#inNominal', '-500');
+    await page.click('#btnSimpanTx');
+    ok('nominal negatif → error', (await ambil(page, 'errNominal')).tampil);
+
+    await page.fill('#inNominal', '1000');
+    await page.fill('#inKat', '   ');
+    await page.click('#btnSimpanTx');
+    ok('kategori kosong → error', (await ambil(page, 'errKat')).tampil);
+    sama('pesan kategori', (await ambil(page, 'errKatTxt')).teks, 'Kategori wajib diisi.');
+
+    await page.fill('#inKat', 'Makan');
+    // form baru lagi supaya pilihan akun benar-benar kosong (state, bukan DOM)
+    await bukaRute(page, '#/dompet');
+    await bukaRute(page, '#/dompet/baru/keluar');
+    await page.fill('#inNominal', '1000');
+    await page.fill('#inKat', 'Makan');
+    await page.click('#btnSimpanTx');
+    ok('akun kosong → error', (await ambil(page, 'errAkun')).tampil);
+    sama('pesan akun', (await ambil(page, 'errAkunTxt')).teks, 'Pilih akun dulu.');
+
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('tidak ada simpan saat tidak valid', simpan.length, 0);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: edit terisi ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet/11');
+    sama('judul edit', (await ambil(page, 'txFormTitle')).teks, 'Ubah transaksi');
+    sama('nominal terisi', await page.inputValue('#inNominal'), '45000');
+    sama('kategori terisi', await page.inputValue('#inKat'), 'Makan');
+    sama('tanggal terisi', await page.inputValue('#inTgl'), '2026-12-18');
+    sama('catatan terisi', await page.inputValue('#inCatatan'), 'QRIS Warung Bu Sri');
+    const chipAktif = await page.evaluate(() => {
+      const a = [...document.querySelectorAll('#chipsAkun .chip[aria-pressed="true"]')].map((c) => c.textContent);
+      const k = [...document.querySelectorAll('#chipsKat .chip[aria-pressed="true"]')].map((c) => c.textContent);
+      return { a, k };
+    });
+    sama('chip akun terisi', chipAktif.a, ['blu']);
+    sama('chip kategori terisi', chipAktif.k, ['Makan']);
+    ok('tombol hapus tampil', (await ambil(page, 'txHapus')).tampil);
+
+    await page.fill('#inNominal', '55000');
+    await page.click('#btnSimpanTx');
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('id ikut saat edit', simpan[0][1].id, 11);
+    sama('nominal hasil edit', simpan[0][1].nominal, 55000);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: hapus dengan konfirmasi ==');
+  {
+    const { page, errors } = await halamanDompet(browser);
+    await bukaRute(page, '#/dompet/11');
+    ok('dialog tersembunyi awal', !(await ambil(page, 'dialog')).tampil);
+    await page.click('#txHapus');
+    ok('dialog konfirmasi tampil', (await ambil(page, 'dialog')).tampil);
+    ok('judul dialog', (await ambil(page, 'dlgTitle')).teks.indexOf('Hapus') === 0);
+    const belum = (await panggilan(page)).filter((p) => p[0] === 'transaksiHapus');
+    sama('belum ada hapus sebelum konfirmasi', belum.length, 0);
+
+    await page.evaluate(() => { [...document.querySelectorAll('#dlgActions button')].find((b) => b.textContent === 'Batal').click(); });
+    ok('batal menutup dialog', !(await ambil(page, 'dialog')).tampil);
+
+    await page.click('#txHapus');
+    await page.evaluate(() => { [...document.querySelectorAll('#dlgActions button')].find((b) => b.textContent === 'Hapus').click(); });
+    const hapus = (await panggilan(page)).filter((p) => p[0] === 'transaksiHapus');
+    sama('sekali transaksiHapus', hapus.length, 1);
+    sama('payload hapus', hapus[0][1], { id: 11 });
+    sama('kembali ke dompet', await page.evaluate(() => location.hash), '#/dompet');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Dompet: error bridge ==');
+  {
+    const { page, errors } = await halamanDompet(browser, { error: 'Gagal baca database' });
+    await bukaRute(page, '#/dompet');
+    const err = await ambil(page, 'dompetError');
+    ok('alert error tampil', err.tampil);
+    ok('pesan error bridge', err.teks.includes('Gagal baca database'), err.teks);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  for (const [w, h] of [[360, 640], [412, 915]]) {
+    console.log('\n== Dompet layout ' + w + '×' + h + ' ==');
+    const { page, errors } = await halamanDompet(browser, {}, { width: w, height: h });
+    await bukaRute(page, '#/dompet');
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('kontras ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('font dari skala', cek.font.every((f) => ['15px', '18px', '22px', '27px'].includes(f)), cek.font.join(','));
+    ok('radius ≤3', cek.radius.length <= 3, cek.radius.join(','));
+    ok('shadow ≤1', cek.shadow.length <= 1, cek.shadow.join('; '));
+    ok('teks ≥15px', cek.teksKecil.length === 0, cek.teksKecil.join('; '));
+
+    await bukaRute(page, '#/dompet/baru/masuk');
+    const cekForm = await page.evaluate(CEK_HALAMAN);
+    ok('form overflow 0', cekForm.overflow.length === 0, cekForm.overflow.join('; '));
+    ok('form sentuh ≥44', cekForm.sentuh.length === 0, cekForm.sentuh.join('; '));
+    ok('form kontras ≥4,5', cekForm.kontras.length === 0, cekForm.kontras.join('; '));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+}
+
+async function ujiEmas(browser) {
+  console.log('\n== Emas: daftar, total, harga UBS ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/emas');
+    sama('harga beli UBS', (await ambil(page, 'hargaBeli')).teks, 'Rp2.293.800');
+    sama('harga buyback UBS', (await ambil(page, 'hargaBuyback')).teks, 'Rp2.155.000');
+    ok('sumber UBS Lifestyle', (await ambil(page, 'hargaSumber')).teks.includes('UBS Lifestyle'));
+    ok('waktu ambil terisi', (await ambil(page, 'hargaWaktu')).teks.includes('Diambil'));
+    sama('total gram', (await ambil(page, 'emasTotalGram')).teks, '17 g');
+    sama('total modal', (await ambil(page, 'emasTotalModal')).teks, 'Rp35.270.000');
+    sama('total nilai (buyback)', (await ambil(page, 'emasTotalNilai')).teks, 'Rp36.635.000');
+    sama('total selisih', (await ambil(page, 'emasTotalSelisih')).teks, '+Rp1.365.000 (+3,87%)');
+    const kartu = await page.evaluate(() => document.querySelectorAll('#emasList .card').length);
+    sama('jumlah kartu kepemilikan', kartu, 2);
+    ok('state kosong sembunyi', !(await ambil(page, 'emasKosong')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: daftar kosong ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { emas: [] });
+    await bukaRute(page, '#/emas');
+    ok('state kosong tampil', (await ambil(page, 'emasKosong')).tampil);
+    sama('total gram 0', (await ambil(page, 'emasTotalGram')).teks, '0 g');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: buka layar → hargaEmas {paksa:false}, Perbarui → {paksa:true} ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/emas');
+    await page.evaluate(() => window.__jalankanMuat());
+    let panggil = (await panggilan(page)).filter((p) => p[0] === 'hargaEmas');
+    sama('buka layar sekali hargaEmas', panggil.length, 1);
+    sama('payload buka layar tanpa paksa', panggil[0][1], { paksa: false });
+    await page.evaluate(() => { window.__panggilan = []; });
+    await page.click('#btnRefreshEmas');
+    ok('tombol sibuk saat memanggil', await page.evaluate(() => document.getElementById('btnRefreshEmas').disabled));
+    await page.evaluate(() => window.__jalankanMuat());
+    panggil = (await panggilan(page)).filter((p) => p[0] === 'hargaEmas');
+    sama('sekali hargaEmas', panggil.length, 1);
+    sama('payload paksa', panggil[0][1], { paksa: true });
+    const staleSetelah = await ambil(page, 'priceStale');
+    ok('alert basi sembunyi setelah sukses', !staleSetelah.tampil, JSON.stringify({ stale: staleSetelah, antre: await page.evaluate(() => (window.__antre || []).length), panggil: (await panggilan(page)).map((x) => x[0]) }));
+    ok('tombol aktif lagi', !(await page.evaluate(() => document.getElementById('btnRefreshEmas').disabled)));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: harga gagal → pakai harga terakhir + label ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { hargaGagal: true });
+    await bukaRute(page, '#/emas');
+    await page.evaluate(() => window.__jalankanMuat());
+    await page.click('#btnRefreshEmas');
+    await page.evaluate(() => window.__jalankanMuat());
+    const stale = await ambil(page, 'priceStale');
+    ok('alert basi tampil', stale.tampil);
+    ok('pesan pakai harga terakhir', (await ambil(page, 'priceStaleTxt')).teks.includes('Memakai harga terakhir'), (await ambil(page, 'priceStaleTxt')).teks);
+    sama('judul kartu jadi terakhir', (await ambil(page, 'priceTitle')).teks, 'Harga UBS terakhir');
+    sama('harga beli tetap harga terakhir', (await ambil(page, 'hargaBeli')).teks, 'Rp2.293.800');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: form mode total → payload ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/emas/baru');
+    await page.fill('#inGram', '2,515');
+    await page.fill('#inHargaE', '5.000.000');
+    await page.fill('#inTglE', '2026-12-10');
+    await page.fill('#inCatE', 'Cincin');
+    await page.click('#btnSimpanEmas');
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'emasSimpan');
+    sama('sekali emasSimpan', simpan.length, 1);
+    sama('payload mode total', simpan[0][1], { gram: '2,515', mode: 'total', harga: 5000000, tanggal_beli: '2026-12-10', catatan: 'Cincin' });
+    sama('kembali ke daftar emas', await page.evaluate(() => location.hash), '#/emas');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: form mode per gram → payload ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/emas/baru');
+    await page.click('#segPer');
+    sama('seg per gram aktif', await page.evaluate(() => document.getElementById('segPer').getAttribute('aria-pressed')), 'true');
+    ok('helper berubah', (await ambil(page, 'hargaEHelp')).teks.includes('per gram'));
+    await page.fill('#inGram', '5');
+    await page.fill('#inHargaE', '2293800');
+    await page.click('#btnSimpanEmas');
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'emasSimpan');
+    sama('mode per gram', simpan[0][1].mode, 'per_gram');
+    sama('harga per gram', simpan[0][1].harga, 2293800);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: validasi form ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/emas/baru');
+    await page.fill('#inGram', '0');
+    await page.fill('#inHargaE', '0');
+    await page.click('#btnSimpanEmas');
+    ok('gram 0 → error', (await ambil(page, 'errGram')).tampil);
+    ok('harga 0 → error', (await ambil(page, 'errHargaE')).tampil);
+    await page.fill('#inGram', '1,2345');
+    await page.click('#btnSimpanEmas');
+    ok('gram 4 desimal → error', (await ambil(page, 'errGram')).tampil);
+    sama('tidak ada emasSimpan', (await panggilan(page)).filter((p) => p[0] === 'emasSimpan').length, 0);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Emas: error bridge ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { emasError: 'Gagal baca emas' });
+    await bukaRute(page, '#/emas');
+    const err = await ambil(page, 'emasError');
+    ok('alert error tampil', err.tampil);
+    ok('pesan error', err.teks.includes('Gagal baca emas'), err.teks);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  for (const [w, h] of [[360, 640], [412, 915]]) {
+    console.log('\n== Emas layout ' + w + '×' + h + ' ==');
+    const { page, errors } = await halamanM3c(browser, {}, { width: w, height: h });
+    await bukaRute(page, '#/emas');
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('kontras ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('teks ≥15px', cek.teksKecil.length === 0, cek.teksKecil.join('; '));
+    await bukaRute(page, '#/emas/baru');
+    const cekForm = await page.evaluate(CEK_HALAMAN);
+    ok('form overflow 0', cekForm.overflow.length === 0, cekForm.overflow.join('; '));
+    ok('form sentuh ≥44', cekForm.sentuh.length === 0, cekForm.sentuh.join('; '));
+    ok('form kontras ≥4,5', cekForm.kontras.length === 0, cekForm.kontras.join('; '));
+    ok('form teks ≥15px', cekForm.teksKecil.length === 0, cekForm.teksKecil.join('; '));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+}
+
+async function ujiNotif(browser) {
+  console.log('\n== Notifikasi: izin belum aktif ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: false });
+    await bukaRute(page, '#/notifikasi');
+    ok('kartu izin tampil', (await ambil(page, 'permCard')).tampil);
+    ok('daftar notif sembunyi', !(await ambil(page, 'notifWrap')).tampil);
+    ok('tidak panggil notif list tanpa izin', (await panggilan(page)).filter((p) => p[0] === 'notif').length === 0);
+    ok('tombol buka pengaturan ada', (await ambil(page, 'btnOpenPerm')).tampil);
+    await page.click('#btnOpenPerm');
+    sama('helper bukaPengaturanNotif dipanggil', await page.evaluate(() => window.__bukaPengaturan), 1);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Beranda: banner izin mengikuti izinNotifAktif ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: false });
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('banner izin tampil saat izin false', (await ambil(page, 'izinStrip')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await page.evaluate(() => window.__jalankanMuat());
+    ok('banner izin sembunyi saat izin true', !(await ambil(page, 'izinStrip')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Notifikasi: daftar menunggu ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await bukaRute(page, '#/notifikasi');
+    ok('kartu izin sembunyi', !(await ambil(page, 'permCard')).tampil);
+    ok('daftar notif tampil', (await ambil(page, 'notifWrap')).tampil);
+    const kartu = await page.evaluate(() => document.querySelectorAll('#notifList .card').length);
+    sama('2 usulan menunggu', kartu, 2);
+    const mentah = await page.evaluate(() => [...document.querySelectorAll('#notifList .notif__raw')].map((x) => x.textContent));
+    ok('teks mentah tampil', mentah[0].includes('Transfer masuk Rp250.000'), mentah[0]);
+    const parse = await page.evaluate(() => [...document.querySelectorAll('#notifList .notif__parse')].map((x) => x.textContent));
+    ok('arah + nominal usulan 1', parse[0].includes('Masuk') && parse[0].includes('Rp250.000'), parse[0]);
+    ok('arah + nominal usulan 2', parse[1].includes('Keluar') && parse[1].includes('Rp45.000'), parse[1]);
+    const meta = await page.evaluate(() => [...document.querySelectorAll('#notifList .card__meta')].map((x) => x.textContent));
+    ok('akun & kategori tampil', meta[0].includes('Akun: blu') && meta[0].includes('Kategori: Transfer'), meta[0]);
+    ok('state kosong sembunyi', !(await ambil(page, 'notifKosong')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Notifikasi: catat usulan → transaksiSimpan {usul_id} ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await bukaRute(page, '#/notifikasi');
+    await page.evaluate(() => [...document.querySelectorAll('#notifList .card')][0].querySelector('.btn--primary').click());
+    ok('dialog catat tampil', (await ambil(page, 'dialog')).tampil);
+    const isiDlg = await ambil(page, 'dlgBody');
+    ok('dialog berisi teks mentah', isiDlg.teks.includes('Transfer masuk Rp250.000 dari BUDI'), isiDlg.teks.slice(0, 80));
+    sama('dialog berisi nominal', await page.evaluate(() => document.getElementById('dlgNominal').value), '250000');
+    ok('dialog berisi arah terpilih', await page.evaluate(() => [...document.querySelectorAll('#dlgBody .chip[aria-pressed="true"]')].map((c) => c.textContent).includes('Masuk')));
+    ok('dialog berisi akun terpilih', await page.evaluate(() => [...document.querySelectorAll('#dlgBody .chip[aria-pressed="true"]')].map((c) => c.textContent).includes('blu')));
+    sama('belum ada simpan sebelum konfirmasi', (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan').length, 0);
+    await page.evaluate(() => [...document.querySelectorAll('#dlgActions button')].find((b) => b.textContent === 'Catat').click());
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('sekali transaksiSimpan', simpan.length, 1);
+    sama('usul_id ikut', simpan[0][1].usul_id, 7);
+    sama('jenis dari arah', simpan[0][1].jenis, 'masuk');
+    sama('nominal usulan', simpan[0][1].nominal, 250000);
+    ok('dialog tertutup', !(await ambil(page, 'dialog')).tampil);
+    sama('daftar menunggu berkurang', await page.evaluate(() => document.querySelectorAll('#notifList .card').length), 1);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Notifikasi: dialog catat validasi + koreksi sebelum simpan ==');
+  {
+    const { page, errors } = await halamanM3c(browser, {
+      izin: true,
+      usulan: [{ id: 20, package: 'com.jago.digitalBanking', app: 'Jago', judul: '', teks_mentah: 'Ada aktivitas baru di rekeningmu.', arah: null, nominal: null, akun_id: null, kategori: null, merchant: null, waktu_notif: '2026-12-18 09:00:00', tanggal_usulan: '2026-12-18', status: 'menunggu', transaksi_id: null, decided_at: null }],
+    });
+    await bukaRute(page, '#/notifikasi');
+    await page.evaluate(() => [...document.querySelectorAll('#notifList .card')][0].querySelector('.btn--primary').click());
+    const isiDlg = await ambil(page, 'dlgBody');
+    ok('nominal tak terbaca tampil kosong', await page.evaluate(() => document.getElementById('dlgNominal').value === ''), isiDlg.teks.slice(0, 80));
+    ok('tanpa arah terpilih', await page.evaluate(() => document.querySelectorAll('#dlgBody .chip[aria-pressed="true"]').length === 0));
+    // Catat tanpa mengisi → pesan error, tidak memanggil bridge.
+    await page.evaluate(() => [...document.querySelectorAll('#dlgActions button')].find((b) => b.textContent === 'Catat').click());
+    ok('ditolak tanpa arah', (await ambil(page, 'dlgBody')).teks.includes('Pilih arah'));
+    sama('tidak ada transaksiSimpan', (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan').length, 0);
+    // Koreksi manual: arah Keluar, nominal 45.000, akun Jago → tersimpan dengan nilai koreksi.
+    await page.evaluate(() => [...document.querySelectorAll('#dlgBody .chip')].find((c) => c.textContent === 'Keluar').click());
+    await page.fill('#dlgNominal', '45.000');
+    await page.evaluate(() => [...document.querySelectorAll('#dlgBody .chip')].find((c) => c.textContent === 'Jago').click());
+    await page.evaluate(() => [...document.querySelectorAll('#dlgActions button')].find((b) => b.textContent === 'Catat').click());
+    const simpan = (await panggilan(page)).filter((p) => p[0] === 'transaksiSimpan');
+    sama('sekali transaksiSimpan setelah koreksi', simpan.length, 1);
+    sama('jenis koreksi', simpan[0][1].jenis, 'keluar');
+    sama('nominal koreksi (titik dibuang)', simpan[0][1].nominal, 45000);
+    sama('akun koreksi', simpan[0][1].akun_id, 2);
+    ok('dialog tertutup setelah sukses', !(await ambil(page, 'dialog')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Notifikasi: abaikan usulan ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await bukaRute(page, '#/notifikasi');
+    await page.evaluate(() => [...document.querySelectorAll('#notifList .card')][1].querySelector('.btn--secondary').click());
+    const abai = (await panggilan(page)).filter((p) => p[0] === 'notif' && p[1].aksi === 'abaikan');
+    sama('sekali abaikan', abai.length, 1);
+    sama('payload abaikan', abai[0][1], { aksi: 'abaikan', id: 8 });
+    sama('daftar menunggu berkurang', await page.evaluate(() => document.querySelectorAll('#notifList .card').length), 1);
+    await klikChip(page, 'notifTabs', 'Diabaikan');
+    const kartu = await page.evaluate(() => document.querySelectorAll('#notifList .card').length);
+    sama('tab diabaikan berisi 2', kartu, 2);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Notifikasi: tab dicatat + daftar kosong ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await bukaRute(page, '#/notifikasi');
+    await klikChip(page, 'notifTabs', 'Dicatat');
+    const panggil = (await panggilan(page)).filter((p) => p[0] === 'notif' && p[1].aksi === 'list').pop();
+    sama('payload list status', panggil[1], { aksi: 'list', status: 'dicatat' });
+    sama('1 usulan dicatat', await page.evaluate(() => document.querySelectorAll('#notifList .card').length), 1);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true, usulan: [] });
+    await bukaRute(page, '#/notifikasi');
+    ok('state kosong tampil', (await ambil(page, 'notifKosong')).tampil);
+    sama('tidak ada kartu', await page.evaluate(() => document.querySelectorAll('#notifList .card').length), 0);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  for (const [w, h] of [[360, 640], [412, 915]]) {
+    console.log('\n== Notifikasi layout ' + w + '×' + h + ' ==');
+    const { page, errors } = await halamanM3c(browser, { izin: true }, { width: w, height: h });
+    await bukaRute(page, '#/notifikasi');
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('kontras ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('teks ≥15px', cek.teksKecil.length === 0, cek.teksKecil.join('; '));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+}
+
+async function ujiPengaturan(browser) {
+  console.log('\n== Pengaturan: izin, harga, versi ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: true });
+    await bukaRute(page, '#/pengaturan');
+    sama('tag izin aktif', (await ambil(page, 'setIzinTag')).teks, 'Aktif');
+    ok('teks izin aktif', (await ambil(page, 'setIzinTxt')).teks.includes('membaca notifikasi'), (await ambil(page, 'setIzinTxt')).teks);
+    ok('harga emas tampil', (await ambil(page, 'setHarga')).teks.includes('Rp2.293.800'), (await ambil(page, 'setHarga')).teks);
+    ok('sumber harga', (await ambil(page, 'setHargaTime')).teks.includes('UBS Lifestyle'));
+    ok('versi app tampil', (await page.evaluate(() => document.body.textContent)).includes('Versi 1.0 (1)'));
+    await page.click('#btnSetIzin');
+    sama('helper buka pengaturan dari Pengaturan', await page.evaluate(() => window.__bukaPengaturan), 1);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+  {
+    const { page, errors } = await halamanM3c(browser, { izin: false });
+    await bukaRute(page, '#/pengaturan');
+    sama('tag izin belum aktif', (await ambil(page, 'setIzinTag')).teks, 'Belum aktif');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Pengaturan: perbarui harga emas ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/pengaturan');
+    await page.click('#btnSetRefresh');
+    await page.evaluate(() => window.__jalankanMuat());
+    const panggil = (await panggilan(page)).filter((p) => p[0] === 'hargaEmas');
+    sama('sekali hargaEmas', panggil.length, 1);
+    sama('payload paksa', panggil[0][1], { paksa: true });
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Pengaturan: ekspor CSV sukses ==');
+  {
+    const { page, errors } = await halamanM3c(browser);
+    await bukaRute(page, '#/pengaturan');
+    await page.click('#btnExport');
+    await page.evaluate(() => window.__jalankanMuat());
+    const panggil = (await panggilan(page)).filter((p) => p[0] === 'exportCsv');
+    sama('sekali exportCsv', panggil.length, 1);
+    sama('dest absolut dari helper', panggil[0][1], { dest: '/sdcard/Download/keuangan.csv' });
+    ok('alert sukses tampil', (await ambil(page, 'exportOk')).tampil);
+    ok('jumlah baris', (await ambil(page, 'exportCount')).teks.includes('15 transaksi'), (await ambil(page, 'exportCount')).teks);
+    sama('path hasil', (await ambil(page, 'exportPath')).teks, '/sdcard/Download/keuangan.csv');
+    ok('alert error sembunyi', !(await ambil(page, 'exportError')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Pengaturan: ekspor CSV error ==');
+  {
+    const { page, errors } = await halamanM3c(browser, { exportError: 'Penyimpanan penuh' });
+    await bukaRute(page, '#/pengaturan');
+    await page.click('#btnExport');
+    await page.evaluate(() => window.__jalankanMuat());
+    const err = await ambil(page, 'exportError');
+    ok('alert error tampil', err.tampil);
+    ok('pesan error tampil', err.teks.includes('Penyimpanan penuh'), err.teks);
+    ok('alert sukses sembunyi', !(await ambil(page, 'exportOk')).tampil);
+    ok('tombol aktif lagi', !(await page.evaluate(() => document.getElementById('btnExport').disabled)));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Pengaturan: ekspor CSV tanpa pathExportCsv (fallback) ==');
+  {
+    // HP/build lama tanpa helper Java: jangan menebak path akar filesystem,
+    // tampilkan error jelas dan jangan panggil exportCsv sama sekali.
+    const { page, errors } = await halamanM3c(browser);
+    await page.evaluate(() => { delete window.NativeBridge.pathExportCsv; window.__panggilan = []; });
+    await bukaRute(page, '#/pengaturan');
+    await page.click('#btnExport');
+    await page.evaluate(() => window.__jalankanMuat());
+    const panggil = (await panggilan(page)).filter((p) => p[0] === 'exportCsv');
+    sama('exportCsv tidak dipanggil', panggil.length, 0);
+    const err = await ambil(page, 'exportError');
+    ok('alert error tampil', err.tampil);
+    ok('pesan penyimpanan tampil', err.teks.includes('Penyimpanan ekspor tidak tersedia'), err.teks);
+    ok('alert sukses sembunyi', !(await ambil(page, 'exportOk')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Pengaturan: ekspor CSV pathExportCsv null ==');
+  {
+    // Helper ada tapi mengembalikan null (storage eksternal tidak tersedia).
+    const { page, errors } = await halamanM3c(browser);
+    await page.evaluate(() => { window.NativeBridge.pathExportCsv = function () { return null; }; window.__panggilan = []; });
+    await bukaRute(page, '#/pengaturan');
+    await page.click('#btnExport');
+    await page.evaluate(() => window.__jalankanMuat());
+    const panggil = (await panggilan(page)).filter((p) => p[0] === 'exportCsv');
+    sama('exportCsv tidak dipanggil', panggil.length, 0);
+    ok('alert error tampil', (await ambil(page, 'exportError')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  for (const [w, h] of [[360, 640], [412, 915]]) {
+    console.log('\n== Pengaturan layout ' + w + '×' + h + ' ==');
+    const { page, errors } = await halamanM3c(browser, {}, { width: w, height: h });
+    await bukaRute(page, '#/pengaturan');
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+    ok('kontras ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('teks ≥15px', cek.teksKecil.length === 0, cek.teksKecil.join('; '));
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+}
+
+async function ujiRouter(browser) {
+  console.log('\n== Router hash + stub layar ==');
+  const { page, errors } = await halamanBaru(browser, 'data');
+  await page.evaluate(() => window.__jalankanMuat());
+
+  const tabAktif = () => page.evaluate(() => {
+    const t = [...document.querySelectorAll('.tab')].filter((x) => x.getAttribute('aria-current') === 'page').map((x) => x.dataset.tab);
+    return { aktif: t, tabbar: !!document.getElementById('tabbar').offsetHeight };
+  });
+  sama('default = beranda', (await tabAktif()).aktif, ['beranda']);
+
+  await page.evaluate(() => { location.hash = '#/dompet'; });
+  await page.evaluate(() => window.__jalankanMuat && window.__jalankanMuat());
+  let s = await tabAktif();
+  ok('tabbar tampil di dompet', s.tabbar);
+  sama('tab dompet aktif', s.aktif, ['dompet']);
+  ok('layar dompet tampil', !!(await page.evaluate(() => document.getElementById('scr-dompet').offsetHeight)));
+  ok('beranda sembunyi', !(await ambil(page, 'scr-beranda')).tampil);
+
+  await page.evaluate(() => { location.hash = '#/emas/baru'; });
+  sama('judul form emas', (await ambil(page, 'emasFormTitle')).teks, 'Tambah emas');
+  sama('back ke emas', await page.evaluate(() => document.querySelector('#scr-emasform .appbar .iconbtn').getAttribute('href')), '#/emas');
+  sama('tab emas aktif', (await tabAktif()).aktif, ['emas']);
+
+  await page.evaluate(() => { location.hash = '#/notifikasi'; });
+  sama('judul notifikasi', (await ambil(page, 'h-notif')).teks, 'Notifikasi');
+  sama('tab notifikasi aktif', (await tabAktif()).aktif, ['notifikasi']);
+
+  await page.evaluate(() => { location.hash = '#/pengaturan'; });
+  sama('judul pengaturan', (await ambil(page, 'h-set')).teks, 'Pengaturan');
+  ok('tabbar sembunyi di pengaturan', !(await tabAktif()).tabbar);
+  sama('back ke beranda', await page.evaluate(() => document.querySelector('#scr-set .appbar .iconbtn').getAttribute('href')), '#/beranda');
+
+  await page.evaluate(() => { location.hash = '#/tidak-ada'; });
+  sama('rute asing → beranda', (await tabAktif()).aktif, ['beranda']);
+
+  ok('tanpa console.error (router)', errors.length === 0, errors.join(' | '));
+  await page.close();
+}
+
+async function ujiViewport(browser, lebar, tinggi) {
+  console.log('\n== Layout ' + lebar + '×' + tinggi + ' ==');
+  const { page, errors } = await halamanBaru(browser, 'data', { width: lebar, height: tinggi });
+  await page.evaluate(() => window.__jalankanMuat());
+  const cek = await page.evaluate(CEK_HALAMAN);
+  ok('overflow 0', cek.overflow.length === 0, cek.overflow.join('; '));
+  ok('sentuh ≥44', cek.sentuh.length === 0, cek.sentuh.join('; '));
+  ok('kontras ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+  const dalam = await page.evaluate(() => {
+    const f = document.querySelector('.frame').getBoundingClientRect();
+    return { lebar: f.width, kanan: f.right };
+  });
+  ok('frame muat viewport', dalam.kanan <= lebar + 0.5, JSON.stringify(dalam));
+  ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+  await page.close();
+}
+
+(async () => {
+  if (!fs.existsSync(path.join(DIR, 'index.html'))) {
+    console.error('index.html tidak ada di ' + DIR);
+    process.exit(2);
+  }
+  const browser = await chromium.launch({ headless: true, executablePath: cariChrome() });
+  try {
+    await ujiBeranda(browser);
+    await ujiDompet(browser);
+    await ujiEmas(browser);
+    await ujiNotif(browser);
+    await ujiPengaturan(browser);
+    await ujiRouter(browser);
+    await ujiViewport(browser, 360, 640);
+    await ujiViewport(browser, 412, 915);
+  } finally {
+    await browser.close();
+  }
+  console.log('\nHASIL: ' + lulus + ' lulus, ' + gagal + ' gagal');
+  if (gagal) {
+    console.log('Gagal:');
+    pesanGagal.forEach((p) => console.log(' - ' + p));
+    process.exit(1);
+  }
+})();

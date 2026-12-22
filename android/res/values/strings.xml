@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sceatt</string>
+    <string name="widget_nama">Total aset</string>
+    <string name="widget_memuat">Memuat total…</string>
+    <string name="widget_rincian_kosong">Dompet, emas, dan simpanan belum diisi</string>
+</resources>

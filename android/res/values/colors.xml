@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Token warna widget = design.md §2 (tema Doctor Doom), disalin nilainya. -->
+<resources>
+    <color name="widget_latar">#FF181F1D</color>
+    <color name="widget_teks">#FFE9EDE6</color>
+    <color name="widget_redup">#FF9CA9A2</color>
+    <color name="widget_emas">#FFD8AE4E</color>
+    <color name="widget_garis">#FF5F6E66</color>
+</resources>

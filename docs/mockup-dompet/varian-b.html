@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dompet — Kelompok (mockup varian B)</title>
+<link rel="stylesheet" href="dompet.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-saving" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a2 2 0 0 0-2-2z"/><path d="M19 5H7a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v2a2 2 0 0 0 2 2h9"/><circle cx="16" cy="12" r="1"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-masuk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol>
+  <symbol id="i-keluar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></symbol>
+  <!-- 4 ikon baru menu fitur (Lucide ISC, grid 24, stroke 2) -->
+  <symbol id="i-anggaran" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+  <symbol id="i-utang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 8h2"/><path d="M6 12h2"/></symbol>
+</svg>
+
+<div class="frame">
+  <div class="layar">
+    <section class="screen" aria-label="Dompet">
+      <header class="appbar">
+        <h1 class="appbar__title">Dompet</h1>
+        <a class="iconbtn" href="#/dompet/baru/keluar" aria-label="Tambah transaksi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></a>
+      </header>
+      <div class="scroll">
+        <article class="card">
+          <div class="card__head">
+            <h2 class="card__title">Saldo akun</h2>
+          </div>
+          <div>
+            <p class="label">Saldo total</p>
+            <p class="amt--lg" id="saldoTotal">Rp4.850.000</p>
+          </div>
+          <ul class="acct">
+          <li class="acct__row"><span class="acct__nama">blu</span><span class="acct__val">Rp3.120.000</span></li>
+          <li class="acct__row"><span class="acct__nama">Jago</span><span class="acct__val">Rp1.480.000</span></li>
+          <li class="acct__row"><span class="acct__nama">GoPay</span><span class="acct__val">Rp250.000</span></li>
+          </ul>
+        </article>
+
+        <section class="sec" aria-labelledby="hKlpUang">
+          <h2 class="sec__title" id="hKlpUang">Uang</h2>
+          <div class="fb-card">
+          <a class="fb-row" href="#/simpanan">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-saving"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Simpanan</span>
+              <span class="fb-row__m gold">Rp15,2 jt</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="hKlpPerencanaan">
+          <h2 class="sec__title" id="hKlpPerencanaan">Perencanaan</h2>
+          <div class="fb-card">
+          <a class="fb-row" href="#/anggaran">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-anggaran"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Anggaran</span>
+              <span class="fb-row__m ">Sisa Rp1,2 jt</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a class="fb-row" href="#/target">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Target</span>
+              <span class="fb-row__m ">3 aktif</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a class="fb-row" href="#/berulang">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Berulang</span>
+              <span class="fb-row__m ">4 aktif</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          </div>
+        </section>
+        <section class="sec" aria-labelledby="hKlpCatatan">
+          <h2 class="sec__title" id="hKlpCatatan">Catatan</h2>
+          <div class="fb-card">
+          <a class="fb-row" href="#/utang">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-utang"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Utang & piutang</span>
+              <span class="fb-row__m up">Neto +Rp800 rb</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          <a class="fb-row" href="#/laporan">
+            <span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-buku"/></svg></span>
+            <span class="fb-row__main">
+              <span class="fb-row__t">Laporan</span>
+              <span class="fb-row__m ">November</span>
+            </span>
+          <svg class="ic ic--20 fb-row__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </a>
+          </div>
+        </section>
+
+        <div class="filters">
+          <div class="field">
+            <label class="field__label" for="fBulan">Bulan</label>
+            <select class="control" id="fBulan"><option selected>Desember 2026</option></select>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblFAkun">Akun</p>
+            <div class="chips" id="fAkun" role="group" aria-labelledby="lblFAkun">
+              <button type="button" class="chip" aria-pressed="true">Semua</button>
+              <button type="button" class="chip" aria-pressed="false">blu</button>
+              <button type="button" class="chip" aria-pressed="false">Jago</button>
+              <button type="button" class="chip" aria-pressed="false">GoPay</button>
+            </div>
+          </div>
+        </div>
+
+        <a class="row" href="#/dompet/1">
+          <span class="row__ic down"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg></span>
+          <span class="row__main">
+            <span class="row__title">Makan</span>
+            <span class="row__meta"><span>blu</span><span>18 Des</span></span>
+          </span>
+          <span class="row__amt down">−Rp45.000</span>
+        </a>
+        <a class="row" href="#/dompet/1">
+          <span class="row__ic up"><svg class="ic" aria-hidden="true"><use href="#i-masuk"/></svg></span>
+          <span class="row__main">
+            <span class="row__title">Gaji</span>
+            <span class="row__meta"><span>blu</span><span>17 Des</span></span>
+          </span>
+          <span class="row__amt up">+Rp8.500.000</span>
+        </a>
+        <a class="row" href="#/dompet/1">
+          <span class="row__ic down"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg></span>
+          <span class="row__main">
+            <span class="row__title">Tagihan</span>
+            <span class="row__meta"><span>Jago</span><span>16 Des</span></span>
+          </span>
+          <span class="row__amt down">−Rp285.000</span>
+        </a>
+        <a class="row" href="#/dompet/1">
+          <span class="row__ic down"><svg class="ic" aria-hidden="true"><use href="#i-keluar"/></svg></span>
+          <span class="row__main">
+            <span class="row__title">Transport</span>
+            <span class="row__meta"><span>GoPay</span><span>15 Des</span></span>
+          </span>
+          <span class="row__amt down">−Rp52.000</span>
+        </a>
+        <a class="row" href="#/dompet/1">
+          <span class="row__ic up"><svg class="ic" aria-hidden="true"><use href="#i-masuk"/></svg></span>
+          <span class="row__main">
+            <span class="row__title">Transfer</span>
+            <span class="row__meta"><span>Jago</span><span>14 Des</span></span>
+          </span>
+          <span class="row__amt up">+Rp126.000</span>
+        </a>
+      </div>
+    </section>
+  </div>
+  <nav class="tabbar" aria-label="Navigasi utama">
+    <a class="tab" href="#/beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+    <a class="tab" href="#/dompet" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+    <a class="tab" href="#/emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+    <a class="tab" href="#/notifikasi"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>Notifikasi</a>
+  </nav>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "keterangan": "SINTETIS — dibuat sendiri. Gojek tidak punya akun bawaan, jadi akun usulan harus NULL (dipilih di dialog Catat).",
+  "sifat": "SINTETIS",
+  "sumber": "dibuat untuk menguji pemetaan akun dari label app",
+  "package": "com.gojek.app",
+  "judul": "Gojek",
+  "teks": "Pembayaran Rp25.000 di GoFood berhasil",
+  "waktu_notif": "2026-12-19T15:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "arah": "keluar", "nominal": 25000, "akun": null }
+}

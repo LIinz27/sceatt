@@ -1,0 +1,202 @@
+/* Mockup tata letak menu fitur layar Dompet.
+   Token :root disalin apa adanya dari docs/design.md §2 (tema Doctor Doom) + token
+   khusus mockup di blok kedua (usulan, belum ada di app.css).
+   Aturan dasar di bawah disalin dari android/assets/app.css supaya render setara app. */
+:root{
+  color-scheme:dark;
+  /* warna — 8 token, tema Doctor Doom (MCU): besi gelap, jubah hijau, emas */
+  --bg: #0E1211;
+  --surface: #181F1D;
+  --text: #E9EDE6;
+  --muted: #9CA9A2;
+  --border: #5F6E66;
+  --primary: #D8AE4E;
+  --cloak: #5FAE7F;
+  --danger: #FF7C6B;
+  /* tipografi — 4 langkah, judul serif sistem */
+  --fs-sm: 15px;
+  --fs-md: 18px;
+  --fs-lg: 22px;
+  --fs-xl: 27px;
+  --lh-tight: 1.25;
+  --lh-normal: 1.45;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --font-ui: system-ui, Roboto, "Noto Sans", sans-serif;
+  --font-display: "Noto Serif", serif;
+  --font-mono: ui-monospace, monospace;
+  /* jarak — basis 4 px */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  /* radius — 2 nilai; sudut tajam pelat besi */
+  --r-1: 2px;
+  --r-2: 4px;
+  /* elevasi — 1 tingkat, offset keras tanpa blur */
+  --shadow-1: 0 3px 0 0 #050807;
+  /* struktur & target sentuh */
+  --touch-min: 44px;
+  --control-h: 48px;
+  --appbar-h: 56px;
+  --pad-x: 16px;
+  --ring: 2px;
+
+  /* ── token khusus mockup (usulan; belum ada di app.css) ────────────────
+     --target-48: target sentuh minimal yang diminta brief menu fitur (48 dp).
+     --plate:     sisi pelat ikon menu (36 = kelipatan 4). */
+  --target-48: 48px;
+  --plate: 36px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+html{color:var(--text);background:var(--bg);overflow:hidden}
+body{font-family:var(--font-ui);font-size:var(--fs-md);line-height:var(--lh-normal);color:var(--text);overflow:hidden}
+h1,h2,p,ul,li{margin:0;padding:0}
+h1,h2{text-wrap:balance}
+ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:var(--ring) solid var(--primary);outline-offset:2px}
+
+.ic{width:24px;height:24px;flex:none;display:block}
+.ic--20{width:20px;height:20px}
+.ic--16{width:16px;height:16px}
+
+/* kerangka layar */
+.frame{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;height:100vh;height:100dvh;margin-inline:auto;background:var(--bg);overflow:hidden}
+.layar{display:flex;flex-direction:column;flex:1;min-height:0}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0}
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-4) var(--pad-x) var(--sp-5)}
+.scroll > *{flex:none}
+
+/* AppBar */
+.appbar{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:var(--appbar-h);padding:0 var(--sp-2);background:var(--bg);border-bottom:1px solid var(--border)}
+.appbar__title{flex:1;min-width:0;padding-inline-start:var(--sp-2);font-family:var(--font-display);font-size:var(--fs-xl);line-height:var(--lh-tight);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--touch-min);height:var(--touch-min);padding:0;border:0;border-radius:var(--r-1);background:transparent;color:var(--text);text-decoration:none}
+.iconbtn:active{opacity:.85}
+
+/* tombol & tautan (salinan app.css) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;min-height:var(--control-h);padding:0 var(--sp-4);border:0;border-radius:var(--r-1);background:transparent;color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight);text-align:center;text-decoration:none;white-space:nowrap}
+.btn:active{opacity:.85}
+.btn--secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+
+/* tab bar bawah */
+.tabbar{flex:none;display:flex;background:var(--bg);border-top:1px solid var(--border)}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:4px 2px;border-top:2px solid transparent;color:var(--muted);text-decoration:none;font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.tab[aria-current="page"]{color:var(--primary);border-top-color:var(--primary)}
+
+/* angka & label */
+.num{font-variant-numeric:tabular-nums}
+.amt--lg{font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt--md{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--cloak)}
+.down{color:var(--danger)}
+.gold{color:var(--primary)}
+.label{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+
+/* kartu */
+.card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text)}
+.card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.card__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.divider{border:0;border-top:1px solid var(--border);margin:0}
+.acct{display:flex;flex-direction:column}
+.acct__row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:44px;border-top:1px solid var(--border);font-size:var(--fs-md)}
+.acct__nama{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct__val{font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* filter & baris transaksi (salinan app.css) */
+.filters{display:flex;flex-direction:column;gap:var(--sp-3)}
+.field{display:flex;flex-direction:column;gap:var(--sp-1)}
+.field__label{font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--fw-bold)}
+.control{display:block;width:100%;height:var(--control-h);padding:0 var(--sp-3);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-md);line-height:var(--lh-normal)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-2);padding-bottom:2px}
+.chip{flex:none;height:var(--touch-min);padding:0 var(--sp-3);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.chip[aria-pressed="true"]{border-color:var(--cloak);border-width:2px;color:var(--cloak)}
+.row{display:flex;align-items:center;gap:var(--sp-3);min-height:72px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);text-decoration:none}
+.row:active{opacity:.85}
+.row__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row__title{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row__meta{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+.row__amt{flex:none;font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row__ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px}
+.stack{display:flex;flex-direction:column;gap:var(--sp-2)}
+
+/* dialog (salinan app.css §3.4) */
+.scrim{position:fixed;inset:0;background:var(--bg);opacity:.72;z-index:10}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:var(--sp-4);width:min(380px,100% - 32px);max-height:calc(100% - 48px);overflow-y:auto;padding:20px var(--sp-4);border:1px solid var(--border);border-radius:var(--r-2);background:var(--surface);box-shadow:var(--shadow-1);z-index:11}
+.dialog__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.dialog__actions{display:flex;flex-direction:column;gap:var(--sp-2)}
+
+/* ── BAGIAN BARU: menu fitur Dompet ────────────────────────────────────────
+   Pelat ikon: kotak besi 36 px di atas --bg, ikon 20 px currentColor.
+   Semua target sentuh menu >= 48 px (--target-48), tanpa tinggi tetap:
+   hanya min-height supaya aman saat font-scale Android dinaikkan. */
+.sec{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sec__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.plate{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--plate);height:var(--plate);border:1px solid var(--border);border-radius:var(--r-1);background:var(--bg);color:var(--primary)}
+.plate .ic{width:20px;height:20px}
+
+/* A. Grid pelat 2 kolom */
+.va-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.va-tile{display:flex;flex-direction:column;gap:var(--sp-2);min-height:var(--target-48);padding:var(--sp-3);border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);text-decoration:none}
+.va-tile:active{opacity:.85}
+.va-tile__top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-2)}
+.va-tile__chev{color:var(--muted)}
+.va-tile__txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+/* Judul tile tidak dipotong ellipsis: kalau font sistem diperbesar, judul boleh
+   turun 2 baris (baris grid stretch, tinggi baris ikut). */
+.va-tile__t{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);overflow-wrap:anywhere;text-wrap:balance}
+.va-tile__m{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.va-tile__m.up{color:var(--cloak)}
+.va-tile__m.down{color:var(--danger)}
+.va-tile__m.gold{color:var(--primary)}
+
+/* B. Kelompok berjudul + baris list */
+.fb-card{border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface)}
+.fb-row{display:flex;align-items:center;gap:var(--sp-3);min-height:64px;padding:var(--sp-2) var(--sp-4);color:var(--text);text-decoration:none}
+.fb-row + .fb-row,.fb-row + .fb-div{border-top:1px solid var(--border)}
+.fb-row:active{opacity:.85}
+.fb-row__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fb-row__t{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-row__m{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-row__m.up{color:var(--cloak)}
+.fb-row__m.down{color:var(--danger)}
+.fb-row__m.gold{color:var(--primary)}
+.fb-row__chev{color:var(--muted)}
+.fb-div{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);background:var(--bg);color:var(--muted);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-normal)}
+
+/* C. Kartu ringkasan + Lihat semua fitur */
+.vc-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.vc-kpi__i{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vc-kpi__l{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-kpi__v{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-kpi__v.up{color:var(--cloak)}
+.vc-kpi__v.down{color:var(--danger)}
+/* Tautan aksi di kepala kartu: pola .link app.css, target 48 dp. */
+.vc-all{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--target-48);padding:0 var(--sp-1);border:0;background:transparent;color:var(--primary);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight);white-space:nowrap}
+.vc-all:active{opacity:.85}
+
+/* daftar di dialog Semua fitur */
+.fd-list{display:flex;flex-direction:column}
+.fd-list .fb-row{padding-inline:0}
+.fd-list .fb-row + .fb-row{border-top:1px solid var(--border)}
+
+/* hover hanya untuk perangkat ber-hover (design.md §3) */
+@media (hover:hover){
+  .va-tile:hover{border-color:var(--primary)}
+  .fb-row:hover .fb-row__t{color:var(--primary)}
+  .vc-all:hover{opacity:.92}
+}
+
+/* Usulan aksesibilitas (brief): semua target sentuh layar Dompet >= 48 dp.
+   Chrome lama di app.css memakai --touch-min 44; di mockup ini dinaikkan lewat
+   override lokal, bukan dengan mengubah app.css/design.md. */
+.iconbtn{width:var(--target-48);height:var(--target-48)}
+.chip{height:var(--target-48);min-width:var(--target-48)}

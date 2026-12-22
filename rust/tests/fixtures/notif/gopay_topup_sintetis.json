@@ -1,0 +1,11 @@
+{
+  "keterangan": "SINTETIS — contoh komunitas top-up GoPay, bukan sampel asli aplikasi GoPay 2026. Hanya menguji parser generik; rules per-app GoPay menunggu sampel asli (spec §6 backlog).",
+  "sifat": "SINTETIS",
+  "sumber": "github.com/moneytoring/moneytoring README via docs/riset/riset-harga-ubs-dan-notifikasi.md §B3",
+  "package": "com.gojek.gopay",
+  "judul": "GoPay",
+  "teks": "Top up saldo sebesar Rp10.000 via ATM Bersama Permata berhasil.",
+  "waktu_notif": "2026-12-19T14:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "arah": "masuk", "nominal": 10000, "akun": "GoPay" }
+}

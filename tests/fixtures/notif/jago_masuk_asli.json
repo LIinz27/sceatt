@@ -1,0 +1,11 @@
+{
+  "keterangan": "Sampel ASLI satu-satunya: payload notifikasi Jago (uang masuk) yang ditangkap dari Android, title kosong, bahasa Inggris.",
+  "sifat": "ASLI",
+  "sumber": "docs/riset/riset-harga-ubs-dan-notifikasi.md §B2 (fathiraz/flowbell, dikutip apa adanya)",
+  "package": "com.jago.digitalBanking",
+  "judul": "",
+  "teks": "You've received Rp126.000 from PT BUZZER INDONESIA. Need help? Contact Tanya Jago at 1500 746.",
+  "waktu_notif": "2026-12-19T10:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "arah": "masuk", "nominal": 126000, "akun": "Jago" }
+}

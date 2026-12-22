@@ -1,0 +1,2491 @@
+{
+ "varian-a-360": {
+  "innerWidth": 360,
+  "innerHeight": 640,
+  "docScrollW": 360,
+  "docScrollH": 640,
+  "scroll": {
+   "clientH": 519,
+   "scrollH": 1350,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 53,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 21,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Target 3 aktif",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Berulang 4 aktif",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Laporan November",
+     "w": 158,
+     "h": 116.3
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": ".sec (semua)",
+   "top": 298.8,
+   "height": 408.2,
+   "sections": 1
+  },
+  "menuItems": 6,
+  "menuInFirstView": false,
+  "txTop": 900.5,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 424.2,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": null,
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 132
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 132
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 132
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 132
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 132
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 132
+   }
+  ],
+  "headGap": null,
+  "tabOrder": [
+   {
+    "tag": "a",
+    "cls": "iconbtn",
+    "txt": "Tambah transaksi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Target 3 aktif",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Berulang 4 aktif",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Utang & piutang Neto +Rp800 rb",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "a",
+    "cls": "va-tile",
+    "txt": "Laporan November",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 158,
+    "h": 116
+   },
+   {
+    "tag": "select",
+    "cls": "control",
+    "txt": "Desember 2026",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Semua",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 75,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "blu",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Jago",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 59,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "GoPay",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 70,
+    "h": 48
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Makan blu18 Des −Rp45.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Gaji blu17 Des +Rp8.500.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Tagihan Jago16 Des −Rp285.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transport GoPay15 Des −Rp52.00",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transfer Jago14 Des +Rp126.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Beranda",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Dompet",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Emas",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Notifikasi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "body",
+    "cls": "",
+    "txt": "Dompet Saldo akun Saldo total ",
+    "fv": false,
+    "ow": "0px",
+    "os": "none",
+    "oc": "rgb(233, 237, 230)",
+    "off": "0px",
+    "w": 360,
+    "h": 640
+   }
+  ]
+ },
+ "varian-a-360-menu": {
+  "scrollTopMenu": 291
+ },
+ "varian-a-412": {
+  "innerWidth": 412,
+  "innerHeight": 915,
+  "docScrollW": 412,
+  "docScrollH": 915,
+  "scroll": {
+   "clientH": 794,
+   "scrollH": 1350,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 53,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 21,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Target 3 aktif",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Berulang 4 aktif",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "a",
+     "cls": "va-tile",
+     "txt": "Laporan November",
+     "w": 184,
+     "h": 116.3
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": ".sec (semua)",
+   "top": 298.8,
+   "height": 408.2,
+   "sections": 1
+  },
+  "menuItems": 6,
+  "menuInFirstView": true,
+  "txTop": 900.5,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 424.2,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": null,
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 158
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 158
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 158
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 158
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 158
+   },
+   {
+    "cls": "va-tile__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 158
+   }
+  ],
+  "headGap": null
+ },
+ "varian-b-360": {
+  "innerWidth": 360,
+  "innerHeight": 640,
+  "docScrollW": 360,
+  "docScrollH": 640,
+  "scroll": {
+   "clientH": 519,
+   "scrollH": 1470,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 55,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 21,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Target 3 aktif",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Berulang 4 aktif",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Laporan November",
+     "w": 326,
+     "h": 64
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": ".sec (semua)",
+   "top": 298.8,
+   "height": 528.5,
+   "sections": 3
+  },
+  "menuItems": 6,
+  "menuInFirstView": false,
+  "txTop": 1020.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 544.5,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": null,
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 214
+   }
+  ],
+  "headGap": null,
+  "tabOrder": [
+   {
+    "tag": "a",
+    "cls": "iconbtn",
+    "txt": "Tambah transaksi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Target 3 aktif",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Berulang 4 aktif",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Utang & piutang Neto +Rp800 rb",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "fb-row",
+    "txt": "Laporan November",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 326,
+    "h": 64
+   },
+   {
+    "tag": "select",
+    "cls": "control",
+    "txt": "Desember 2026",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Semua",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 75,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "blu",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Jago",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 59,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "GoPay",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 70,
+    "h": 48
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Makan blu18 Des −Rp45.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Gaji blu17 Des +Rp8.500.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Tagihan Jago16 Des −Rp285.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transport GoPay15 Des −Rp52.00",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transfer Jago14 Des +Rp126.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Beranda",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Dompet",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Emas",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Notifikasi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "body",
+    "cls": "",
+    "txt": "Dompet Saldo akun Saldo total ",
+    "fv": false,
+    "ow": "0px",
+    "os": "none",
+    "oc": "rgb(233, 237, 230)",
+    "off": "0px",
+    "w": 360,
+    "h": 640
+   }
+  ]
+ },
+ "varian-b-360-menu": {
+  "scrollTopMenu": 291
+ },
+ "varian-b-412": {
+  "innerWidth": 412,
+  "innerHeight": 915,
+  "docScrollW": 412,
+  "docScrollH": 915,
+  "scroll": {
+   "clientH": 794,
+   "scrollH": 1470,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 55,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 21,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Target 3 aktif",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Berulang 4 aktif",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Laporan November",
+     "w": 378,
+     "h": 64
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": ".sec (semua)",
+   "top": 298.8,
+   "height": 528.5,
+   "sections": 3
+  },
+  "menuItems": 6,
+  "menuInFirstView": false,
+  "txTop": 1020.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 544.5,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": null,
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 266
+   }
+  ],
+  "headGap": null
+ },
+ "varian-c-360": {
+  "innerWidth": 360,
+  "innerHeight": 640,
+  "docScrollW": 360,
+  "docScrollH": 640,
+  "scroll": {
+   "clientH": 519,
+   "scrollH": 1140,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 50,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 16,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "vc-all",
+     "txt": "Lihat semua fitur",
+     "w": 142.4,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": "article#hRingkas",
+   "top": 298.8,
+   "height": 198.5
+  },
+  "menuItems": 0,
+  "menuInFirstView": true,
+  "txTop": 690.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 214.5,
+  "plateInfo": null,
+  "dlgState": {
+   "dialogHidden": true,
+   "scrimHidden": true,
+   "dialogVisible": false,
+   "rows": 6,
+   "rect": null,
+   "expanded": "false"
+  },
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "card__title",
+    "t": "Selain saldo",
+    "lines": 1,
+    "w": 133.9
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 0,
+    "w": 0
+   }
+  ],
+  "headGap": {
+   "titleRight": 166.9,
+   "btnLeft": 184.6,
+   "gap": 17.6,
+   "btnRight": 327,
+   "cardInnerRight": 328
+  },
+  "tabOrder": [
+   {
+    "tag": "select",
+    "cls": "control",
+    "txt": "Desember 2026",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Semua",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 75,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "blu",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "Jago",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 59,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "chip",
+    "txt": "GoPay",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 70,
+    "h": 48
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Makan blu18 Des −Rp45.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Gaji blu17 Des +Rp8.500.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Tagihan Jago16 Des −Rp285.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transport GoPay15 Des −Rp52.00",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "row",
+    "txt": "Transfer Jago14 Des +Rp126.000",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 328,
+    "h": 72
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Beranda",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Dompet",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Emas",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "a",
+    "cls": "tab",
+    "txt": "Notifikasi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 90,
+    "h": 64
+   },
+   {
+    "tag": "body",
+    "cls": "",
+    "txt": "Dompet Saldo akun Saldo total ",
+    "fv": false,
+    "ow": "0px",
+    "os": "none",
+    "oc": "rgb(233, 237, 230)",
+    "off": "0px",
+    "w": 360,
+    "h": 640
+   },
+   {
+    "tag": "a",
+    "cls": "iconbtn",
+    "txt": "Tambah transaksi",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 48,
+    "h": 48
+   },
+   {
+    "tag": "button",
+    "cls": "vc-all",
+    "txt": "Lihat semua fitur",
+    "fv": true,
+    "ow": "2px",
+    "os": "solid",
+    "oc": "rgb(216, 174, 78)",
+    "off": "2px",
+    "w": 142,
+    "h": 48
+   }
+  ]
+ },
+ "varian-c-buka-360": {
+  "innerWidth": 360,
+  "innerHeight": 640,
+  "docScrollW": 360,
+  "docScrollH": 640,
+  "scroll": {
+   "clientH": 519,
+   "scrollH": 1140,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px",
+   "4px"
+  ],
+  "shadows": 1,
+  "shadowsList": [
+   "rgb(5, 8, 7) 0px 3px 0px 0px"
+  ],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 64,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 23,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "vc-all",
+     "txt": "Lihat semua fitur",
+     "w": 142.4,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 294,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 294,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 294,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Target 3 aktif",
+     "w": 294,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Berulang 4 aktif",
+     "w": 294,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Laporan November",
+     "w": 294,
+     "h": 64
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": "article#hRingkas",
+   "top": 298.8,
+   "height": 198.5
+  },
+  "menuItems": 0,
+  "menuInFirstView": true,
+  "txTop": 690.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 214.5,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": {
+   "dialogHidden": false,
+   "scrimHidden": false,
+   "dialogVisible": true,
+   "rows": 6,
+   "rect": {
+    "x": 16,
+    "y": 53,
+    "w": 328,
+    "h": 534
+   },
+   "expanded": "true"
+  },
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "card__title",
+    "t": "Selain saldo",
+    "lines": 1,
+    "w": 133.9
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 214
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 214
+   }
+  ],
+  "headGap": {
+   "titleRight": 166.9,
+   "btnLeft": 184.6,
+   "gap": 17.6,
+   "btnRight": 327,
+   "cardInnerRight": 328
+  }
+ },
+ "varian-c-interaksi-360": {
+  "before": {
+   "d": true,
+   "s": true,
+   "x": "false"
+  },
+  "opened": {
+   "d": false,
+   "s": false,
+   "x": "true",
+   "focus": "btnTutupFitur"
+  },
+  "trapAllInDialog": true,
+  "trapFocusVisible": true,
+  "trap": [
+   {
+    "inDlg": true,
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Utang & piutang Neto +",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Target 3 aktif",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Berulang 4 aktif",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Laporan November",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Tutup",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Utang & piutang Neto +",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true
+   }
+  ],
+  "afterEsc": {
+   "d": true,
+   "s": true,
+   "x": "false",
+   "focus": "btnSemuaFitur"
+  }
+ },
+ "varian-c-360-menu": {
+  "scrollTopMenu": 291
+ },
+ "varian-c-412": {
+  "innerWidth": 412,
+  "innerHeight": 915,
+  "docScrollW": 412,
+  "docScrollH": 915,
+  "scroll": {
+   "clientH": 794,
+   "scrollH": 1140,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px"
+  ],
+  "shadows": 0,
+  "shadowsList": [],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 50,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 16,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "vc-all",
+     "txt": "Lihat semua fitur",
+     "w": 142.4,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": "article#hRingkas",
+   "top": 298.8,
+   "height": 198.5
+  },
+  "menuItems": 0,
+  "menuInFirstView": true,
+  "txTop": 690.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 214.5,
+  "plateInfo": null,
+  "dlgState": {
+   "dialogHidden": true,
+   "scrimHidden": true,
+   "dialogVisible": false,
+   "rows": 6,
+   "rect": null,
+   "expanded": "false"
+  },
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "card__title",
+    "t": "Selain saldo",
+    "lines": 1,
+    "w": 133.9
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 0,
+    "w": 0
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 0,
+    "w": 0
+   }
+  ],
+  "headGap": {
+   "titleRight": 166.9,
+   "btnLeft": 236.6,
+   "gap": 69.6,
+   "btnRight": 379,
+   "cardInnerRight": 380
+  }
+ },
+ "varian-c-buka-412": {
+  "innerWidth": 412,
+  "innerHeight": 915,
+  "docScrollW": 412,
+  "docScrollH": 915,
+  "scroll": {
+   "clientH": 794,
+   "scrollH": 1140,
+   "scrollTop": 0
+  },
+  "fonts": [
+   "15px/400/system-ui",
+   "15px/700/system-ui",
+   "18px/400/system-ui",
+   "18px/700/system-ui",
+   "22px/700/Noto Serif",
+   "22px/700/system-ui",
+   "27px/700/Noto Serif"
+  ],
+  "radii": [
+   "2px",
+   "4px"
+  ],
+  "shadows": 1,
+  "shadowsList": [
+   "rgb(5, 8, 7) 0px 3px 0px 0px"
+  ],
+  "colorsUsed": [
+   "#0E1211",
+   "#181F1D",
+   "#5F6E66",
+   "#5FAE7F",
+   "#9CA9A2",
+   "#D8AE4E",
+   "#E9EDE6",
+   "#FF7C6B"
+  ],
+  "offPalette": [],
+  "colorsOffExample": {},
+  "contrast": {
+   "pairs": 64,
+   "min": 6.27,
+   "below45": [],
+   "countBelow45": 0
+  },
+  "targets": {
+   "count": 23,
+   "minW": 48,
+   "minH": 48,
+   "below48": [],
+   "list": [
+    {
+     "tag": "a",
+     "cls": "iconbtn",
+     "txt": "Tambah transaksi",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "vc-all",
+     "txt": "Lihat semua fitur",
+     "w": 142.4,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Semua",
+     "w": 74.8,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "blu",
+     "w": 48,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "Jago",
+     "w": 59.5,
+     "h": 48
+    },
+    {
+     "tag": "button",
+     "cls": "chip",
+     "txt": "GoPay",
+     "w": 69.8,
+     "h": 48
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Simpanan Rp15,2 jt",
+     "w": 346,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Utang & piutang Neto +Rp800 rb",
+     "w": 346,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Anggaran Sisa Rp1,2 jt",
+     "w": 346,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Target 3 aktif",
+     "w": 346,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Berulang 4 aktif",
+     "w": 346,
+     "h": 64
+    },
+    {
+     "tag": "a",
+     "cls": "fb-row",
+     "txt": "Laporan November",
+     "w": 346,
+     "h": 64
+    }
+   ]
+  },
+  "outsideX": [],
+  "clipped": [],
+  "menu": {
+   "sel": "article#hRingkas",
+   "top": 298.8,
+   "height": 198.5
+  },
+  "menuItems": 0,
+  "menuInFirstView": true,
+  "txTop": 690.8,
+  "txTopTanpaMenu": 476.3,
+  "menuCost": 214.5,
+  "plateInfo": {
+   "plate": [
+    36,
+    36
+   ],
+   "icon": [
+    20,
+    20
+   ],
+   "count": 6
+  },
+  "dlgState": {
+   "dialogHidden": false,
+   "scrimHidden": false,
+   "dialogVisible": true,
+   "rows": 6,
+   "rect": {
+    "x": 16,
+    "y": 191,
+    "w": 380,
+    "h": 534
+   },
+   "expanded": "true"
+  },
+  "lines": [
+   {
+    "cls": "card__title",
+    "t": "Saldo akun",
+    "lines": 1,
+    "w": 123.8
+   },
+   {
+    "cls": "card__title",
+    "t": "Selain saldo",
+    "lines": 1,
+    "w": 133.9
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Simpanan",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Utang & piutang",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Anggaran",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Target",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Berulang",
+    "lines": 1,
+    "w": 266
+   },
+   {
+    "cls": "fb-row__t",
+    "t": "Laporan",
+    "lines": 1,
+    "w": 266
+   }
+  ],
+  "headGap": {
+   "titleRight": 166.9,
+   "btnLeft": 236.6,
+   "gap": 69.6,
+   "btnRight": 379,
+   "cardInnerRight": 380
+  }
+ },
+ "varian-c-interaksi-412": {
+  "before": {
+   "d": true,
+   "s": true,
+   "x": "false"
+  },
+  "opened": {
+   "d": false,
+   "s": false,
+   "x": "true",
+   "focus": "btnTutupFitur"
+  },
+  "trapAllInDialog": true,
+  "trapFocusVisible": true,
+  "trap": [
+   {
+    "inDlg": true,
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Utang & piutang Neto +",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Target 3 aktif",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Berulang 4 aktif",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Laporan November",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Tutup",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Simpanan Rp15,2 jt",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Utang & piutang Neto +",
+    "fv": true
+   },
+   {
+    "inDlg": true,
+    "txt": "Anggaran Sisa Rp1,2 jt",
+    "fv": true
+   }
+  ],
+  "afterEsc": {
+   "d": true,
+   "s": true,
+   "x": "false",
+   "focus": "btnSemuaFitur"
+  }
+ }
+}

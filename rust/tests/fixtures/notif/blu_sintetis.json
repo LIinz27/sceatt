@@ -1,0 +1,11 @@
+{
+  "keterangan": "SINTETIS — ilustrasi vendor (Moni), bukan notifikasi blu asli. Hanya menguji parser generik; rules per-app blu menunggu sampel asli dari HP Sir (spec §6 backlog).",
+  "sifat": "SINTETIS",
+  "sumber": "moni.id/catat-otomatis/blu (label 'Contoh ilustrasi') via docs/riset/riset-harga-ubs-dan-notifikasi.md §B1",
+  "package": "com.bcadigital.blu",
+  "judul": "blu",
+  "teks": "Pembayaran QRIS Rp45.000 ke WARUNG BU SRI berhasil",
+  "waktu_notif": "2026-12-19T13:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "arah": "keluar", "nominal": 45000, "akun": "blu" }
+}

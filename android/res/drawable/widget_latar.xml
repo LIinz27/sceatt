@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pelat besi: latar surface, garis border 1dp, radius 2dp (design.md §2.4). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/widget_latar" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/widget_garis" />
+    <corners android:radius="2dp" />
+</shape>

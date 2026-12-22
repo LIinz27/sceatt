@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sceatt</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- Ikon Lucide (lucide.dev, ISC) inline: grid 24, stroke 2, currentColor. -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-masuk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 7 7 17"/><path d="M17 17H7V7"/></symbol>
+  <symbol id="i-keluar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 17 10-10"/><path d="M7 7h10v10"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+  <symbol id="i-saving" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1V7a2 2 0 0 0-2-2z"/><path d="M19 5H7a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1v2a2 2 0 0 0 2 2h9"/><circle cx="16" cy="12" r="1"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <!-- ikon menu fitur Dompet (varian A) -->
+  <symbol id="i-anggaran" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"/><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/></symbol>
+  <symbol id="i-utang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-buku" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M16 12h2"/><path d="M16 8h2"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/><path d="M6 8h2"/><path d="M6 12h2"/></symbol>
+</svg>
+
+<div class="frame">
+  <div class="layar" id="layar">
+
+    <!-- 1. BERANDA -->
+    <section class="screen" id="scr-beranda" aria-label="Beranda">
+      <header class="appbar">
+        <h1 class="appbar__title" id="h-beranda">Sceatt</h1>
+        <a class="iconbtn" href="#/notifikasi" aria-label="Notifikasi">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="badge" id="bellBadge" hidden>0</span>
+        </a>
+        <a class="iconbtn" href="#/pengaturan" aria-label="Pengaturan">
+          <svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>
+        </a>
+      </header>
+
+      <div class="scroll" id="berandaScroll">
+        <div class="hero">
+          <p class="label">Total kekayaan</p>
+          <p class="amt--xl hero__total" id="totalKekayaan"><span class="skel skel--xl"></span></p>
+          <p class="hero__meta" id="totalMeta">Memuat…</p>
+          <p class="hero__meta hero__rincian" id="totalRincian" hidden></p>
+        </div>
+
+        <a class="notifstrip" id="notifStrip" href="#/notifikasi" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="notifstrip__txt" id="notifStripTxt"></span>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+
+        <a class="notifstrip" id="izinStrip" href="#/notifikasi" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <span class="notifstrip__txt">Akses notifikasi belum aktif. Aktifkan supaya mutasi blu, Jago, dan GoPay terbaca otomatis.</span>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+
+        <div class="stack" id="berandaLoading" aria-busy="true">
+          <span class="sr-only">Memuat ringkasan…</span>
+          <div class="skel skel--card"></div>
+          <div class="skel skel--card"></div>
+        </div>
+
+        <div class="stack" id="berandaData" hidden>
+          <article class="card">
+            <div class="card__head">
+              <h2 class="card__title">Dompet</h2>
+              <a class="link" href="#/dompet">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div>
+              <p class="label">Saldo total</p>
+              <p class="amt--lg" id="dompetTotal">Rp0</p>
+            </div>
+            <ul class="acct" id="acctRows"></ul>
+          </article>
+
+          <article class="card">
+            <div class="card__head">
+              <h2 class="card__title">Emas</h2>
+              <a class="link" href="#/emas">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="grid2">
+              <div class="col">
+                <p class="label">Total gram</p>
+                <p class="amt--lg" id="emasGram">0 g</p>
+              </div>
+              <div class="col">
+                <p class="label">Nilai sekarang</p>
+                <p class="amt--lg" id="emasNilai">Rp0</p>
+              </div>
+            </div>
+            <p class="card__meta">Modal <span class="num" id="emasModal">Rp0</span></p>
+            <p class="amt amt--md" id="emasSelisih"></p>
+            <hr class="divider">
+            <p class="label">Harga UBS</p>
+            <p class="card__meta harga-emas" id="emasHarga" hidden></p>
+            <p class="card__meta" id="emasSumber" hidden></p>
+            <div class="alert" id="emasTanpaHarga" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+              <div>
+                <p class="alert__title">Harga emas belum ada</p>
+                <p class="alert__body">Nilai dan selisih baru bisa dihitung setelah harga diambil.</p>
+                <a class="link" href="#/emas">Buka layar Emas</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__head">
+              <h2 class="card__title">Simpanan</h2>
+              <a class="link" href="#/simpanan">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="grid2">
+              <div class="col">
+                <p class="label">Nilai sekarang</p>
+                <p class="amt--lg" id="simpananNilai">Rp0</p>
+              </div>
+              <div class="col">
+                <p class="label">Bunga bulan ini</p>
+                <p class="amt--lg" id="simpananBungaBulan">Rp0</p>
+              </div>
+            </div>
+            <p class="card__meta">Pokok <span class="num" id="simpananPokok">Rp0</span> · bunga berjalan <span class="num" id="simpananBungaBerjalan">Rp0</span></p>
+            <div class="alert alert--warn" id="simpananJatuhStrip" role="alert" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+              <div>
+                <p class="alert__title">Deposito mendekati jatuh tempo</p>
+                <p class="alert__body" id="simpananJatuhTxt"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card" id="berandaUtang" hidden>
+            <div class="card__head">
+              <h2 class="card__title">Utang &amp; piutang</h2>
+              <a class="link" href="#/utang">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="grid2">
+              <div class="col">
+                <p class="label">Piutang</p>
+                <p class="amt--lg up" id="utBerPiutang">Rp0</p>
+              </div>
+              <div class="col">
+                <p class="label">Utang</p>
+                <p class="amt--lg down" id="utBerUtang">Rp0</p>
+              </div>
+            </div>
+            <p class="card__meta" id="utBerMeta"></p>
+          </article>
+
+          <article class="card" id="anggaranCard" hidden>
+            <div class="card__head">
+              <h2 class="card__title">Anggaran</h2>
+              <a class="link" href="#/anggaran">Kelola<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="stack" id="anggaranRingkas"></div>
+          </article>
+          <article class="card" id="tagihanCard" hidden>
+            <div class="card__head">
+              <h2 class="card__title">Tagihan mendatang</h2>
+              <a class="link" href="#/berulang">Kelola<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="stack" id="tagihanList"></div>
+          </article>
+          <article class="card" id="targetCard" hidden>
+            <div class="card__head">
+              <h2 class="card__title">Target tabungan</h2>
+              <a class="link" href="#/target">Kelola<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+            <div class="stack" id="targetRingkas"></div>
+          </article>
+
+          <article class="card">
+            <h2 class="card__title" id="bulanJudul">Bulan ini</h2>
+            <div class="grid2">
+              <div class="col">
+                <p class="label">Pemasukan</p>
+                <p class="amt amt--md up" id="sumMasuk">+Rp0</p>
+              </div>
+              <div class="col">
+                <p class="label">Pengeluaran</p>
+                <p class="amt amt--md down" id="sumKeluar">−Rp0</p>
+              </div>
+            </div>
+            <p class="card__meta">Sisa bulan ini <span class="amt up" id="sumSisa">+Rp0</span></p>
+          </article>
+        </div>
+
+        <div id="berandaKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-wallet"/></svg>
+            <p class="empty__title">Belum ada data</p>
+            <p class="empty__body">Catat pemasukan atau pengeluaran pertama, atau tambahkan emas untuk melihat total kekayaan.</p>
+          </div>
+        </div>
+
+        <div class="alert alert--error" id="berandaError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat ringkasan</p>
+            <p class="alert__body" id="berandaErrorTxt"></p>
+            <button class="link" id="btnCobaLagi" type="button">Coba lagi</button>
+          </div>
+        </div>
+
+        <div class="quick" id="berandaQuick" hidden>
+          <a class="btn btn--secondary btn--compact" id="quickMasuk" href="#/dompet/baru/masuk"><svg class="ic ic--20" aria-hidden="true"><use href="#i-plus"/></svg>Pemasukan</a>
+          <a class="btn btn--secondary btn--compact" href="#/dompet/baru/keluar"><svg class="ic ic--20" aria-hidden="true"><use href="#i-plus"/></svg>Pengeluaran</a>
+          <a class="btn btn--secondary btn--compact quick__wide" href="#/emas/baru"><svg class="ic ic--20" aria-hidden="true"><use href="#i-coins"/></svg>Beli Emas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DOMPET -->
+    <section class="screen" id="scr-dompet" hidden aria-labelledby="h-dompet">
+      <header class="appbar">
+        <h1 class="appbar__title" id="h-dompet">Dompet</h1>
+        <a class="iconbtn" href="#/dompet/baru/keluar" aria-label="Tambah transaksi">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll" id="dompetScroll">
+        <article class="card">
+          <div class="card__head">
+            <h2 class="card__title">Saldo akun</h2>
+            <a class="link" href="#/beranda">Beranda<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+          </div>
+          <div>
+            <p class="label">Saldo total</p>
+            <p class="amt--lg" id="dompetSaldoTotal">Rp0</p>
+          </div>
+          <ul class="acct" id="dompetAcctRows"></ul>
+        </article>
+
+        <section class="sec" aria-labelledby="hFitur">
+          <h2 class="sec__title" id="hFitur">Fitur</h2>
+          <div class="va-grid" id="menuFitur">
+            <a class="va-tile" href="#/simpanan">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-saving"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Simpanan</span>
+                <span class="va-tile__m gold" id="mfSimpanan">-</span>
+              </span>
+            </a>
+            <a class="va-tile" href="#/anggaran">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-anggaran"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Anggaran</span>
+                <span class="va-tile__m" id="mfAnggaran">-</span>
+              </span>
+            </a>
+            <a class="va-tile" href="#/target">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Target</span>
+                <span class="va-tile__m" id="mfTarget">-</span>
+              </span>
+            </a>
+            <a class="va-tile" href="#/berulang">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Berulang</span>
+                <span class="va-tile__m" id="mfBerulang">-</span>
+              </span>
+            </a>
+            <a class="va-tile" href="#/utang">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-utang"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Utang &amp; piutang</span>
+                <span class="va-tile__m" id="mfUtang">-</span>
+              </span>
+            </a>
+            <a class="va-tile" href="#/laporan">
+              <span class="va-tile__top"><span class="plate"><svg class="ic" aria-hidden="true"><use href="#i-buku"/></svg></span><svg class="ic ic--20 va-tile__chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>
+              <span class="va-tile__txt">
+                <span class="va-tile__t">Laporan</span>
+                <span class="va-tile__m" id="mfLaporan">-</span>
+              </span>
+            </a>
+          </div>
+        </section>
+
+        <div class="filters">
+          <div class="field">
+            <label class="field__label" for="fBulan">Bulan</label>
+            <select class="control" id="fBulan"></select>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblFAkun">Akun</p>
+            <div class="chips" id="fAkun" role="group" aria-labelledby="lblFAkun"></div>
+          </div>
+        </div>
+
+        <div class="stack" id="txList"></div>
+
+        <div id="txKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-receipt"/></svg>
+            <p class="empty__title">Belum ada transaksi</p>
+            <p class="empty__body">Tidak ada transaksi untuk filter ini. Ubah filter atau tambah transaksi.</p>
+            <a class="btn btn--secondary" href="#/dompet/baru/keluar">Tambah transaksi</a>
+          </div>
+        </div>
+
+        <div class="alert alert--error" id="dompetError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat transaksi</p>
+            <p class="alert__body" id="dompetErrorTxt"></p>
+            <button class="link" type="button" id="btnDompetLagi">Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. FORM TRANSAKSI (baru/ubah) -->
+    <section class="screen" id="scr-txform" hidden aria-labelledby="txFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" id="txBack" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="txFormTitle">Catat pengeluaran</h1>
+      </header>
+      <form class="form" id="formTx" novalidate>
+        <div class="draftstrip" id="draftTx" hidden>
+          <p class="draftstrip__txt" id="draftTxTxt">Draft dipulihkan</p>
+          <button class="link" type="button">Buang draft</button>
+        </div>
+        <div class="field">
+          <p class="field__label" id="lblJenis">Jenis</p>
+          <div class="seg" role="group" aria-labelledby="lblJenis">
+            <button type="button" class="seg__btn" id="segMasuk" aria-pressed="false">+ Masuk</button>
+            <button type="button" class="seg__btn" id="segKeluar" aria-pressed="true">− Keluar</button>
+          </div>
+        </div>
+        <div class="field" id="fldNominal">
+          <label class="field__label" for="inNominal">Nominal (Rp)</label>
+          <input class="control" id="inNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 45000">
+          <p class="field__help" id="helpNominal">Ketik angka saja, mis. 45000 atau 45000,50. Titik ribuan muncul sendiri.</p>
+          <p class="field__err" id="errNominal" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errNominalTxt"></span></p>
+        </div>
+        <div class="field" id="fldKat">
+          <label class="field__label" for="inKat" id="lblKat">Kategori</label>
+          <input class="control" id="inKat" type="text" autocomplete="off" maxlength="60" placeholder="mis. Makan">
+          <div class="chips" id="chipsKat" role="group" aria-labelledby="lblKat"></div>
+          <p class="field__err" id="errKat" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errKatTxt"></span></p>
+        </div>
+        <div class="field" id="fldAkun">
+          <p class="field__label" id="lblAkun">Akun</p>
+          <div class="chips" id="chipsAkun" role="group" aria-labelledby="lblAkun"></div>
+          <p class="field__err" id="errAkun" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errAkunTxt"></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="inTgl">Tanggal</label>
+          <input class="control" id="inTgl" type="date">
+        </div>
+        <div class="field">
+          <label class="field__label" for="inCatatan">Catatan (opsional)</label>
+          <input class="control" id="inCatatan" type="text" autocomplete="off" maxlength="200" placeholder="mis. QRIS Warung Bu Sri">
+        </div>
+        <div class="alert alert--error" id="txFormError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal menyimpan</p>
+            <p class="alert__body" id="txFormErrorTxt"></p>
+          </div>
+        </div>
+        <button class="btn btn--danger-ghost" id="txHapus" type="button" hidden>Hapus transaksi</button>
+      </form>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formTx" id="btnSimpanTx">Simpan</button>
+      </div>
+    </section>
+
+    <!-- 3. EMAS -->
+    <section class="screen" id="scr-emas" hidden aria-labelledby="h-emas">
+      <header class="appbar">
+        <h1 class="appbar__title" id="h-emas">Emas</h1>
+        <a class="iconbtn" href="#/emas/baru" aria-label="Tambah kepemilikan emas">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <article class="card">
+          <h2 class="card__title" id="priceTitle">Harga UBS</h2>
+          <div class="price2">
+            <div class="col">
+              <p class="label">Harga beli 1 g</p>
+              <p class="amt amt--md" id="hargaBeli">—</p>
+            </div>
+            <div class="col">
+              <p class="label">Buyback 1 g</p>
+              <p class="amt amt--md" id="hargaBuyback">—</p>
+            </div>
+          </div>
+          <p class="card__meta" id="hargaSumber">Sumber: UBS Lifestyle</p>
+          <p class="card__meta" id="hargaWaktu"></p>
+          <div class="alert alert--warn" id="priceStale" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal mengambil harga baru</p>
+              <p class="alert__body" id="priceStaleTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--secondary" id="btnRefreshEmas" type="button">
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span id="btnRefreshEmasTxt">Perbarui harga</span>
+          </button>
+        </article>
+
+        <div class="tot">
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Nilai sekarang</p>
+              <p class="amt amt--md" id="emasTotalNilai">Rp0</p>
+            </div>
+            <div class="col">
+              <p class="label">Modal</p>
+              <p class="amt amt--md" id="emasTotalModal">Rp0</p>
+            </div>
+          </div>
+          <p class="label">Total gram <span class="num" id="emasTotalGram">0 g</span></p>
+          <p class="amt amt--md" id="emasTotalSelisih"></p>
+        </div>
+
+        <section class="sec">
+          <div class="sec__head">
+            <h2 class="sec__title">Kepemilikan emas</h2>
+            <p class="sec__meta" id="emasRingkas"></p>
+          </div>
+          <div class="stack" id="emasList"></div>
+          <div id="emasKosong" hidden>
+            <div class="empty">
+              <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-coins"/></svg>
+              <p class="empty__title">Belum ada emas</p>
+              <p class="empty__body">Catat kepemilikan emas pertama untuk melihat nilai dan selisihnya.</p>
+              <a class="btn btn--secondary" href="#/emas/baru">Tambah emas</a>
+            </div>
+          </div>
+          <div class="alert alert--error" id="emasError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal memuat emas</p>
+              <p class="alert__body" id="emasErrorTxt"></p>
+              <button class="link" id="btnEmasLagi" type="button">Coba lagi</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3b. FORM TAMBAH EMAS -->
+    <section class="screen" id="scr-emasform" hidden aria-labelledby="emasFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/emas" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="emasFormTitle">Tambah emas</h1>
+      </header>
+      <form class="form" id="formEmas" novalidate>
+        <div class="draftstrip" id="draftEmas" hidden>
+          <p class="draftstrip__txt" id="draftEmasTxt">Draft dipulihkan</p>
+          <button class="link" type="button">Buang draft</button>
+        </div>
+        <div class="field" id="fldGram">
+          <label class="field__label" for="inGram">Gram</label>
+          <input class="control" id="inGram" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5">
+          <p class="field__help">Boleh desimal maks 3 angka, mis. 0,5 atau 2,515.</p>
+          <p class="field__err" id="errGram" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errGramTxt"></span></p>
+        </div>
+        <div class="field" id="fldHargaE">
+          <label class="field__label" for="inHargaE">Harga beli (Rp)</label>
+          <div class="seg" role="group" aria-label="Cara isi harga beli">
+            <button type="button" class="seg__btn" id="segTotal" aria-pressed="true">Total</button>
+            <button type="button" class="seg__btn" id="segPer" aria-pressed="false">Per gram</button>
+          </div>
+          <input class="control" id="inHargaE" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 10900000">
+          <p class="field__help" id="hargaEHelp">Isi total yang dibayar untuk emas ini.</p>
+          <p class="field__err" id="errHargaE" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errHargaETxt"></span></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="inTglE">Tanggal beli</label>
+          <input class="control" id="inTglE" type="date">
+        </div>
+        <div class="field">
+          <label class="field__label" for="inCatE">Catatan (opsional)</label>
+          <input class="control" id="inCatE" type="text" autocomplete="off" maxlength="200" placeholder="mis. Antam 5 g">
+        </div>
+        <div class="alert alert--error" id="emasFormError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal menyimpan emas</p>
+            <p class="alert__body" id="emasFormErrorTxt"></p>
+          </div>
+        </div>
+        <button class="btn btn--danger-ghost" id="emasHapus" type="button" hidden>Hapus emas</button>
+      </form>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formEmas" id="btnSimpanEmas">Simpan emas</button>
+      </div>
+    </section>
+
+    <!-- 3c. SIMPANAN (tabungan/deposito berbunga) -->
+    <section class="screen" id="scr-simpanan" hidden aria-labelledby="h-simpanan">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-simpanan">Simpanan</h1>
+        <a class="iconbtn" href="#/simpanan/baru" aria-label="Tambah simpanan">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <div class="tot">
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Nilai sekarang</p>
+              <p class="amt amt--md" id="spTotalNilai">Rp0</p>
+            </div>
+            <div class="col">
+              <p class="label">Pokok</p>
+              <p class="amt amt--md" id="spTotalPokok">Rp0</p>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Bunga berjalan</p>
+              <p class="amt amt--md up" id="spTotalBunga">Rp0</p>
+            </div>
+            <div class="col">
+              <p class="label">Bunga bulan ini</p>
+              <p class="amt amt--md" id="spBungaBulan">Rp0</p>
+            </div>
+          </div>
+          <p class="card__meta">Bunga disimpan sebelum pajak. Pajak 20% ditampilkan per simpanan.</p>
+        </div>
+
+        <section class="sec">
+          <div class="sec__head">
+            <h2 class="sec__title">Daftar simpanan</h2>
+            <p class="sec__meta" id="spRingkas"></p>
+          </div>
+          <div class="stack" id="spList"></div>
+          <div id="spKosong" hidden>
+            <div class="empty">
+              <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-saving"/></svg>
+              <p class="empty__title">Belum ada simpanan</p>
+              <p class="empty__body">Catat tabungan atau deposito untuk melihat bunga berjalan dan jatuh temponya.</p>
+              <a class="btn btn--secondary" href="#/simpanan/baru">Tambah simpanan</a>
+            </div>
+          </div>
+          <div class="alert alert--error" id="spError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal memuat simpanan</p>
+              <p class="alert__body" id="spErrorTxt"></p>
+              <button class="link" id="btnSpLagi" type="button">Coba lagi</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3d. FORM / DETAIL SIMPANAN -->
+    <section class="screen" id="scr-simpananform" hidden aria-labelledby="spFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/simpanan" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="spFormTitle">Tambah simpanan</h1>
+      </header>
+      <div class="scroll">
+        <article class="card" id="spBungaCard" hidden>
+          <h2 class="card__title">Bunga berjalan</h2>
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Hari berjalan</p>
+              <p class="amt amt--md" id="spBHari">0</p>
+            </div>
+            <div class="col">
+              <p class="label">Nilai sekarang</p>
+              <p class="amt amt--md" id="spBNilai">Rp0</p>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Bunga kotor</p>
+              <p class="amt amt--md up" id="spBKotor">Rp0</p>
+            </div>
+            <div class="col">
+              <p class="label">Pajak 20%</p>
+              <p class="amt amt--md down" id="spBPajak">Rp0</p>
+            </div>
+          </div>
+          <p class="card__meta">Bersih setelah pajak <span class="num amt" id="spBBersih">Rp0</span> · bunga bulan ini <span class="num amt" id="spBBulan">Rp0</span></p>
+          <div id="spBProyeksiWrap" hidden>
+            <hr class="divider">
+            <p class="label">Proyeksi jatuh tempo</p>
+            <p class="amt amt--md" id="spBProyeksi">Rp0</p>
+            <p class="card__meta" id="spBProyeksiMeta"></p>
+          </div>
+        </article>
+
+        <form class="form" id="formSimpanan" novalidate>
+          <div class="draftstrip" id="draftSp" hidden>
+            <p class="draftstrip__txt" id="draftSpTxt">Draft dipulihkan</p>
+            <button class="link" type="button">Buang draft</button>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inSpNama">Nama</label>
+            <input class="control" id="inSpNama" type="text" autocomplete="off" maxlength="60" placeholder="mis. bluSaving">
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblSpJenis">Jenis</p>
+            <div class="seg" role="group" aria-labelledby="lblSpJenis">
+              <button type="button" class="seg__btn" id="segTabungan" aria-pressed="true">Tabungan</button>
+              <button type="button" class="seg__btn" id="segDeposito" aria-pressed="false">Deposito</button>
+            </div>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblSpAkun">Akun</p>
+            <div class="chips" id="chipsSpAkun" role="group" aria-labelledby="lblSpAkun"></div>
+          </div>
+          <div class="field" id="fldSpPokok">
+            <label class="field__label" for="inSpPokok">Pokok (Rp)</label>
+            <input class="control" id="inSpPokok" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 10.000.000">
+            <p class="field__err" id="errSpPokok" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errSpPokokTxt"></span></p>
+          </div>
+          <div class="field" id="fldSpBunga">
+            <label class="field__label" for="inSpBunga">Bunga (% per tahun)</label>
+            <input class="control" id="inSpBunga" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 2,75">
+            <p class="field__help" id="spBungaHelp">Bunga bisa berubah; isi angka yang berlaku sekarang.</p>
+            <p class="field__err" id="errSpBunga" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errSpBungaTxt"></span></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inSpMulai">Tanggal mulai</label>
+            <input class="control" id="inSpMulai" type="date">
+          </div>
+          <div class="field">
+            <label class="field__label" for="inSpTenor">Tenor (bulan, khusus deposito)</label>
+            <input class="control" id="inSpTenor" type="number" min="1" max="120" inputmode="numeric" placeholder="mis. 3">
+            <p class="field__help">Kosongkan untuk tabungan. Jatuh tempo dihitung dari tanggal mulai.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inSpCatatan">Catatan (opsional)</label>
+            <input class="control" id="inSpCatatan" type="text" autocomplete="off" maxlength="200" placeholder="mis. bluSaving bunga 2,75%">
+          </div>
+          <div class="alert alert--error" id="spFormError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal menyimpan simpanan</p>
+              <p class="alert__body" id="spFormErrorTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--danger-ghost" id="spHapus" type="button" hidden>Hapus simpanan</button>
+        </form>
+      </div>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formSimpanan" id="btnSimpanSp">Simpan simpanan</button>
+      </div>
+    </section>
+
+    <!-- 3e. ANGGARAN (batas bulanan per kategori) -->
+    <section class="screen" id="scr-anggaran" hidden aria-labelledby="h-anggaran">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-anggaran">Anggaran</h1>
+        <a class="iconbtn" href="#/anggaran/baru" aria-label="Tambah anggaran">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <p class="card__meta" id="anggaranBulanMeta"></p>
+        <div class="stack" id="anggaranList"></div>
+        <div id="anggaranKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-target"/></svg>
+            <p class="empty__title">Belum ada anggaran</p>
+            <p class="empty__body">Tetapkan batas bulanan per kategori untuk melihat sisa dan peringatan saat mendekati batas.</p>
+            <a class="btn btn--secondary" href="#/anggaran/baru">Tambah anggaran</a>
+          </div>
+        </div>
+        <div class="alert alert--error" id="anggaranError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat anggaran</p>
+            <p class="alert__body" id="anggaranErrorTxt"></p>
+            <button class="link" id="btnAnggaranLagi" type="button">Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3f. FORM ANGGARAN -->
+    <section class="screen" id="scr-anggaranform" hidden aria-labelledby="angFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/anggaran" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="angFormTitle">Tambah anggaran</h1>
+      </header>
+      <div class="scroll">
+        <form class="form" id="formAnggaran" novalidate>
+          <div class="field" id="fldAngKat">
+            <label class="field__label" for="inAngKat" id="lblAngKat">Kategori</label>
+            <input class="control" id="inAngKat" type="text" autocomplete="off" maxlength="60" placeholder="mis. Makan">
+            <div class="chips" id="chipsAngKat" role="group" aria-labelledby="lblAngKat"></div>
+            <p class="field__err" id="errAngKat" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errAngKatTxt"></span></p>
+          </div>
+          <div class="field" id="fldAngBatas">
+            <label class="field__label" for="inAngBatas">Batas (Rp per bulan)</label>
+            <input class="control" id="inAngBatas" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 1.500.000">
+            <p class="field__help">Nol berarti batas ketat: setiap pengeluaran kategori ini langsung dihitung lewat.</p>
+            <p class="field__err" id="errAngBatas" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errAngBatasTxt"></span></p>
+          </div>
+          <div class="field" id="fldAngBulan">
+            <label class="field__label" for="inAngBulan">Bulan (opsional)</label>
+            <select class="control" id="inAngBulan"></select>
+            <p class="field__help">Pilih "Tiap bulan" untuk batas yang berlaku terus. Batas khusus satu bulan menimpa batas umum kategori yang sama.</p>
+            <p class="field__err" id="errAngBulan" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errAngBulanTxt"></span></p>
+          </div>
+          <div class="alert alert--error" id="angFormError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal menyimpan anggaran</p>
+              <p class="alert__body" id="angFormErrorTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--danger-ghost" id="angHapus" type="button" hidden>Hapus anggaran</button>
+        </form>
+      </div>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formAnggaran" id="btnSimpanAng">Simpan anggaran</button>
+      </div>
+    </section>
+
+    <!-- 3h. TRANSAKSI BERULANG (template tagihan & langganan) -->
+    <section class="screen" id="scr-berulang" hidden aria-labelledby="h-berulang">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-berulang">Transaksi berulang</h1>
+        <a class="iconbtn" href="#/berulang/baru" aria-label="Tambah template">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <p class="card__meta">Tagihan yang jatuh tempo ≤14 hari tampil di Beranda. Pencatatan selalu lewat konfirmasi, tidak pernah otomatis.</p>
+        <div class="stack" id="berulangList"></div>
+        <div id="berulangKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg>
+            <p class="empty__title">Belum ada template</p>
+            <p class="empty__body">Simpan langganan, tagihan, atau cicilan sekali; aplikasi mengingatkan saat jatuh tempo dan mencatatnya dengan satu tombol.</p>
+            <a class="btn btn--secondary" href="#/berulang/baru">Tambah template</a>
+          </div>
+        </div>
+        <div class="alert alert--error" id="berulangError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat template</p>
+            <p class="alert__body" id="berulangErrorTxt"></p>
+            <button class="link" id="btnBerulangLagi" type="button">Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3i. FORM TRANSAKSI BERULANG -->
+    <section class="screen" id="scr-berulangform" hidden aria-labelledby="brFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/berulang" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="brFormTitle">Tambah transaksi berulang</h1>
+      </header>
+      <div class="scroll">
+        <form class="form" id="formBerulang" novalidate>
+          <div class="field">
+            <label class="field__label" for="inBrNama">Nama tagihan</label>
+            <input class="control" id="inBrNama" type="text" autocomplete="off" maxlength="60" placeholder="mis. Listrik PLN">
+          </div>
+          <div class="field">
+            <label class="field__label" for="inBrNominal">Nominal (Rp)</label>
+            <input class="control" id="inBrNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 285.000">
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblArahBr">Jenis</p>
+            <div class="seg" role="group" aria-labelledby="lblArahBr">
+              <button type="button" class="seg__btn" id="segMasukBr" aria-pressed="false">+ Masuk</button>
+              <button type="button" class="seg__btn" id="segKeluarBr" aria-pressed="true">− Keluar</button>
+            </div>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblBrAkun">Akun</p>
+            <div class="chips" id="chipsBrAkun" role="group" aria-labelledby="lblBrAkun"></div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inBrKat" id="lblBrKat">Kategori</label>
+            <input class="control" id="inBrKat" type="text" autocomplete="off" maxlength="60" placeholder="mis. Tagihan">
+            <div class="chips" id="chipsBrKat" role="group" aria-labelledby="lblBrKat"></div>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblBrJadwal">Jadwal</p>
+            <div class="chips" id="chipsBrJadwal" role="group" aria-labelledby="lblBrJadwal"></div>
+            <p class="field__help">Bulanan mengikuti tanggal asli: 31 Jan → 28 Feb → 31 Mar, tidak melenceng setelah Februari.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inBrTanggal">Jatuh tempo berikutnya</label>
+            <input class="control" id="inBrTanggal" type="date">
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblBrAktif">Status</p>
+            <div class="chips" id="chipsBrAktif" role="group" aria-labelledby="lblBrAktif"></div>
+          </div>
+          <div class="alert alert--error" id="brFormError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal menyimpan template</p>
+              <p class="alert__body" id="brFormErrorTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--danger-ghost" id="brHapus" type="button" hidden>Hapus template</button>
+        </form>
+      </div>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formBerulang" id="btnSimpanBr">Simpan template</button>
+      </div>
+    </section>
+
+    <!-- 3g. LAPORAN BULANAN (per kategori, masuk vs keluar, tren, ekspor CSV) -->
+    <section class="screen" id="scr-laporan" hidden aria-labelledby="h-laporan">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-laporan">Laporan</h1>
+      </header>
+      <div class="scroll">
+        <div class="row2" id="lapPilihBulan">
+          <button class="iconbtn" id="lapPrev" type="button" aria-label="Bulan sebelumnya">
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+          </button>
+          <p class="lap__bulan" id="lapBulan">Desember 2026</p>
+          <button class="iconbtn" id="lapNext" type="button" aria-label="Bulan berikutnya">
+            <svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+
+        <div id="lapData">
+          <div class="tot">
+            <div class="grid2">
+              <div class="col">
+                <p class="label">Pemasukan</p>
+                <p class="amt amt--md up" id="lapMasuk">+Rp0</p>
+              </div>
+              <div class="col">
+                <p class="label">Pengeluaran</p>
+                <p class="amt amt--md down" id="lapKeluar">−Rp0</p>
+              </div>
+            </div>
+            <p class="card__meta">Saldo bulan <span class="amt" id="lapSaldo">Rp0</span></p>
+            <p class="card__meta" id="lapPersenMeta">Pengeluaran 0% dari pemasukan</p>
+          </div>
+
+          <article class="card">
+            <h2 class="card__title">Tren 6 bulan</h2>
+            <div class="tren" id="lapTren"></div>
+          </article>
+
+          <section class="sec">
+            <div class="sec__head">
+              <h2 class="sec__title">Pengeluaran per kategori</h2>
+              <p class="sec__meta" id="lapKatMeta"></p>
+            </div>
+            <div class="stack" id="lapKatList"></div>
+            <div id="lapKatKosong" hidden>
+              <div class="empty">
+                <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-receipt"/></svg>
+                <p class="empty__title">Belum ada pengeluaran</p>
+                <p class="empty__body">Tidak ada transaksi keluar di bulan ini. Pilih bulan lain atau catat pengeluaran dulu.</p>
+              </div>
+            </div>
+          </section>
+
+          <button class="btn btn--secondary" id="btnLapExport" type="button">
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-download"/></svg><span id="btnLapExportTxt">Ekspor CSV laporan</span>
+          </button>
+          <div class="alert alert--ok" id="lapExportOk" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <div>
+              <p class="alert__title" id="lapExportCount">CSV tersimpan</p>
+              <p class="alert__path" id="lapExportPath"></p>
+            </div>
+          </div>
+          <div class="alert alert--error" id="lapExportError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Ekspor gagal</p>
+              <p class="alert__body" id="lapExportErrorTxt"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert--error" id="laporanError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat laporan</p>
+            <p class="alert__body" id="laporanErrorTxt"></p>
+            <button class="link" id="btnLaporanLagi" type="button">Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3e. UTANG/PIUTANG -->
+    <section class="screen" id="scr-utang" hidden aria-labelledby="h-utang">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-utang">Utang &amp; piutang</h1>
+        <a class="iconbtn" href="#/utang/baru" aria-label="Tambah catatan utang">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <div class="tot">
+          <div class="grid2">
+            <div class="col">
+              <p class="label">Piutang (akan masuk)</p>
+              <p class="amt amt--md up" id="utTotalPiutang">Rp0</p>
+            </div>
+            <div class="col">
+              <p class="label">Utang (akan keluar)</p>
+              <p class="amt amt--md down" id="utTotalUtang">Rp0</p>
+            </div>
+          </div>
+          <div class="col">
+            <p class="label">Selisih (piutang − utang)</p>
+            <p class="amt amt--md" id="utTotalSaldo">Rp0</p>
+          </div>
+          <p class="card__meta">Hanya catatan yang belum lunas. Jatuh tempo terdekat ditandai.</p>
+        </div>
+
+        <section class="sec">
+          <div class="sec__head">
+            <h2 class="sec__title">Daftar</h2>
+            <p class="sec__meta" id="utRingkas"></p>
+          </div>
+          <div class="stack" id="utList"></div>
+          <div id="utKosong" hidden>
+            <div class="empty">
+              <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-receipt"/></svg>
+              <p class="empty__title">Belum ada catatan</p>
+              <p class="empty__body">Catat siapa yang berutang ke kamu dan ke siapa kamu berutang, dengan jatuh temponya.</p>
+              <a class="btn btn--secondary" href="#/utang/baru">Tambah catatan</a>
+            </div>
+          </div>
+          <div class="alert alert--error" id="utError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal memuat utang</p>
+              <p class="alert__body" id="utErrorTxt"></p>
+              <button class="link" id="btnUtLagi" type="button">Coba lagi</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3f. FORM UTANG/PIUTANG -->
+    <section class="screen" id="scr-utangform" hidden aria-labelledby="utFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/utang" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="utFormTitle">Tambah utang</h1>
+      </header>
+      <div class="scroll">
+        <form class="form" id="formUtang" novalidate>
+          <div class="field">
+            <label class="field__label" for="inUtPihak">Pihak</label>
+            <input class="control" id="inUtPihak" type="text" autocomplete="off" maxlength="60" placeholder="mis. Budi">
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblUtArah">Arah</p>
+            <div class="seg" role="group" aria-labelledby="lblUtArah">
+              <button type="button" class="seg__btn" id="segPiutang" aria-pressed="true">Piutang</button>
+              <button type="button" class="seg__btn" id="segUtang" aria-pressed="false">Utang</button>
+            </div>
+          </div>
+          <div class="field" id="fldUtNominal">
+            <label class="field__label" for="inUtNominal">Nominal (Rp)</label>
+            <input class="control" id="inUtNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 250.000">
+            <p class="field__err" id="errUtNominal" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errUtNominalTxt"></span></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inUtTanggal">Tanggal</label>
+            <input class="control" id="inUtTanggal" type="date">
+          </div>
+          <div class="field">
+            <label class="field__label" for="inUtJatuh">Jatuh tempo (opsional)</label>
+            <input class="control" id="inUtJatuh" type="date">
+            <p class="field__help">Kosongkan bila tanpa tenggat. Yang lewat ditandai di daftar.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inUtCatatan">Catatan (opsional)</label>
+            <input class="control" id="inUtCatatan" type="text" autocomplete="off" maxlength="200" placeholder="mis. bayar setelah gajian">
+          </div>
+          <div class="alert alert--error" id="utFormError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal menyimpan</p>
+              <p class="alert__body" id="utFormErrorTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--danger-ghost" id="utHapus" type="button" hidden>Hapus catatan</button>
+        </form>
+      </div>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formUtang" id="btnSimpanUt">Simpan</button>
+      </div>
+    </section>
+
+    <!-- 3g. TARGET TABUNGAN -->
+    <section class="screen" id="scr-target" hidden aria-labelledby="h-target">
+      <header class="appbar">
+        <a class="iconbtn" href="#/dompet" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-target">Target tabungan</h1>
+        <a class="iconbtn" href="#/target/baru" aria-label="Tambah target">
+          <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+        </a>
+      </header>
+      <div class="scroll">
+        <div class="stack" id="targetList"></div>
+        <div id="targetKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-target"/></svg>
+            <p class="empty__title">Belum ada target</p>
+            <p class="empty__body">Target tabungan seperti dana darurat atau beli barang: progresnya dihitung otomatis dari simpanan atau setoran yang kamu catat.</p>
+            <a class="btn btn--secondary" href="#/target/baru">Tambah target</a>
+          </div>
+        </div>
+        <div class="alert alert--error" id="targetError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat target</p>
+            <p class="alert__body" id="targetErrorTxt"></p>
+            <button class="link" id="btnTargetLagi" type="button">Coba lagi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3h. FORM TARGET TABUNGAN -->
+    <section class="screen" id="scr-targetform" hidden aria-labelledby="tgFormTitle">
+      <header class="appbar">
+        <a class="iconbtn" href="#/target" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="tgFormTitle">Tambah target</h1>
+      </header>
+      <div class="scroll">
+        <form class="form" id="formTarget" novalidate>
+          <div class="field" id="fldTgNama">
+            <label class="field__label" for="inTgNama">Nama target</label>
+            <input class="control" id="inTgNama" type="text" autocomplete="off" maxlength="60" placeholder="mis. Dana darurat / Laptop baru">
+            <p class="field__err" id="errTgNama" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errTgNamaTxt"></span></p>
+          </div>
+          <div class="field" id="fldTgNominal">
+            <label class="field__label" for="inTgNominal">Nominal target (Rp)</label>
+            <input class="control" id="inTgNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 5.000.000">
+            <p class="field__err" id="errTgNominal" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errTgNominalTxt"></span></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="inTgTanggal">Tanggal target (opsional)</label>
+            <input class="control" id="inTgTanggal" type="date">
+            <p class="field__help">Tenggat rencana. Progres tetap dihitung otomatis; tanggal hanya pengingat.</p>
+          </div>
+          <div class="field">
+            <p class="field__label" id="lblTgSumber">Sumber progres</p>
+            <div class="seg" role="group" aria-labelledby="lblTgSumber">
+              <button type="button" class="seg__btn" id="segTgManual" aria-pressed="true">Setoran manual</button>
+              <button type="button" class="seg__btn" id="segTgSimpanan" aria-pressed="false">Simpanan</button>
+            </div>
+            <p class="field__help" id="tgSumberHelp"></p>
+          </div>
+          <div class="field" id="fldTgSimpanan" hidden>
+            <label class="field__label" for="inTgSimpanan">Simpanan sumber</label>
+            <select class="control" id="inTgSimpanan"></select>
+            <p class="field__err" id="errTgSimpanan" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errTgSimpananTxt"></span></p>
+          </div>
+          <div class="field" id="fldTgAktif" hidden>
+            <p class="field__label" id="lblTgAktif">Status</p>
+            <div class="seg" role="group" aria-labelledby="lblTgAktif">
+              <button type="button" class="seg__btn" id="segTgAktif" aria-pressed="true">Aktif</button>
+              <button type="button" class="seg__btn" id="segTgNonaktif" aria-pressed="false">Nonaktif</button>
+            </div>
+            <p class="field__help">Target nonaktif tetap tersimpan, tapi tidak tampil di Beranda.</p>
+          </div>
+          <div class="alert alert--error" id="tgFormError" role="alert" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+            <div>
+              <p class="alert__title">Gagal menyimpan</p>
+              <p class="alert__body" id="tgFormErrorTxt"></p>
+            </div>
+          </div>
+          <button class="btn btn--danger-ghost" id="tgHapus" type="button" hidden>Hapus target</button>
+        </form>
+
+        <section class="sec" id="tgSetorSec" hidden>
+          <div class="sec__head">
+            <h2 class="sec__title">Setoran manual</h2>
+          </div>
+          <form class="form" id="formSetor" novalidate>
+            <div class="field" id="fldTgSetorNominal">
+              <label class="field__label" for="inTgSetorNominal">Nominal setoran (Rp)</label>
+              <input class="control" id="inTgSetorNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 500.000">
+              <p class="field__err" id="errTgSetorNominal" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errTgSetorNominalTxt"></span></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="inTgSetorTanggal">Tanggal setoran</label>
+              <input class="control" id="inTgSetorTanggal" type="date">
+            </div>
+            <button class="btn btn--secondary" type="submit" id="btnTambahSetor">Tambah setoran</button>
+          </form>
+          <div class="stack" id="tgSetoranList"></div>
+          <p class="card__meta" id="tgSetorKosong" hidden>Belum ada setoran manual.</p>
+        </section>
+      </div>
+      <div class="actionbar">
+        <button class="btn btn--primary" type="submit" form="formTarget" id="btnSimpanTg">Simpan target</button>
+      </div>
+    </section>
+
+    <!-- 4. NOTIFIKASI -->
+    <section class="screen" id="scr-notif" hidden aria-labelledby="h-notif">
+      <header class="appbar">
+        <h1 class="appbar__title" id="h-notif">Notifikasi</h1>
+      </header>
+      <div class="scroll" id="permWrap">
+        <article class="card" id="permCard" hidden>
+          <span class="permglyph"><svg class="ic ic--48" aria-hidden="true"><use href="#i-bell"/></svg></span>
+          <h2 class="card__title">Aktifkan Akses notifikasi</h2>
+          <p class="card__text">Sceatt membaca notifikasi mutasi dari blu, Jago, dan GoPay langsung di HP ini, lalu mengusulkan transaksi. Data tidak dikirim ke server.</p>
+          <ol class="steps">
+            <li class="steps__item"><span class="steps__n">1</span><p>Buka <strong>Pengaturan HP, Aplikasi, Sceatt, Akses notifikasi</strong>.</p></li>
+            <li class="steps__item"><span class="steps__n">2</span><p>Aktifkan sakelar <strong>Sceatt</strong> di daftar aplikasi.</p></li>
+            <li class="steps__item"><span class="steps__n">3</span><p>Kembali ke aplikasi. Usulan mutasi dari blu, Jago, dan GoPay muncul di layar ini.</p></li>
+          </ol>
+          <button class="btn btn--primary" id="btnOpenPerm" type="button">Buka pengaturan notifikasi</button>
+        </article>
+      </div>
+      <div class="scroll" id="notifWrap" hidden>
+        <div class="chips" id="notifTabs" role="group" aria-label="Status usulan"></div>
+        <div class="stack" id="notifList"></div>
+        <div id="notifKosong" hidden>
+          <div class="empty">
+            <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-bell"/></svg>
+            <p class="empty__title">Belum ada usulan</p>
+            <p class="empty__body">Usulan transaksi dari notifikasi blu, Jago, dan GoPay akan muncul di sini untuk dikonfirmasi.</p>
+            <a class="btn btn--secondary" href="#/pengaturan">Buka pengaturan</a>
+          </div>
+        </div>
+        <div class="alert alert--error" id="notifError" role="alert" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal memuat usulan</p>
+            <p class="alert__body" id="notifErrorTxt"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENGATURAN -->
+    <section class="screen" id="scr-set" hidden aria-labelledby="h-set">
+      <header class="appbar">
+        <a class="iconbtn" href="#/beranda" aria-label="Kembali">
+          <svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </a>
+        <h1 class="appbar__title" id="h-set">Pengaturan</h1>
+      </header>
+      <div class="scroll">
+        <section class="sec">
+          <h2 class="sec__title">Notifikasi</h2>
+          <div class="card">
+            <div class="row2">
+              <p class="card__name">Akses notifikasi</p>
+              <span class="tag tag--down" id="setIzinTag">Belum aktif</span>
+            </div>
+            <p class="card__text" id="setIzinTxt"></p>
+            <button class="btn btn--secondary" id="btnSetIzin" type="button">Aktifkan akses notifikasi</button>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec__title">Aturan kategori</h2>
+          <div class="card">
+            <p class="card__text">Pola teks dari notifikasi (mis. nama merchant) otomatis mengisi kategori
+              usulan. Bila beberapa aturan cocok, prioritas tertinggi menang.</p>
+            <button class="btn btn--secondary" id="btnAturanTambah" type="button">
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-plus"/></svg><span>Tambah aturan</span>
+            </button>
+            <div class="alert alert--error" id="aturanError" role="alert" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+              <div>
+                <p class="alert__title">Gagal memuat aturan</p>
+                <p class="alert__body" id="aturanErrorTxt"></p>
+              </div>
+            </div>
+            <div class="stack" id="aturanList"></div>
+            <p class="card__text" id="aturanKosong" hidden>Belum ada aturan. Notifikasi akan tetap diusulkan tanpa kategori otomatis.</p>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec__title">Harga emas</h2>
+          <div class="card">
+            <p class="card__name" id="setHarga">Harga emas belum ada.</p>
+            <p class="card__text" id="setHargaTime"></p>
+            <button class="btn btn--secondary" id="btnSetRefresh" type="button">
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span id="btnSetRefreshTxt">Perbarui harga emas</span>
+            </button>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec__title">Data</h2>
+          <div class="card">
+            <p class="card__text" id="setJumlah"></p>
+            <button class="btn btn--primary" id="btnExport" type="button">
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-download"/></svg><span id="btnExportTxt">Ekspor CSV</span>
+            </button>
+            <div class="alert alert--ok" id="exportOk" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-check-circle"/></svg>
+              <div>
+                <p class="alert__title" id="exportCount">CSV tersimpan</p>
+                <p class="alert__path" id="exportPath"></p>
+              </div>
+            </div>
+            <div class="alert alert--error" id="exportError" role="alert" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+              <div>
+                <p class="alert__title">Ekspor gagal</p>
+                <p class="alert__body" id="exportErrorTxt"></p>
+                <button class="link" id="btnExportLagi" type="button">Coba lagi</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec__title">Backup</h2>
+          <div class="card">
+            <p class="card__text">Salinan DB di HP ini, 7 terakhir disimpan dan yang lama otomatis dihapus.
+              Backup dibuat otomatis saat aplikasi dibuka bila yang terakhir sudah lebih dari 24 jam.</p>
+            <button class="btn btn--secondary" id="btnBackupBuat" type="button">
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-saving"/></svg><span id="btnBackupBuatTxt">Buat backup sekarang</span>
+            </button>
+            <div class="alert alert--ok" id="backupOk" role="status" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-check-circle"/></svg>
+              <div>
+                <p class="alert__title" id="backupOkTxt">Backup dibuat</p>
+                <p class="alert__path" id="backupOkPath"></p>
+              </div>
+            </div>
+            <div class="alert alert--error" id="backupError" role="alert" hidden>
+              <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+              <div>
+                <p class="alert__title">Backup gagal</p>
+                <p class="alert__body" id="backupErrorTxt"></p>
+              </div>
+            </div>
+            <p class="card__meta" id="backupMeta"></p>
+            <div class="stack" id="backupList"></div>
+            <p class="card__text" id="backupKosong" hidden>Belum ada backup.</p>
+          </div>
+        </section>
+        <section class="sec">
+          <h2 class="sec__title">Tentang</h2>
+          <div class="card">
+            <p class="card__name">Sceatt, pencatat keuangan pribadi</p>
+            <p class="card__meta">Versi 1.0 (1)</p>
+            <p class="card__text">Data tersimpan di HP ini. Satu-satunya koneksi keluar: mengambil harga emas.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Bottom nav 4 tab -->
+  <nav class="tabbar" id="tabbar" aria-label="Navigasi utama">
+    <a class="tab" href="#/beranda" data-tab="beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+    <a class="tab" href="#/dompet" data-tab="dompet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+    <a class="tab" href="#/emas" data-tab="emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+    <a class="tab" href="#/notifikasi" data-tab="notifikasi"><span class="tab__ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge tabbadge" id="tabBadge" hidden>0</span></span>Notifikasi</a>
+  </nav>
+</div>
+
+<!-- Dialog konfirmasi (dipakai M3b) + scrim -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <h2 class="dialog__title" id="dlgTitle"></h2>
+  <div class="dialog__body" id="dlgBody"></div>
+  <div class="dialog__actions" id="dlgActions"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

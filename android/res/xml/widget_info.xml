@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2x1 sel (2 kolom × 1 baris). updatePeriodMillis 0: tidak ada pembaruan
+     berkala dari sistem; widget diperbarui saat ditambah/diubah ukuran dan
+     lewat broadcast dari NativeBridge setiap 1 detik setelah tulisan DB. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_beranda"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_nama" />

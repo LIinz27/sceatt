@@ -1,0 +1,11 @@
+{
+  "keterangan": "Dua nominal dengan kata 'sisa': nominal transaksi = angka sebelum 'sisa', bukan saldo sesudahnya.",
+  "sifat": "SINTETIS",
+  "sumber": "pola umum notifikasi dompet (dibuat sendiri, bukan sampel asli)",
+  "package": "com.bcadigital.blu",
+  "judul": "blu",
+  "teks": "Pembayaran QRIS Rp45.000 ke WARUNG BU SRI berhasil. Saldo sisa Rp328.000.",
+  "waktu_notif": "2026-12-19T12:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "arah": "keluar", "nominal": 45000, "akun": "blu" }
+}

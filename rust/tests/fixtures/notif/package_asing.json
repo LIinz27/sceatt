@@ -1,0 +1,11 @@
+{
+  "keterangan": "Package di luar whitelist → ditolak, 0 baris tersimpan.",
+  "sifat": "SINTETIS",
+  "sumber": "dibuat untuk menguji whitelist package",
+  "package": "com.contoh.lain",
+  "judul": "Contoh",
+  "teks": "Transfer masuk Rp5.000",
+  "waktu_notif": "2026-12-19T16:00:00Z",
+  "tanggal_usulan": "2026-12-19",
+  "harap": { "ditolak": true }
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget Beranda 2x1: total aset besar + satu baris rincian per bagian.
+     Hanya view yang didukung RemoteViews (LinearLayout, TextView). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetAkar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_latar"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/widgetTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/widget_emas"
+        android:text="@string/widget_memuat" />
+
+    <TextView
+        android:id="@+id/widgetRincian"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:textSize="11sp"
+        android:textColor="@color/widget_redup"
+        android:text="@string/widget_rincian_kosong" />
+</LinearLayout>

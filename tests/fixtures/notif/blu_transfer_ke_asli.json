@@ -1,0 +1,11 @@
+{
+  "keterangan": "ASLI dari laporan Sir (20 Des, APK final di HP): notifikasi blu transfer KE penerima. Dulu arah tidak diketahui karena 'transfer ke' belum ada aturannya. Judul notifikasi belum dikonfirmasi Sir → kosong.",
+  "sifat": "ASLI",
+  "sumber": "laporan Sir 20 Des 2026 dari HP (teks apa adanya; bukan payload mentah) via kartu t_55e6782b",
+  "package": "com.bcadigital.blu",
+  "judul": "",
+  "teks": "Transfer Rp200.000 ke MUHAMMAD DASRIL ASDAR berhasil",
+  "waktu_notif": "2026-12-20T03:01:00Z",
+  "tanggal_usulan": "2026-12-20",
+  "harap": { "arah": "keluar", "nominal": 200000, "akun": "blu" }
+}

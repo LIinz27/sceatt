@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keuangan: mockup v2 (tema Doctor Doom)</title>
+<meta name="description" content="Mockup statis aplikasi keuangan pribadi: beranda, dompet, emas UBS, notifikasi, pengaturan.">
+<!--
+BRIEF (8 baris) — lihat docs/design.md §0/§1
+1 Pengguna   : Sir, satu orang, satu HP Android
+2 Tugas      : catat pemasukan/pengeluaran, pantau dompet (blu, Jago, GoPay, Tunai) & emas UBS, konfirmasi usulan notifikasi
+3 Konteks    : satu tangan; cek cepat saldo, catat transaksi setelah bayar
+4 Data       : 15 transaksi contoh, 3 kepemilikan emas, harga UBS 18 Des 2026, 3 usulan notifikasi
+5 Frekuensi  : buka harian; catat transaksi beberapa kali sehari; emas jarang
+6 Viewport   : 360x640 dan 412x915 CSS px (portrait)
+7 Batasan    : 0 request jaringan, 0 CDN, font sistem (Roboto + Noto Serif), ikon Lucide inline, 1 file <=71 KB
+8 Rasa       : Doctor Doom (MCU) — besi gelap, jubah hijau, emas untuk angka uang/emas, danger merah; sudut tajam; serif judul
+State lewat query sebelum hash: ?state=kosong|izin-belum|harga-gagal|notif-kosong|konfirmasi
+-->
+<style>
+/* Hallmark · v2.0.0 · scope app · genre atmospheric · theme Doctor Doom (by request) · shape: 5-screen finance app · media: data contoh mockup */
+:root{
+  color-scheme:dark;
+  /* warna — 8 token, tema Doctor Doom (MCU): besi gelap, jubah hijau, emas */
+  --bg: #0E1211;
+  --surface: #181F1D;
+  --text: #E9EDE6;
+  --muted: #9CA9A2;
+  --border: #5F6E66;
+  --primary: #D8AE4E;
+  --cloak: #5FAE7F;
+  --danger: #FF7C6B;
+  /* tipografi — 4 langkah, judul serif sistem */
+  --fs-sm: 15px;
+  --fs-md: 18px;
+  --fs-lg: 22px;
+  --fs-xl: 27px;
+  --lh-tight: 1.25;
+  --lh-normal: 1.45;
+  --fw-regular: 400;
+  --fw-bold: 700;
+  --font-ui: system-ui, Roboto, "Noto Sans", sans-serif;
+  --font-display: "Noto Serif", serif;
+  --font-mono: ui-monospace, monospace;
+  /* jarak — basis 4 px */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  /* radius — 2 nilai; sudut tajam pelat besi */
+  --r-1: 2px;
+  --r-2: 4px;
+  /* elevasi — 1 tingkat, offset keras tanpa blur */
+  --shadow-1: 0 3px 0 0 #050807;
+  /* struktur & target sentuh */
+  --touch-min: 44px;
+  --control-h: 48px;
+  --appbar-h: 56px;
+  --pad-x: 16px;
+  --ring: 2px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+html{color:var(--text);background:var(--bg);overflow-x:clip}
+body{font-family:var(--font-ui);font-size:var(--fs-md);line-height:var(--lh-normal);color:var(--text);overflow:clip}
+h1,h2,p,figure,blockquote,dl,dd,ol,ul{margin:0;padding:0}
+h1,h2{text-wrap:balance}
+ol,ul{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--primary)}
+:focus-visible{outline:var(--ring) solid var(--primary);outline-offset:2px}
+
+.ic{width:24px;height:24px;flex:none;display:block}
+.ic--20{width:20px;height:20px}
+.ic--16{width:16px;height:16px}
+.ic--32{width:32px;height:32px}
+.ic--48{width:48px;height:48px}
+
+/* kerangka layar */
+.frame{position:relative;display:flex;flex-direction:column;width:100%;max-width:480px;height:100vh;height:100dvh;margin-inline:auto;background:var(--bg);overflow:hidden}
+.screen{display:flex;flex-direction:column;flex:1;min-height:0}
+
+/* AppBar — garis pelat di bawah judul serif */
+.appbar{flex:none;display:flex;align-items:center;gap:var(--sp-2);min-height:calc(var(--appbar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--sp-2) 0;background:var(--bg);border-bottom:1px solid var(--border)}
+.appbar__title{flex:1;min-width:0;font-family:var(--font-display);font-size:var(--fs-xl);line-height:var(--lh-tight);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar > .appbar__title:first-child{padding-inline-start:var(--sp-2)}
+
+/* tombol */
+.iconbtn{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:var(--touch-min);height:var(--touch-min);padding:0;border:0;border-radius:var(--r-1);background:transparent;color:var(--text);text-decoration:none}
+.iconbtn:active{opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;min-height:var(--control-h);padding:0 var(--sp-4);border:0;border-radius:var(--r-1);background:transparent;color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight);text-align:center;text-decoration:none;white-space:nowrap}
+.btn:active{opacity:.85}
+.btn--primary{background:var(--primary);color:var(--surface)}
+.btn--secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--border)}
+.btn--compact{min-height:var(--touch-min);padding:0 var(--sp-3);font-size:var(--fs-sm)}
+.btn:disabled,.chip:disabled,.seg__btn:disabled{opacity:.45;pointer-events:none;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--touch-min);padding:0 var(--sp-1);color:var(--primary);font-size:var(--fs-sm);font-weight:var(--fw-bold);text-decoration:none;white-space:nowrap}
+.fab:active{opacity:.85}
+
+/* tab bar bawah — 4 tujuan utama; Pengaturan lewat ikon app bar */
+.tabbar{flex:none;display:flex;background:var(--bg);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:4px 2px;border-top:2px solid transparent;color:var(--muted);text-decoration:none;font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.tab[aria-current="page"]{color:var(--primary);border-top-color:var(--primary)}
+.tab__ic{position:relative;display:inline-flex}
+.badge{position:absolute;top:-7px;right:-12px;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:var(--r-1);background:var(--danger);color:var(--surface);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:1;font-variant-numeric:tabular-nums}
+
+/* area scroll */
+.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-4) var(--pad-x) var(--sp-5)}
+.scroll > *{flex:none}
+.scroll--center{justify-content:center}
+.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-2) var(--pad-x) calc(var(--sp-5) + env(safe-area-inset-bottom))}
+.list > *{flex:none}
+
+/* angka */
+.num{font-variant-numeric:tabular-nums}
+.amt{font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt--xl{font-family:var(--font-display);font-size:var(--fs-xl);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.amt--lg{font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt--md{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--cloak)}
+.down{color:var(--danger)}
+.gold{color:var(--primary)}
+.label{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+
+/* hero beranda */
+.hero{display:flex;flex-direction:column;gap:var(--sp-1)}
+.hero .amt--xl{color:var(--primary)}
+.hero__total{overflow-wrap:anywhere}
+#hargaBeli,#hargaBuyback{color:var(--primary)}
+.hero__meta{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+
+/* kartu */
+.card{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text)}
+.card__head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.card__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.card__text{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+.card__name{font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.card__meta{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stack{display:flex;flex-direction:column;gap:var(--sp-2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.col{display:flex;flex-direction:column;gap:2px;min-width:0}
+.divider{border:0;border-top:1px solid var(--border);margin:0}
+.acct{display:flex;flex-direction:column}
+.acct__row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-height:44px;border-top:1px solid var(--border);font-size:var(--fs-md)}
+.acct__val{font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.quick__wide{grid-column:1/-1}
+
+/* strip notifikasi di beranda */
+.notifstrip{display:flex;align-items:center;gap:var(--sp-3);min-height:56px;padding:var(--sp-2) var(--sp-4);border:1.5px solid var(--primary);border-radius:var(--r-1);background:var(--surface);color:var(--text);text-decoration:none}
+.notifstrip__txt{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.notifstrip .ic{color:var(--primary)}
+
+/* filter + baris transaksi */
+.filters{flex:none;display:flex;gap:var(--sp-2);padding:var(--sp-3) var(--pad-x) var(--sp-2)}
+.select{flex:1;min-width:0;height:var(--touch-min);padding:0 var(--sp-2);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.row{display:flex;align-items:center;gap:var(--sp-3);min-height:72px;padding:var(--sp-3) var(--sp-4);border:1px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);text-decoration:none}
+.row:active{opacity:.85}
+.row__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.row__title{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row__meta{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+.row__amt{flex:none;font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* state kosong */
+.empty{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);padding:var(--sp-6) 0 var(--sp-4);text-align:center}
+.empty__ic{color:var(--muted)}
+.empty__title{font-family:var(--font-display);font-size:var(--fs-xl);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.empty__body{max-width:280px;font-size:var(--fs-md);line-height:var(--lh-normal);color:var(--muted)}
+.empty .btn{max-width:260px}
+
+/* form */
+.form{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-4) var(--pad-x);scroll-padding-bottom:var(--sp-4)}
+.field{display:flex;flex-direction:column;gap:var(--sp-1)}
+.field__label{font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--fw-bold)}
+.control{display:block;width:100%;height:var(--control-h);padding:0 var(--sp-3);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-md);line-height:var(--lh-normal)}
+.control::placeholder{color:var(--muted)}
+.control:focus{border-color:var(--primary);border-width:2px;outline:var(--ring) solid var(--primary);outline-offset:2px}
+.field__help{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+.field__err{display:flex;align-items:flex-start;gap:var(--sp-2);font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--danger)}
+.field__err .ic{margin-top:var(--sp-1)}
+.field.is-error .field__help{display:none}
+.field.is-error .control{border-color:var(--danger);border-width:2px}
+.chips{display:flex;gap:var(--sp-2);overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;height:var(--touch-min);padding:0 var(--sp-3);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.chip[aria-pressed="true"]{border-color:var(--cloak);border-width:2px;color:var(--cloak)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.seg__btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--touch-min);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface);color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:var(--lh-tight)}
+.seg__btn[aria-pressed="true"]{border-color:var(--primary);border-width:2px;color:var(--primary)}
+#segMasuk[aria-pressed="true"]{border-color:var(--cloak);color:var(--cloak)}
+#segKeluar[aria-pressed="true"]{border-color:var(--danger);color:var(--danger)}
+.actionbar{flex:none;padding:var(--sp-3) var(--pad-x) calc(var(--sp-3) + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--border)}
+
+/* emas */
+.price2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
+.sec{display:flex;flex-direction:column;gap:var(--sp-2)}
+.sec__head{display:flex;flex-direction:column;gap:2px}
+.sec__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.sec__meta{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted);font-variant-numeric:tabular-nums}
+.hold__top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.tot{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-1)}
+
+/* tag / alert / langkah */
+.tag{display:inline-flex;align-items:center;min-height:24px;padding:0 var(--sp-2);border:1.5px solid var(--border);border-radius:var(--r-1);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight);white-space:nowrap}
+.tag--up{color:var(--cloak);border-color:var(--cloak)}
+.tag--down{color:var(--danger);border-color:var(--danger)}
+.alert{display:flex;align-items:flex-start;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--surface)}
+.alert > .ic{margin-top:var(--sp-1)}
+.alert--warn{border-color:var(--danger)}
+.alert--warn > .ic{color:var(--danger)}
+.alert--ok{border-color:var(--cloak)}
+.alert--ok > .ic{color:var(--cloak)}
+.alert__title{font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--fw-bold)}
+.alert__path{font-family:var(--font-mono);font-size:var(--fs-sm);line-height:var(--lh-normal);overflow-wrap:anywhere}
+.alert__body{font-size:var(--fs-sm);line-height:var(--lh-normal);color:var(--muted)}
+
+/* notifikasi */
+.monogram{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1.5px solid var(--border);border-radius:var(--r-1);background:var(--bg);color:var(--text);font-size:var(--fs-md);font-weight:var(--fw-bold);line-height:1}
+.notif__app{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+.notif__time{margin-inline-start:auto;color:var(--muted);font-weight:var(--fw-regular);font-variant-numeric:tabular-nums;white-space:nowrap}
+.notif__raw{padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--border);background:var(--bg);color:var(--text);font-size:var(--fs-sm);line-height:var(--lh-normal);overflow-wrap:anywhere}
+.notif__parse{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.notif__acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
+.steps{display:flex;flex-direction:column;gap:var(--sp-3)}
+.steps__item{display:flex;align-items:flex-start;gap:var(--sp-3);font-size:var(--fs-sm);line-height:var(--lh-normal)}
+.steps__n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1.5px solid var(--primary);border-radius:var(--r-1);color:var(--primary);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums}
+.steps__item strong{font-weight:var(--fw-bold)}
+
+/* pengaturan */
+.permglyph{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:1.5px solid var(--primary);border-radius:var(--r-1);color:var(--primary)}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+
+/* dialog + toast */
+.scrim{position:fixed;inset:0;background:var(--bg);opacity:.72;z-index:10}
+.dialog{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:var(--sp-4);width:min(380px,100% - 32px);max-height:calc(100% - 48px);overflow-y:auto;padding:20px var(--sp-4);border:1px solid var(--border);border-radius:var(--r-2);background:var(--surface);box-shadow:var(--shadow-1);z-index:11}
+.dialog__title{font-family:var(--font-display);font-size:var(--fs-lg);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.dialog__body{font-size:var(--fs-md);line-height:var(--lh-normal)}
+.dialog__actions{display:flex;flex-direction:column;gap:var(--sp-2)}
+.dl{display:flex;flex-direction:column}
+.dl__r{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-top:1px solid var(--border);font-size:var(--fs-sm);line-height:var(--lh-normal)}
+.dl__r dt{color:var(--muted);flex:none}
+.dl__r dd{text-align:right;font-weight:var(--fw-bold);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:calc(var(--sp-4) + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(420px,100% - 32px);padding:var(--sp-3) var(--sp-4);border-radius:var(--r-1);background:var(--text);color:var(--bg);font-size:var(--fs-sm);font-weight:var(--fw-bold);line-height:var(--lh-tight);box-shadow:var(--shadow-1);z-index:12}
+</style>
+</head>
+<body>
+
+<!-- Sprite ikon: Lucide (lucide.dev, ISC), grid 24, stroke 2, currentColor -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  <symbol id="i-refresh-cw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+</svg>
+
+<div class="frame" id="frame">
+
+  <!-- 1. BERANDA -->
+  <section class="screen" id="scr-beranda" hidden aria-labelledby="h-beranda">
+    <header class="appbar">
+      <h1 class="appbar__title" id="h-beranda">Keuangan</h1>
+      <a class="iconbtn" href="#/notifikasi" aria-label="Notifikasi"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge" id="bellBadge" hidden>3</span></a>
+      <a class="iconbtn" href="#/pengaturan" aria-label="Pengaturan"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></a>
+    </header>
+    <div class="scroll" id="berandaData">
+      <div class="hero">
+        <p class="label">Total kekayaan</p>
+        <p class="amt--xl" id="totalKekayaan">Rp58.730.000</p>
+        <p class="hero__meta">Dompet + emas, per 18 Des 2026</p>
+      </div>
+
+      <a class="notifstrip" id="notifStrip" href="#/notifikasi">
+        <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span class="notifstrip__txt" id="notifStripTxt">3 usulan transaksi dari notifikasi perlu dikonfirmasi</span>
+        <svg class="ic ic--20" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </a>
+
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title">Dompet</h2>
+          <a class="link" href="#/dompet">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </div>
+        <div>
+          <p class="label">Saldo total</p>
+          <p class="amt--lg" id="dompetTotal">Rp22.095.000</p>
+        </div>
+        <ul class="acct" id="acctRows"></ul>
+      </article>
+
+      <article class="card">
+        <div class="card__head">
+          <h2 class="card__title">Emas</h2>
+          <a class="link" href="#/emas">Lihat<svg class="ic ic--16" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </div>
+        <div class="grid2">
+          <div class="col">
+            <p class="label">Total gram</p>
+            <p class="amt--lg" id="emasGram">17 g</p>
+          </div>
+          <div class="col">
+            <p class="label">Nilai sekarang</p>
+            <p class="amt--lg" id="emasNilai">Rp36.635.000</p>
+          </div>
+        </div>
+        <p class="card__meta">Modal <span class="num" id="emasModal">Rp35.270.000</span></p>
+        <p class="amt amt--md up" id="emasSelisih">+Rp1.365.000 (+3,87%)</p>
+        <hr class="divider">
+        <p class="label">Harga UBS hari ini</p>
+        <p class="card__meta">Beli <span class="num" id="bHargaBeli">Rp2.293.800</span>, buyback <span class="num" id="bHargaBuyback">Rp2.155.000</span> per gram</p>
+        <p class="card__meta">Sumber: UBS Lifestyle, 18 Des 2026 17.12 WIB</p>
+      </article>
+
+      <article class="card">
+        <h2 class="card__title">Desember 2026</h2>
+        <div class="grid2">
+          <div class="col">
+            <p class="label">Pemasukan</p>
+            <p class="amt amt--md up" id="sumMasuk">+Rp12.376.000</p>
+          </div>
+          <div class="col">
+            <p class="label">Pengeluaran</p>
+            <p class="amt amt--md down" id="sumKeluar">−Rp4.461.000</p>
+          </div>
+        </div>
+        <p class="card__meta">Sisa bulan ini <span class="amt up" id="sumSisa">+Rp7.915.000</span></p>
+      </article>
+
+      <div class="quick">
+        <a class="btn btn--secondary btn--compact" href="#/dompet/baru/masuk"><svg class="ic ic--20" aria-hidden="true"><use href="#i-plus"/></svg>Pemasukan</a>
+        <a class="btn btn--secondary btn--compact" href="#/dompet/baru/keluar"><svg class="ic ic--20" aria-hidden="true"><use href="#i-plus"/></svg>Pengeluaran</a>
+        <a class="btn btn--secondary btn--compact quick__wide" href="#/emas/baru"><svg class="ic ic--20" aria-hidden="true"><use href="#i-coins"/></svg>Beli Emas</a>
+      </div>
+    </div>
+
+    <div class="scroll" id="berandaKosong" hidden>
+      <div class="hero">
+        <p class="label">Total kekayaan</p>
+        <p class="amt--xl">Rp0</p>
+        <p class="hero__meta">Dompet dan emas belum diisi</p>
+      </div>
+      <div class="empty">
+        <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-wallet"/></svg>
+        <p class="empty__title">Belum ada data</p>
+        <p class="empty__body">Catat pemasukan atau pengeluaran pertama, atau tambahkan emas untuk melihat total kekayaan.</p>
+      </div>
+      <div class="quick">
+        <a class="btn btn--primary btn--compact" href="#/dompet/baru/masuk">+ Pemasukan</a>
+        <a class="btn btn--secondary btn--compact" href="#/dompet/baru/keluar">+ Pengeluaran</a>
+        <a class="btn btn--secondary btn--compact quick__wide" href="#/emas/baru">+ Beli Emas</a>
+      </div>
+    </div>
+
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <a class="tab" href="#/beranda" data-tab="beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+      <a class="tab" href="#/dompet" data-tab="dompet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+      <a class="tab" href="#/emas" data-tab="emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+      <a class="tab" href="#/notifikasi" data-tab="notifikasi"><span class="tab__ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge tabbadge" hidden>3</span></span>Notifikasi</a>
+    </nav>
+  </section>
+
+  <!-- 2. DOMPET -->
+  <section class="screen" id="scr-dompet" hidden aria-labelledby="h-dompet">
+    <header class="appbar">
+      <h1 class="appbar__title" id="h-dompet">Dompet</h1>
+      <a class="iconbtn" href="#/dompet/baru/keluar" aria-label="Tambah transaksi"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></a>
+    </header>
+    <div class="filters">
+      <select class="select" id="fBulan" aria-label="Filter bulan">
+        <option value="2026-12">Desember 2026</option>
+        <option value="2026-11">November 2026</option>
+      </select>
+      <select class="select" id="fAkun" aria-label="Filter akun">
+        <option value="semua">Semua akun</option>
+        <option value="blu">blu</option>
+        <option value="Jago">Jago</option>
+        <option value="GoPay">GoPay</option>
+        <option value="Tunai">Tunai</option>
+      </select>
+    </div>
+    <div class="list" id="txList"></div>
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <a class="tab" href="#/beranda" data-tab="beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+      <a class="tab" href="#/dompet" data-tab="dompet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+      <a class="tab" href="#/emas" data-tab="emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+      <a class="tab" href="#/notifikasi" data-tab="notifikasi"><span class="tab__ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge tabbadge" hidden>3</span></span>Notifikasi</a>
+    </nav>
+  </section>
+
+  <!-- 2b. FORM TRANSAKSI (tambah/ubah) -->
+  <section class="screen" id="scr-txform" hidden aria-labelledby="txFormTitle">
+    <header class="appbar">
+      <a class="iconbtn" href="#/dompet" aria-label="Kembali"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="appbar__title" id="txFormTitle">Catat pengeluaran</h1>
+    </header>
+    <form class="form" id="formTx" novalidate>
+      <div class="field">
+        <p class="field__label" id="lblJenis">Jenis</p>
+        <div class="seg" role="group" aria-labelledby="lblJenis">
+          <button type="button" class="seg__btn" id="segMasuk" aria-pressed="false">+ Masuk</button>
+          <button type="button" class="seg__btn" id="segKeluar" aria-pressed="true">− Keluar</button>
+        </div>
+      </div>
+      <div class="field" id="fldNominal">
+        <label class="field__label" for="inNominal">Nominal (Rp)</label>
+        <input class="control" id="inNominal" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 45000">
+        <p class="field__help" id="helpNominal">Tulis angka tanpa titik, mis. 45000.</p>
+        <p class="field__err" id="errNominal" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errNominalTxt"></span></p>
+      </div>
+      <div class="field" id="fldKat">
+        <p class="field__label" id="lblKat">Kategori</p>
+        <div class="chips" id="chipsKat" role="group" aria-labelledby="lblKat"></div>
+        <p class="field__err" id="errKat" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errKatTxt"></span></p>
+      </div>
+      <div class="field" id="fldAkun">
+        <p class="field__label" id="lblAkun">Akun</p>
+        <div class="chips" id="chipsAkun" role="group" aria-labelledby="lblAkun"></div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="inTgl">Tanggal</label>
+        <input class="control" id="inTgl" type="date" value="2026-12-18">
+      </div>
+      <div class="field">
+        <label class="field__label" for="inCatatan">Catatan (opsional)</label>
+        <input class="control" id="inCatatan" type="text" autocomplete="off" placeholder="mis. QRIS Warung Bu Sri">
+      </div>
+    </form>
+    <div class="actionbar">
+      <button class="btn btn--primary" type="submit" form="formTx">Simpan</button>
+    </div>
+  </section>
+
+  <!-- 3. EMAS -->
+  <section class="screen" id="scr-emas" hidden aria-labelledby="h-emas">
+    <header class="appbar">
+      <h1 class="appbar__title" id="h-emas">Emas</h1>
+      <a class="iconbtn" href="#/emas/baru" aria-label="Tambah kepemilikan emas"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></a>
+    </header>
+    <div class="scroll">
+      <article class="card">
+        <h2 class="card__title" id="priceTitle">Harga UBS hari ini</h2>
+        <div class="price2">
+          <div class="col">
+            <p class="label">Harga beli 1 g</p>
+            <p class="amt amt--md" id="hargaBeli">Rp2.293.800</p>
+          </div>
+          <div class="col">
+            <p class="label">Buyback 1 g</p>
+            <p class="amt amt--md" id="hargaBuyback">Rp2.155.000</p>
+          </div>
+        </div>
+        <p class="card__meta">Sumber: UBS Lifestyle (ubslifestyle.com)</p>
+        <p class="card__meta" id="hargaWaktu">Diambil 18 Des 2026, 17.12 WIB</p>
+        <div class="alert alert--warn" id="priceStale" hidden>
+          <svg class="ic ic--20" aria-hidden="true"><use href="#i-alert-circle"/></svg>
+          <div>
+            <p class="alert__title">Gagal mengambil harga baru</p>
+            <p class="alert__body">Memakai harga terakhir 18 Des 2026, 07.00 WIB. Periksa koneksi lalu coba lagi.</p>
+          </div>
+        </div>
+        <button class="btn btn--secondary" id="btnRefreshEmas" type="button"><svg class="ic ic--20" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Perbarui harga</button>
+      </article>
+
+      <div class="tot">
+        <div class="grid2">
+          <div class="col">
+            <p class="label">Nilai sekarang</p>
+            <p class="amt amt--md" id="emasTotalNilai">Rp36.635.000</p>
+          </div>
+          <div class="col">
+            <p class="label">Modal</p>
+            <p class="amt amt--md" id="emasTotalModal">Rp35.270.000</p>
+          </div>
+        </div>
+        <p class="amt amt--md up" id="emasTotalSelisih">+Rp1.365.000 (+3,87%)</p>
+      </div>
+
+      <section class="sec">
+        <div class="sec__head">
+          <h2 class="sec__title">Kepemilikan emas</h2>
+          <p class="sec__meta" id="emasRingkas">17 g, 3 catatan</p>
+        </div>
+        <div class="stack" id="emasList"></div>
+      </section>
+    </div>
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <a class="tab" href="#/beranda" data-tab="beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+      <a class="tab" href="#/dompet" data-tab="dompet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+      <a class="tab" href="#/emas" data-tab="emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+      <a class="tab" href="#/notifikasi" data-tab="notifikasi"><span class="tab__ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge tabbadge" hidden>3</span></span>Notifikasi</a>
+    </nav>
+  </section>
+
+  <!-- 3b. FORM TAMBAH EMAS -->
+  <section class="screen" id="scr-emasform" hidden aria-labelledby="emasFormTitle">
+    <header class="appbar">
+      <a class="iconbtn" href="#/emas" aria-label="Kembali"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="appbar__title" id="emasFormTitle">Tambah emas</h1>
+    </header>
+    <form class="form" id="formEmas" novalidate>
+      <div class="field" id="fldGram">
+        <label class="field__label" for="inGram">Gram</label>
+        <input class="control" id="inGram" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5">
+        <p class="field__help">Boleh desimal, mis. 0,5 atau 2.5.</p>
+        <p class="field__err" id="errGram" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errGramTxt"></span></p>
+      </div>
+      <div class="field" id="fldHargaE">
+        <label class="field__label" for="inHargaE">Harga beli (Rp)</label>
+        <div class="seg" role="group" aria-label="Cara isi harga beli">
+          <button type="button" class="seg__btn" id="segTotal" aria-pressed="true">Total</button>
+          <button type="button" class="seg__btn" id="segPer" aria-pressed="false">Per gram</button>
+        </div>
+        <input class="control" id="inHargaE" type="text" inputmode="numeric" autocomplete="off" placeholder="mis. 10900000">
+        <p class="field__help" id="hargaEHelp">Isi total yang dibayar untuk emas ini.</p>
+        <p class="field__err" id="errHargaE" role="alert" hidden><svg class="ic ic--16" aria-hidden="true"><use href="#i-alert-circle"/></svg><span id="errHargaETxt"></span></p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="inTglE">Tanggal beli</label>
+        <input class="control" id="inTglE" type="date" value="2026-12-18">
+      </div>
+      <div class="field">
+        <label class="field__label" for="inCatE">Catatan (opsional)</label>
+        <input class="control" id="inCatE" type="text" autocomplete="off" placeholder="mis. Antam 5 g">
+      </div>
+    </form>
+    <div class="actionbar">
+      <button class="btn btn--primary" type="submit" form="formEmas">Simpan emas</button>
+    </div>
+  </section>
+
+  <!-- 4. NOTIFIKASI -->
+  <section class="screen" id="scr-notif" hidden aria-labelledby="h-notif">
+    <header class="appbar">
+      <h1 class="appbar__title" id="h-notif">Notifikasi</h1>
+    </header>
+    <div class="scroll" id="permWrap">
+      <article class="card" id="permCard" hidden>
+        <span class="permglyph"><svg class="ic ic--32" aria-hidden="true"><use href="#i-bell"/></svg></span>
+        <h2 class="card__title">Aktifkan Akses notifikasi</h2>
+        <p class="card__text">Keuangan membaca notifikasi mutasi dari blu, Jago, dan GoPay langsung di HP ini, lalu mengusulkan transaksi. Data tidak dikirim ke server.</p>
+        <ol class="steps">
+          <li class="steps__item"><span class="steps__n">1</span><p>Buka <strong>Pengaturan HP, Aplikasi, Keuangan, Akses notifikasi</strong>.</p></li>
+          <li class="steps__item"><span class="steps__n">2</span><p>Aktifkan sakelar <strong>Keuangan</strong> di daftar aplikasi.</p></li>
+          <li class="steps__item"><span class="steps__n">3</span><p>Kembali ke aplikasi. Usulan mutasi dari blu, Jago, dan GoPay muncul di layar ini.</p></li>
+        </ol>
+        <button class="btn btn--primary" id="btnOpenPerm" type="button">Buka pengaturan notifikasi</button>
+      </article>
+    </div>
+    <div class="list" id="notifList"></div>
+    <div class="scroll scroll--center" id="notifEmpty" hidden>
+      <div class="empty">
+        <svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-bell"/></svg>
+        <p class="empty__title">Belum ada notifikasi</p>
+        <p class="empty__body">Usulan transaksi dari notifikasi blu, Jago, dan GoPay akan muncul di sini untuk dikonfirmasi.</p>
+        <a class="btn btn--secondary" href="#/pengaturan">Buka pengaturan</a>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Navigasi utama">
+      <a class="tab" href="#/beranda" data-tab="beranda"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Beranda</a>
+      <a class="tab" href="#/dompet" data-tab="dompet"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Dompet</a>
+      <a class="tab" href="#/emas" data-tab="emas"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Emas</a>
+      <a class="tab" href="#/notifikasi" data-tab="notifikasi"><span class="tab__ic"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span class="badge tabbadge" hidden>3</span></span>Notifikasi</a>
+    </nav>
+  </section>
+
+  <!-- 5. PENGATURAN -->
+  <section class="screen" id="scr-set" hidden aria-labelledby="h-set">
+    <header class="appbar">
+      <a class="iconbtn" href="#/beranda" aria-label="Kembali"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+      <h1 class="appbar__title" id="h-set">Pengaturan</h1>
+    </header>
+    <div class="scroll">
+      <section class="sec">
+        <h2 class="sec__title">Notifikasi</h2>
+        <div class="card">
+          <div class="row2">
+            <p class="card__name">Akses notifikasi</p>
+            <span class="tag tag--up" id="setIzinTag">Aktif</span>
+          </div>
+          <p class="card__text" id="setIzinTxt">Keuangan membaca notifikasi mutasi dari blu, Jago, dan GoPay. 3 usulan menunggu konfirmasi.</p>
+          <button class="btn btn--secondary" id="btnSetIzin" type="button">Kelola akses notifikasi</button>
+        </div>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Harga emas</h2>
+        <div class="card">
+          <p class="card__name" id="setHarga">Beli Rp2.293.800, buyback Rp2.155.000 per gram.</p>
+          <p class="card__text" id="setHargaTime">Sumber: UBS Lifestyle (ubslifestyle.com), diambil 18 Des 2026, 17.12 WIB.</p>
+          <button class="btn btn--secondary" id="btnSetRefresh" type="button"><svg class="ic ic--20" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Perbarui harga emas</button>
+        </div>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Data</h2>
+        <div class="card">
+          <p class="card__text" id="setJumlah">15 transaksi, 3 kepemilikan emas, tersimpan di HP ini.</p>
+          <button class="btn btn--primary" id="btnExport" type="button"><svg class="ic ic--20" aria-hidden="true"><use href="#i-download"/></svg>Ekspor CSV</button>
+          <div class="alert alert--ok" id="exportOk" hidden>
+            <svg class="ic ic--20" aria-hidden="true"><use href="#i-check-circle"/></svg>
+            <div>
+              <p class="alert__title" id="exportCount">CSV tersimpan</p>
+              <p class="alert__path">/Download/keuangan-2026-12-18.csv</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sec">
+        <h2 class="sec__title">Tentang</h2>
+        <div class="card">
+          <p class="card__name">Keuangan, pencatat keuangan pribadi</p>
+          <p class="card__meta">Versi 1.0 (1)</p>
+          <p class="card__text">Data tersimpan di HP ini. Satu-satunya koneksi keluar: mengambil harga emas dari ubslifestyle.com.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+</div>
+
+<!-- Dialog konfirmasi -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+  <h2 class="dialog__title" id="dlgTitle">Catat transaksi?</h2>
+  <div class="dialog__body" id="dlgBody"></div>
+  <div class="dialog__actions">
+    <button type="button" class="btn btn--secondary" id="dlgCancel">Batal</button>
+    <button type="button" class="btn btn--primary" id="dlgOk">Catat transaksi</button>
+  </div>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var ST = new URLSearchParams(location.search).get('state') || '';
+  var AKUN = ['blu','Jago','GoPay','Tunai'];
+  var KAT = ['Makan','Transport','Belanja','Tagihan','Gaji','Transfer','Hiburan','Kesehatan'];
+  var BLN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+  var saldoAwal = {blu:1000000, Jago:4000000, GoPay:500000, Tunai:600000};
+  var txs = [
+    {id:'t1', tgl:'2026-12-18', jenis:'keluar', nominal:45000, kat:'Makan', akun:'blu', catatan:'QRIS Warung Bu Sri'},
+    {id:'t2', tgl:'2026-12-17', jenis:'masuk', nominal:8500000, kat:'Gaji', akun:'blu', catatan:'Gaji Desember'},
+    {id:'t3', tgl:'2026-12-16', jenis:'keluar', nominal:285000, kat:'Tagihan', akun:'Jago', catatan:'Listrik PLN'},
+    {id:'t4', tgl:'2026-12-15', jenis:'keluar', nominal:52000, kat:'Transport', akun:'GoPay', catatan:'Gojek ke kantor'},
+    {id:'t5', tgl:'2026-12-14', jenis:'masuk', nominal:126000, kat:'Transfer', akun:'Jago', catatan:'PT Buzzer Indonesia'},
+    {id:'t6', tgl:'2026-12-13', jenis:'keluar', nominal:1150000, kat:'Belanja', akun:'Jago', catatan:'Belanja bulanan'},
+    {id:'t7', tgl:'2026-12-12', jenis:'keluar', nominal:75000, kat:'Hiburan', akun:'GoPay', catatan:'Bioskop XXI'},
+    {id:'t8', tgl:'2026-12-11', jenis:'masuk', nominal:250000, kat:'Transfer', akun:'Tunai', catatan:'Bayar utang Rina'},
+    {id:'t9', tgl:'2026-12-10', jenis:'keluar', nominal:148000, kat:'Makan', akun:'Jago', catatan:'Makan siang tim'},
+    {id:'t10', tgl:'2026-12-08', jenis:'masuk', nominal:3500000, kat:'Transfer', akun:'Jago', catatan:'Dari rekening BCA'},
+    {id:'t11', tgl:'2026-12-05', jenis:'keluar', nominal:210000, kat:'Tagihan', akun:'blu', catatan:'Internet rumah'},
+    {id:'t12', tgl:'2026-12-03', jenis:'keluar', nominal:2400000, kat:'Tagihan', akun:'blu', catatan:'Cicilan rumah'},
+    {id:'t13', tgl:'2026-12-02', jenis:'keluar', nominal:96000, kat:'Kesehatan', akun:'Tunai', catatan:'Apotek'},
+    {id:'t14', tgl:'2026-11-28', jenis:'keluar', nominal:420000, kat:'Belanja', akun:'blu', catatan:'Beli sepatu'},
+    {id:'t15', tgl:'2026-11-25', jenis:'masuk', nominal:8500000, kat:'Gaji', akun:'blu', catatan:'Gaji November'}
+  ];
+  var harga = {beli:2293800, buyback:2155000, diambil:'18 Des 2026, 17.12 WIB'};
+  var emas = [
+    {id:'e1', gram:10, harga:1985000, tgl:'12 Mar 2025', catatan:'Antam 10 g'},
+    {id:'e2', gram:5, harga:2180000, tgl:'4 Agu 2026', catatan:'Antam 5 g'},
+    {id:'e3', gram:2, harga:2260000, tgl:'20 Nov 2026', catatan:'UBS 2 g'}
+  ];
+  var notifs = [
+    {id:'n1', app:'Jago', mono:'J', waktu:'18 Des, 09.41', raw:"You've received Rp126.000 from PT BUZZER INDONESIA. Need help? Contact Tanya Jago at 1500 746.", arah:'masuk', nominal:126000, merchant:'PT BUZZER INDONESIA', kategori:'Transfer', akun:'Jago'},
+    {id:'n2', app:'GoPay', mono:'G', waktu:'18 Des, 08.12', raw:'Kamu membayar Rp45.000 di WARUNG BU SRI. Saldo GoPay Rp328.000.', arah:'keluar', nominal:45000, merchant:'WARUNG BU SRI', kategori:'Makan', akun:'GoPay'},
+    {id:'n3', app:'blu', mono:'b', waktu:'17 Des, 19.05', raw:'Pembayaran QRIS Rp168.000 ke TOKO BANGUNAN JAYA berhasil.', arah:'keluar', nominal:168000, merchant:'TOKO BANGUNAN JAYA', kategori:'Belanja', akun:'blu'}
+  ];
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function money(n){ return 'Rp' + Math.round(n).toLocaleString('id-ID'); }
+  function signed(n){ return (n >= 0 ? '+' : '−') + money(Math.abs(n)); }
+  function pct(v){ var p = v * 100; return (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(2).replace('.', ',') + '%'; }
+  function gramStr(g){ return String(Math.round(g * 1000) / 1000).replace('.', ',') + ' g'; }
+  function shortTgl(iso){ var p = iso.split('-'); return (+p[2]) + ' ' + BLN[+p[1] - 1]; }
+  function longTgl(iso){ var p = iso.split('-'); return (+p[2]) + ' ' + BLN[+p[1] - 1] + ' ' + p[0]; }
+  function izin(){ return ST !== 'izin-belum'; }
+  function badgeN(){ return (ST === 'kosong' || ST === 'notif-kosong' || !izin()) ? 0 : notifs.length; }
+
+  function saldo(){
+    var s = {}; AKUN.forEach(function(a){ s[a] = saldoAwal[a]; });
+    txs.forEach(function(t){ s[t.akun] += (t.jenis === 'masuk' ? 1 : -1) * t.nominal; });
+    return s;
+  }
+
+  /* ---------- router ---------- */
+  function parseHash(){
+    var h = (location.hash || '#/beranda').replace(/^#\/?/, '');
+    var p = h.split('/').filter(Boolean);
+    var n = p[0] || 'beranda';
+    if (n === 'dompet') {
+      if (p[1] === 'baru') return {name:'txform', mode:'baru', jenis: p[2] === 'masuk' ? 'masuk' : 'keluar'};
+      if (p[1]) return {name:'txform', mode:'edit', id: p[1]};
+      return {name:'dompet'};
+    }
+    if (n === 'emas') { return p[1] === 'baru' ? {name:'emasform'} : {name:'emas'}; }
+    if (n === 'notifikasi') return {name:'notifikasi'};
+    if (n === 'pengaturan') return {name:'pengaturan'};
+    return {name:'beranda'};
+  }
+  var SCREENS = {beranda:'scr-beranda', dompet:'scr-dompet', txform:'scr-txform', emas:'scr-emas', emasform:'scr-emasform', notifikasi:'scr-notif', pengaturan:'scr-set'};
+  function show(name){
+    Object.keys(SCREENS).forEach(function(k){ $(SCREENS[k]).hidden = (k !== name); });
+    var tabName = (name === 'txform') ? 'dompet' : name;
+    document.querySelectorAll('.tab').forEach(function(a){
+      if (a.getAttribute('data-tab') === tabName) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    updateBadges();
+  }
+  var konfirmasiDibuka = false;
+  function route(){
+    var r = parseHash();
+    if (r.name === 'beranda') { show('beranda'); renderBeranda(); }
+    else if (r.name === 'dompet') { show('dompet'); renderDompet(); }
+    else if (r.name === 'txform') { show('txform'); fillTxForm(r); }
+    else if (r.name === 'emas') { show('emas'); renderEmas(); }
+    else if (r.name === 'emasform') { show('emasform'); resetEmasForm(); }
+    else if (r.name === 'notifikasi') {
+      show('notifikasi'); renderNotif();
+      if (ST === 'konfirmasi' && !konfirmasiDibuka && izin() && notifs.length) { konfirmasiDibuka = true; openConfirm(notifs[0]); }
+    }
+    else if (r.name === 'pengaturan') { show('pengaturan'); renderSet(); }
+    document.querySelectorAll('.screen').forEach(function(s){
+      if (!s.hidden) { var sc = s.querySelector('.scroll, .list, .form'); if (sc) sc.scrollTop = 0; }
+    });
+  }
+
+  /* ---------- beranda ---------- */
+  function renderBeranda(){
+    var kosong = ST === 'kosong';
+    $('berandaData').hidden = kosong;
+    $('berandaKosong').hidden = !kosong;
+    updateBadges();
+    if (kosong) { $('notifStrip').hidden = true; return; }
+
+    var s = saldo(), dompet = 0;
+    AKUN.forEach(function(a){ dompet += s[a]; });
+    var gram = 0, modal = 0;
+    emas.forEach(function(e){ gram += e.gram; modal += e.gram * e.harga; });
+    var nilai = gram * harga.buyback, sel = nilai - modal;
+
+    $('totalKekayaan').textContent = money(dompet + nilai);
+    $('dompetTotal').textContent = money(dompet);
+    $('acctRows').innerHTML = AKUN.map(function(a){
+      return '<li class="acct__row"><span>' + a + '</span><span class="acct__val">' + money(s[a]) + '</span></li>';
+    }).join('');
+    $('emasGram').textContent = gramStr(gram);
+    $('emasNilai').textContent = money(nilai);
+    $('emasModal').textContent = money(modal);
+    var se = $('emasSelisih');
+    se.textContent = signed(sel) + ' (' + pct(sel / modal) + ')';
+    se.className = 'amt amt--md ' + (sel >= 0 ? 'up' : 'down');
+    $('bHargaBeli').textContent = money(harga.beli);
+    $('bHargaBuyback').textContent = money(harga.buyback);
+
+    var masuk = 0, keluar = 0;
+    txs.forEach(function(t){
+      if (t.tgl.indexOf('2026-12') === 0) { if (t.jenis === 'masuk') masuk += t.nominal; else keluar += t.nominal; }
+    });
+    $('sumMasuk').textContent = '+' + money(masuk);
+    $('sumKeluar').textContent = '−' + money(keluar);
+    $('sumSisa').textContent = signed(masuk - keluar);
+
+    var n = badgeN();
+    $('notifStrip').hidden = n === 0;
+    $('notifStripTxt').textContent = n + ' usulan transaksi dari notifikasi perlu dikonfirmasi';
+  }
+  function updateBadges(){
+    var n = badgeN();
+    document.querySelectorAll('.tabbadge').forEach(function(b){ b.textContent = n; b.hidden = n === 0; });
+    $('bellBadge').textContent = n; $('bellBadge').hidden = n === 0;
+  }
+
+  /* ---------- dompet ---------- */
+  function renderDompet(){
+    var bln = $('fBulan').value, ak = $('fAkun').value;
+    var arr = txs.filter(function(t){ return t.tgl.indexOf(bln) === 0 && (ak === 'semua' || t.akun === ak); });
+    var list = $('txList');
+    if (!arr.length) {
+      list.innerHTML = '<div class="empty">' +
+        '<svg class="ic ic--48 empty__ic" aria-hidden="true"><use href="#i-receipt"/></svg>' +
+        '<p class="empty__title">Belum ada transaksi</p>' +
+        '<p class="empty__body">Tidak ada transaksi untuk filter ini. Ubah filter atau tambah transaksi.</p>' +
+        '<a class="btn btn--secondary" href="#/dompet/baru/keluar">+ Tambah transaksi</a></div>';
+      return;
+    }
+    list.innerHTML = arr.map(function(t){
+      var up = t.jenis === 'masuk';
+      return '<a class="row" href="#/dompet/' + t.id + '">' +
+        '<span class="row__main">' +
+          '<span class="row__title">' + esc(t.catatan || t.kat) + '</span>' +
+          '<span class="row__meta"><span>' + esc(t.kat) + '</span><span>' + esc(t.akun) + '</span><span>' + shortTgl(t.tgl) + '</span></span>' +
+        '</span>' +
+        '<span class="row__amt ' + (up ? 'up' : 'down') + '">' + (up ? '+' : '−') + money(t.nominal) + '</span>' +
+      '</a>';
+    }).join('');
+  }
+
+  /* ---------- form transaksi ---------- */
+  var txEditId = null, txJenis = 'keluar';
+  function buildChips(){
+    $('chipsKat').innerHTML = KAT.map(function(k){ return '<button type="button" class="chip" data-kat="' + k + '" aria-pressed="false">' + k + '</button>'; }).join('');
+    $('chipsAkun').innerHTML = AKUN.map(function(k){ return '<button type="button" class="chip" data-akun="' + k + '" aria-pressed="false">' + k + '</button>'; }).join('');
+  }
+  function selectChip(groupId, attr, val){
+    document.querySelectorAll('#' + groupId + ' .chip').forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute(attr) === val ? 'true' : 'false'); });
+  }
+  function chipVal(groupId, attr){
+    var el = document.querySelector('#' + groupId + ' .chip[aria-pressed="true"]');
+    return el ? el.getAttribute(attr) : '';
+  }
+  function setJenis(j){
+    txJenis = j;
+    $('segMasuk').setAttribute('aria-pressed', j === 'masuk' ? 'true' : 'false');
+    $('segKeluar').setAttribute('aria-pressed', j === 'keluar' ? 'true' : 'false');
+  }
+  function showErr(fld, err, txt, msg){ $(fld).classList.add('is-error'); $(txt).textContent = msg; $(err).hidden = false; }
+  function hideErr(fld, err){ $(fld).classList.remove('is-error'); $(err).hidden = true; }
+  function fillTxForm(r){
+    $('formTx').reset();
+    hideErr('fldNominal','errNominal'); hideErr('fldKat','errKat');
+    document.querySelectorAll('#chipsKat .chip, #chipsAkun .chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+    if (r.mode === 'edit') {
+      var t = null; txs.forEach(function(x){ if (x.id === r.id) t = x; });
+      if (!t) { location.hash = '#/dompet'; return; }
+      txEditId = t.id; $('txFormTitle').textContent = 'Ubah transaksi';
+      setJenis(t.jenis); $('inNominal').value = t.nominal;
+      selectChip('chipsKat', 'data-kat', t.kat); selectChip('chipsAkun', 'data-akun', t.akun);
+      $('inTgl').value = t.tgl; $('inCatatan').value = t.catatan || '';
+    } else {
+      txEditId = null;
+      $('txFormTitle').textContent = r.jenis === 'masuk' ? 'Catat pemasukan' : 'Catat pengeluaran';
+      setJenis(r.jenis); $('inNominal').value = ''; $('inTgl').value = '2026-12-18'; $('inCatatan').value = '';
+      selectChip('chipsAkun', 'data-akun', 'blu');
+    }
+  }
+
+  /* ---------- emas ---------- */
+  function renderEmas(){
+    var stale = ST === 'harga-gagal';
+    $('priceTitle').textContent = stale ? 'Harga UBS terakhir' : 'Harga UBS hari ini';
+    $('priceStale').hidden = !stale;
+    $('hargaWaktu').textContent = stale ? 'Harga terakhir diambil 18 Des 2026, 07.00 WIB' : 'Diambil ' + harga.diambil;
+    $('btnRefreshEmas').innerHTML = '<svg class="ic ic--20" aria-hidden="true"><use href="#i-refresh-cw"/></svg>' + (stale ? 'Coba lagi' : 'Perbarui harga');
+    $('hargaBeli').textContent = money(harga.beli);
+    $('hargaBuyback').textContent = money(harga.buyback);
+
+    var gram = 0, modal = 0, nilai = 0;
+    $('emasList').innerHTML = emas.map(function(e){
+      var m = e.gram * e.harga, n = e.gram * harga.buyback, s = n - m;
+      gram += e.gram; modal += m; nilai += n;
+      var cls = s >= 0 ? 'up' : 'down';
+      return '<article class="card">' +
+        '<div class="hold__top"><p class="amt amt--lg">' + gramStr(e.gram) + '</p><p class="amt amt--md ' + cls + '">' + signed(s) + ' (' + pct(s / m) + ')</p></div>' +
+        '<p class="card__meta">Harga beli ' + money(e.harga) + '/g, modal ' + money(m) + '</p>' +
+        '<p class="card__meta">Nilai sekarang ' + money(n) + ', dibeli ' + e.tgl + '</p>' +
+      '</article>';
+    }).join('');
+    $('emasRingkas').textContent = gramStr(gram) + ', ' + emas.length + ' catatan';
+    $('emasTotalNilai').textContent = money(nilai);
+    $('emasTotalModal').textContent = money(modal);
+    var s = nilai - modal, ts = $('emasTotalSelisih');
+    ts.textContent = signed(s) + ' (' + pct(s / modal) + ')';
+    ts.className = 'amt amt--md ' + (s >= 0 ? 'up' : 'down');
+  }
+  var hargaMode = 'total';
+  function setHargaMode(m){
+    hargaMode = m;
+    $('segTotal').setAttribute('aria-pressed', m === 'total' ? 'true' : 'false');
+    $('segPer').setAttribute('aria-pressed', m === 'per' ? 'true' : 'false');
+    updateHargaHelp();
+  }
+  function updateHargaHelp(){
+    var g = parseFloat(String($('inGram').value).replace(',', '.'));
+    var h = parseInt(String($('inHargaE').value).replace(/[^0-9]/g, ''), 10);
+    var txt = hargaMode === 'total' ? 'Isi total yang dibayar untuk emas ini.' : 'Isi harga per gram.';
+    if (g > 0 && h > 0) {
+      if (hargaMode === 'total') txt = 'Setara ' + money(h / g) + ' per gram.';
+      else txt = 'Total ' + money(h * g) + ' untuk ' + gramStr(g) + '.';
+    }
+    $('hargaEHelp').textContent = txt;
+  }
+  function resetEmasForm(){
+    $('formEmas').reset();
+    hideErr('fldGram','errGram'); hideErr('fldHargaE','errHargaE');
+    setHargaMode('total');
+    $('inGram').value = ''; $('inHargaE').value = ''; $('inCatE').value = ''; $('inTglE').value = '2026-12-18';
+    updateHargaHelp();
+  }
+
+  /* ---------- notifikasi ---------- */
+  function renderNotif(){
+    var on = izin();
+    $('permWrap').hidden = on;
+    $('permCard').hidden = !on ? false : true;
+    if (!on) { $('notifList').hidden = true; $('notifEmpty').hidden = true; return; }
+    var empty = (notifs.length === 0) || ST === 'notif-kosong';
+    $('notifEmpty').hidden = !empty;
+    $('notifList').hidden = empty;
+    if (empty) return;
+    $('notifList').innerHTML = notifs.map(function(n){
+      var up = n.arah === 'masuk';
+      return '<article class="card">' +
+        '<div class="notif__app"><span class="monogram">' + esc(n.mono) + '</span><span>' + esc(n.app) + '</span><span class="notif__time">' + esc(n.waktu) + '</span></div>' +
+        '<blockquote class="notif__raw">' + esc(n.raw) + '</blockquote>' +
+        '<div class="notif__parse"><span class="tag ' + (up ? 'tag--up' : 'tag--down') + '">' + (up ? 'Masuk' : 'Keluar') + '</span><span class="amt amt--md ' + (up ? 'up' : 'down') + '">' + (up ? '+' : '−') + money(n.nominal) + '</span></div>' +
+        '<p class="card__meta">Merchant: ' + esc(n.merchant) + '. Usul kategori: ' + esc(n.kategori) + ', akun ' + esc(n.akun) + '.</p>' +
+        '<div class="notif__acts"><button type="button" class="btn btn--secondary btn--compact" data-abai="' + n.id + '">Abaikan</button><button type="button" class="btn btn--primary btn--compact" data-catat="' + n.id + '">Catat</button></div>' +
+      '</article>';
+    }).join('');
+    updateBadges();
+  }
+  var dlgItem = null;
+  function openConfirm(n){
+    dlgItem = n;
+    var up = n.arah === 'masuk';
+    $('dlgBody').innerHTML = '<dl class="dl">' +
+      '<div class="dl__r"><dt>Arah</dt><dd>' + (up ? 'Masuk' : 'Keluar') + '</dd></div>' +
+      '<div class="dl__r"><dt>Nominal</dt><dd>' + (up ? '+' : '−') + money(n.nominal) + '</dd></div>' +
+      '<div class="dl__r"><dt>Merchant</dt><dd>' + esc(n.merchant) + '</dd></div>' +
+      '<div class="dl__r"><dt>Akun</dt><dd>' + esc(n.akun) + '</dd></div>' +
+      '<div class="dl__r"><dt>Kategori</dt><dd>' + esc(n.kategori) + '</dd></div>' +
+      '<div class="dl__r"><dt>Tanggal</dt><dd>18 Des 2026</dd></div>' +
+    '</dl>';
+    $('scrim').hidden = false; $('dialog').hidden = false;
+  }
+  function closeDlg(){ $('scrim').hidden = true; $('dialog').hidden = true; }
+  function doCatat(){
+    if (!dlgItem) return;
+    var n = dlgItem;
+    txs.unshift({id:'t' + Date.now(), tgl:'2026-12-18', jenis:n.arah, nominal:n.nominal, kat:n.kategori, akun:n.akun, catatan:n.merchant});
+    notifs = notifs.filter(function(x){ return x.id !== n.id; });
+    closeDlg(); dlgItem = null;
+    toast('Transaksi dicatat ke ' + n.akun);
+    renderNotif(); updateBadges();
+  }
+  function abaikan(id){
+    notifs = notifs.filter(function(x){ return x.id !== id; });
+    renderNotif(); updateBadges(); toast('Usulan diabaikan');
+  }
+
+  /* ---------- pengaturan ---------- */
+  function renderSet(){
+    var on = izin();
+    $('setIzinTag').textContent = on ? 'Aktif' : 'Belum aktif';
+    $('setIzinTag').className = 'tag ' + (on ? 'tag--up' : 'tag--down');
+    $('setIzinTxt').textContent = on
+      ? ('Keuangan membaca notifikasi mutasi dari blu, Jago, dan GoPay. ' + notifs.length + ' usulan menunggu konfirmasi.')
+      : 'Akses notifikasi belum aktif. Aktifkan supaya mutasi blu, Jago, dan GoPay bisa diusulkan otomatis.';
+    $('btnSetIzin').textContent = on ? 'Kelola akses notifikasi' : 'Aktifkan akses notifikasi';
+    $('setHarga').textContent = 'Beli ' + money(harga.beli) + ', buyback ' + money(harga.buyback) + ' per gram.';
+    $('setHargaTime').textContent = ST === 'harga-gagal'
+      ? 'Harga terakhir 18 Des 2026, 07.00 WIB (gagal memperbarui).'
+      : 'Sumber: UBS Lifestyle (ubslifestyle.com), diambil ' + harga.diambil + '.';
+    $('setJumlah').textContent = txs.length + ' transaksi, ' + emas.length + ' kepemilikan emas, tersimpan di HP ini.';
+  }
+  function doExport(){
+    $('exportOk').hidden = false;
+    $('exportCount').textContent = 'CSV tersimpan: ' + txs.length + ' transaksi, ' + emas.length + ' kepemilikan emas.';
+    toast('CSV tersimpan di Download');
+  }
+  function refreshHarga(){
+    if (ST === 'harga-gagal') { toast('Gagal mengambil harga, memakai harga terakhir'); return; }
+    harga.diambil = '18 Des 2026, 17.35 WIB';
+    var r = parseHash().name;
+    if (r === 'emas') renderEmas(); else if (r === 'pengaturan') renderSet(); else renderBeranda();
+    toast('Harga UBS diperbarui');
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer;
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.hidden = true; }, 2600);
+  }
+
+  /* ---------- events ---------- */
+  buildChips();
+
+  $('fBulan').addEventListener('change', renderDompet);
+  $('fAkun').addEventListener('change', renderDompet);
+
+  $('chipsKat').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    selectChip('chipsKat', 'data-kat', b.getAttribute('data-kat'));
+    hideErr('fldKat','errKat');
+  });
+  $('chipsAkun').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    selectChip('chipsAkun', 'data-akun', b.getAttribute('data-akun'));
+  });
+  $('segMasuk').addEventListener('click', function(){ setJenis('masuk'); });
+  $('segKeluar').addEventListener('click', function(){ setJenis('keluar'); });
+  $('inNominal').addEventListener('input', function(){ hideErr('fldNominal','errNominal'); });
+
+  $('formTx').addEventListener('submit', function(e){
+    e.preventDefault();
+    var raw = String($('inNominal').value).replace(/[^0-9]/g, '');
+    var nominal = parseInt(raw, 10);
+    var ok = true;
+    if (!raw || !(nominal > 0)) { showErr('fldNominal','errNominal','errNominalTxt','Nominal harus angka lebih dari 0.'); ok = false; }
+    var kat = chipVal('chipsKat','data-kat');
+    if (!kat) { showErr('fldKat','errKat','errKatTxt','Pilih kategori.'); ok = false; }
+    if (!ok) return;
+    var akun = chipVal('chipsAkun','data-akun') || 'blu';
+    var tgl = $('inTgl').value || '2026-12-18';
+    var catatan = $('inCatatan').value.trim();
+    if (txEditId) {
+      txs.forEach(function(t){ if (t.id === txEditId) { t.tgl = tgl; t.jenis = txJenis; t.nominal = nominal; t.kat = kat; t.akun = akun; t.catatan = catatan; } });
+      toast('Perubahan disimpan');
+    } else {
+      txs.unshift({id:'t' + Date.now(), tgl:tgl, jenis:txJenis, nominal:nominal, kat:kat, akun:akun, catatan:catatan});
+      toast('Transaksi disimpan');
+    }
+    location.hash = '#/dompet';
+  });
+
+  $('segTotal').addEventListener('click', function(){ setHargaMode('total'); });
+  $('segPer').addEventListener('click', function(){ setHargaMode('per'); });
+  $('inGram').addEventListener('input', function(){ hideErr('fldGram','errGram'); updateHargaHelp(); });
+  $('inHargaE').addEventListener('input', function(){ hideErr('fldHargaE','errHargaE'); updateHargaHelp(); });
+
+  $('formEmas').addEventListener('submit', function(e){
+    e.preventDefault();
+    var g = parseFloat(String($('inGram').value).replace(',', '.'));
+    var h = parseInt(String($('inHargaE').value).replace(/[^0-9]/g, ''), 10);
+    var ok = true;
+    if (!(g > 0) || g > 100000) { showErr('fldGram','errGram','errGramTxt','Isi gram lebih dari 0, mis. 5 atau 0,5.'); ok = false; }
+    if (!(h > 0)) { showErr('fldHargaE','errHargaE','errHargaETxt','Isi harga beli dalam rupiah, mis. 10900000.'); ok = false; }
+    if (!ok) return;
+    var perGram = Math.round(hargaMode === 'total' ? h / g : h);
+    var iso = $('inTglE').value || '2026-12-18';
+    emas.push({id:'e' + Date.now(), gram:g, harga:perGram, tgl:longTgl(iso), catatan:$('inCatE').value.trim()});
+    toast('Emas ditambahkan');
+    location.hash = '#/emas';
+  });
+
+  function enterSubmit(f){
+    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); f.requestSubmit(); } });
+  }
+  enterSubmit($('formTx')); enterSubmit($('formEmas'));
+
+  $('btnRefreshEmas').addEventListener('click', refreshHarga);
+  $('btnSetRefresh').addEventListener('click', refreshHarga);
+
+  $('notifList').addEventListener('click', function(e){
+    var c = e.target.closest('[data-catat]');
+    if (c) {
+      var id = c.getAttribute('data-catat'), n = null;
+      notifs.forEach(function(x){ if (x.id === id) n = x; });
+      if (n) openConfirm(n);
+      return;
+    }
+    var a = e.target.closest('[data-abai]');
+    if (a) abaikan(a.getAttribute('data-abai'));
+  });
+  $('dlgOk').addEventListener('click', doCatat);
+  $('dlgCancel').addEventListener('click', function(){ closeDlg(); dlgItem = null; });
+  $('scrim').addEventListener('click', function(){ closeDlg(); dlgItem = null; });
+
+  $('btnOpenPerm').addEventListener('click', function(){ toast('Buka Pengaturan HP, Aplikasi, Keuangan, Akses notifikasi'); });
+  $('btnSetIzin').addEventListener('click', function(){ toast(izin() ? 'Akses notifikasi aktif untuk blu, Jago, GoPay' : 'Buka Pengaturan HP, Aplikasi, Keuangan, Akses notifikasi'); });
+  $('btnExport').addEventListener('click', doExport);
+
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

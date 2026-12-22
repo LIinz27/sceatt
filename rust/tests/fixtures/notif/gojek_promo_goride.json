@@ -1,0 +1,11 @@
+{
+  "keterangan": "ASLI (potongan) dari laporan Sir (20 Des, APK r3): notifikasi promosi Gojek yang salah tertangkap sebagai usulan transaksi ('Tak diketahui / Nominal tak terbaca'). Teks yang dikutip Sir: 'GoRide weekend promo' jam 14.23. Teks lengkap notifikasi + judul belum dikonfirmasi → hanya potongan yang dipakai, tidak dikarang.",
+  "sifat": "ASLI (potongan)",
+  "sumber": "laporan Sir 20 Des 2026 dari HP via kartu t_0ae4f374",
+  "package": "com.gojek.app",
+  "judul": "",
+  "teks": "GoRide weekend promo",
+  "waktu_notif": "2026-12-20T06:23:00Z",
+  "tanggal_usulan": "2026-12-20",
+  "harap": { "ditolak": true }
+}

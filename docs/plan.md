@@ -157,6 +157,6 @@ Isi: `versionName 1.0`, `versionCode 1` (rilis pertama), build ulang lewat `scri
 
 ## Riwayat & catatan nama folder
 
-- **Nama folder:** proyek masih di `~/projects/aset-android` (VM103) — **nama folder dipertahankan sementara; rename menyusul**.
+- **Nama folder:** proyek di `~/projects/sceatt` (VM103) — di-rename dari `aset-android` 22 Des 2026.
 - **Rencana lama (produk aset/barcode, kartu `t_865f8eec`) dibuang (18 Des 2026):** M4 scan kamera/zxing-js, izin `CAMERA`, dan gerbang "0 INTERNET" tidak berlaku; diganti M4 NotificationListenerService, M5 harga UBS, izin `INTERNET` (ADR-006).
 - **Mockup:** M3 mengacu `mockup/mockup.html` v2 + `mockup/README.md` (5 layar, tema Doctor Doom).

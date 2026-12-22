@@ -212,7 +212,7 @@ Index: `ux_notif_hash` (UNIQUE di `hash`), `idx_notif_status (status, waktu_noti
 
 ## 8. Riwayat & catatan nama folder
 
-- **Nama folder:** proyek masih di `~/projects/aset-android` (VM103) — **nama folder dipertahankan sementara; rename menyusul**. Nama produk di dokumen & APK: `keuangan` (package `com.liinz.keuangan`, crate `keuangan_core`, DB `keuangan.db`).
+- **Nama folder:** proyek di `~/projects/sceatt` (VM103) — di-rename dari `aset-android` 22 Des 2026. Nama produk di dokumen & APK: `keuangan` (package `com.liinz.keuangan`, crate `keuangan_core`, DB `keuangan.db`).
 - **Produk lama "aset/barcode" dibuang (18 Des 2026):** fitur pencatatan aset + scan barcode, izin `CAMERA`, zxing-js, dan "tanpa `INTERNET`" dari dokumen lama (kartu `t_865f8eec`) tidak berlaku. Yang dipertahankan: rute Rust+WebView, build tanpa Gradle, format dokumen, dan gerbang angka.
 - **Mockup:** v1 (4 layar aset) diganti mockup v2 (5 layar keuangan, tema Doctor Doom) yang disetujui Sir; `design.md` §4 lama sudah ditandai diganti.
 - **Izin berubah:** `INTERNET` kini dipakai (hanya harga emas, ADR-006); `CAMERA` dihapus.

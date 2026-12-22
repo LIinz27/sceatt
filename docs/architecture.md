@@ -428,6 +428,6 @@ Halaman UI (`android/assets/`) dimuat `file:///android_asset/` → **script klas
 
 ## Riwayat & catatan nama folder
 
-- **Nama folder:** proyek masih di `~/projects/aset-android` (VM103) — **nama folder dipertahankan sementara; rename menyusul** (folder tree di §7 ditulis `<folder-proyek>`). Package `com.liinz.keuangan`, crate `keuangan_core`, DB `keuangan.db`.
+- **Nama folder:** proyek di `~/projects/sceatt` (VM103) — di-rename dari `aset-android` 22 Des 2026 (folder tree di §7 ditulis `<folder-proyek>`). Package `com.liinz.keuangan`, crate `keuangan_core`, DB `keuangan.db`.
 - **Produk lama "aset/barcode" (kartu `t_865f8eec`) dibuang (18 Des 2026):** `WebChromeClient.onPermissionRequest` + izin `CAMERA` + zxing-js + `blockNetworkLoads(true)` tidak berlaku lagi; diganti `NotifListener` + izin `INTERNET` (harga emas) + `usesCleartextTraffic="false"`.
 - **Dokumen lain:** `design.md` §1–§2 (token Doctor Doom) dan `mockup/` v2 tidak disentuh kartu ini; `riset/` juga.

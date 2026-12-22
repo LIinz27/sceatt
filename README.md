@@ -39,7 +39,7 @@ Mockup v2 (`docs/mockup/`, 18 Des 2026) — acuan visual yang disetujui. Belum a
 ## Struktur folder
 
 ```
-aset-android/
+sceatt/
 ├── android/                  shell Java + resource + UI WebView
 │   ├── AndroidManifest.xml   package com.liinz.keuangan, versionName 1.0, minSdk 24, targetSdk 34
 │   ├── assets/               index.html, app.css, app.js (UI hash routing, 11 rute)

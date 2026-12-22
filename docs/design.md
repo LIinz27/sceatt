@@ -15,7 +15,7 @@ Dokumen desain untuk aplikasi Android pencatatan aset pribadi ([spec.md](spec.md
 **Batas dokumen:** ini spesifikasi desain, bukan implementasi. Tidak ada kode aplikasi (HTML/CSS/JS) di sini — blok `:root` di §2 adalah token yang **wajib disalin persis** oleh programmer dan identik dengan `mockup/mockup.html`; mockup adalah acuan render.
 **Status keputusan:** §1 arah visual = **DITETAPKAN** oleh Sir lewat kartu `t_a6336dc4` (tema Doctor Doom MCU, menggantikan arah kertas hangat). §2–§7 (token, komponen, layar, state, layout, checklist) = **spesifikasi** yang mengikat implementasi; perubahan hanya lewat kartu desain baru.
 
-> **Status 18 Des 2026 (mockup v2):** produk berubah dari pencatatan aset menjadi **aplikasi keuangan pribadi** (beranda, dompet, emas UBS, notifikasi, pengaturan). §1 dan §2 di bawah sudah disesuaikan dengan `mockup/mockup.html` v2; **§4 layar aset sudah diganti — lihat mockup v2**; §0, §3, §5–§7 masih teks lama (aset, scan barcode) dan menunggu kartu penulisan ulang.
+> **Status 22 Des 2026 (produk: Sceatt, repo `sceatt`):** produk berubah dari pencatatan aset menjadi **aplikasi keuangan pribadi** (beranda, dompet, emas UBS, notifikasi, pengaturan). §1 dan §2 di bawah sudah disesuaikan dengan `mockup/mockup.html` v2; **§4 di bawah masih teks lama layar aset** (ditandai "Diganti" di awal §4) — acuan yang berlaku adalah `mockup/README.md` + `mockup/mockup.html` v2; §0, §3, §5–§7 juga masih teks lama (aset, scan barcode) dan menunggu kartu penulisan ulang.
 
 ## 0. Brief (8 baris)
 
@@ -559,7 +559,7 @@ Light mode, onboarding/tur, pengaturan bahasa, pengurutan manual, pull-to-refres
 
 ## 9. Sumber
 
-- `spec.md`, `architecture.md`, `plan.md` — `/home/liinz/projects/aset-android/docs/` (VM103), 2026-12-18.
+- `spec.md`, `architecture.md`, `plan.md` — `/home/liinz/projects/sceatt/docs/` (VM103), 2026-12-18.
 - Skill `ui-ux-design` (profil rupa): alur brief → arah → token → komponen → mockup → review; checklist audit; daftar ciri AI slop.
 - WCAG 2.2: 1.4.3 Contrast (Minimum) 4,5:1 teks / 3:1 non-teks; 2.5.8 Target Size (Minimum) 24 px (ambang proyek ini 44 px, lebih ketat); 1.4.3 exemption untuk kontrol disabled.
 - Material Design touch target 48 dp untuk kontrol utama (konsisten dengan 1 CSS px = 1 dp di WebView tanpa zoom).

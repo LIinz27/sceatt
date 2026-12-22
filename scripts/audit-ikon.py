@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-BASE = Path("/home/liinz/projects/aset-android/docs/ikon")
+BASE = Path("/home/liinz/projects/sceatt/docs/ikon")
 PALETTE = {
     "bg": "#0E1211", "surface": "#181F1D", "text": "#E9EDE6", "muted": "#9CA9A2",
     "border": "#5F6E66", "primary": "#D8AE4E", "cloak": "#5FAE7F", "danger": "#FF7C6B",

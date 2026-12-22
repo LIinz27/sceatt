@@ -147,6 +147,6 @@ Keputusan arsitektur untuk aplikasi Android pencatatan keuangan pribadi ([spec.m
 
 ## Riwayat & catatan nama folder
 
-- **Nama folder:** proyek masih di `~/projects/aset-android` (VM103) — **nama folder dipertahankan sementara; rename menyusul**; nama produk `keuangan` (package `com.liinz.keuangan`, crate `keuangan_core`).
+- **Nama folder:** proyek di `~/projects/sceatt` (VM103) — di-rename dari `aset-android` 22 Des 2026; nama produk `keuangan` (package `com.liinz.keuangan`, crate `keuangan_core`).
 - **Produk lama "aset/barcode" (kartu `t_865f8eec`) dibuang (18 Des 2026):** ADR kamera `getUserMedia` + zxing-js, ADR "tanpa `INTERNET`", dan non-goals produk lama tidak berlaku lagi. Yang dipertahankan: ADR-001 sideload, rute Rust+WebView, build tanpa Gradle.
 - **Izin berubah:** ADR-006 menggantikan keputusan "offline total, tanpa `INTERNET`" dari dokumen lama.

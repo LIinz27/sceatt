@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Satu pintu build APK keuangan tanpa Gradle (architecture §6).
 # Pakai: bash -lc scripts/build.sh   (login shell memuat PATH; env.sh di-source di sini)
-# Output: dist/keuangan-1.0-1.apk (+ .sha256 bila keystore tersedia)
+# Output: dist/keuangan-1.1-2.apk (+ .sha256 bila keystore tersedia)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -11,7 +11,7 @@ source "$ROOT/scripts/env.sh"
 ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 BUILD="$ROOT/build"
 DIST="$ROOT/dist"
-NAMA="keuangan-1.0-1.apk"
+NAMA="keuangan-1.1-2.apk"
 OUT="$DIST/$NAMA"
 
 # Keystore dibuat sekali di M2b, dipakai bersama tiap rilis, dan disimpan di

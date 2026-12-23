@@ -6,7 +6,7 @@ Aplikasi Android **pencatatan keuangan pribadi**: dompet harian, kepemilikan ema
 |---|---|
 | Nama tampil | **Sceatt** |
 | Package | `com.liinz.keuangan` |
-| Versi | 1.0 / versionCode 1 |
+| Versi | 1.1 / versionCode 2 |
 | Android | minSdk 24 (Android 7.0) · targetSdk 34 · `arm64-v8a` saja |
 | Arsitektur | Rust core (`keuangan_core`, JNI) + UI WebView JS/HTML/CSS + shell Java |
 | Build | tanpa Gradle — `aapt2` + `javac` + `d8` + `zipalign` + `apksigner` lewat `scripts/build.sh` |
@@ -41,7 +41,7 @@ Mockup v2 (`docs/mockup/`, 18 Des 2026) — acuan visual yang disetujui. Belum a
 ```
 sceatt/
 ├── android/                  shell Java + resource + UI WebView
-│   ├── AndroidManifest.xml   package com.liinz.keuangan, versionName 1.0, minSdk 24, targetSdk 34
+│   ├── AndroidManifest.xml   package com.liinz.keuangan, versionName 1.1, minSdk 24, targetSdk 34
 │   ├── assets/               index.html, app.css, app.js (UI hash routing, 11 rute)
 │   ├── res/                  layout/, drawable/, values/, xml/, mipmap-*/
 │   └── src/com/liinz/keuangan/
@@ -61,7 +61,7 @@ sceatt/
 ├── tests-ui/                 test-ui.js (Playwright), shot.js, README.md
 ├── tests-java/               WidgetTeksTest.java
 ├── docs/                     spec, ADR, architecture, design, plan, audit, catatan rilis → docs/README.md
-└── dist/                     keuangan-1.0-1.apk (+ .sha256); rilis/ = APK rilis + SHA256SUMS
+└── dist/                     keuangan-1.1-2.apk (+ .sha256); rilis/ = APK rilis + SHA256SUMS
 ```
 
 ## Cara build
@@ -75,7 +75,7 @@ Prasyarat (user-space, tanpa sudo): JDK 17, Android SDK build-tools 34.0.0 + `pl
 bash -lc scripts/build.sh        # env.sh di-source ulang di dalam skrip
 ```
 
-Alurnya: `cargo ndk -t arm64-v8a` → `aapt2 compile/link` → `javac` → `d8` → gabung ZIP → `zipalign` → `apksigner`. Keluaran: `dist/keuangan-1.0-1.apk` + `.sha256`.
+Alurnya: `cargo ndk -t arm64-v8a` → `aapt2 compile/link` → `javac` → `d8` → gabung ZIP → `zipalign` → `apksigner`. Keluaran: `dist/keuangan-1.1-2.apk` + `.sha256`.
 
 - **Keystore tidak ada di repo.** `scripts/build.sh` membaca `$KEUANGAN_KEYSTORE_DIR/keuangan.jks` + `keuangan.pass` (default `~/.android-keystore/`, alias `KEUANGAN_KEY_ALIAS` default `keuangan`). Tanpa keystore, build **gagal** — tidak pernah menghasilkan APK tak bertanda tangan diam-diam. Update hanya bisa menimpa app lama kalau keystore-nya sama.
 - **Gerbang APK:** `bash -lc scripts/audit.sh` — memeriksa tanda tangan, izin (tepat 1: `INTERNET`), badging, isi APK, widget, dan kecocokan aset UI dengan sumber.
@@ -105,7 +105,7 @@ Cakupan uji UI, jumlah assert, dan cara menemukan modul Playwright ada di [`test
 - [`docs/adr.md`](docs/adr.md) — 7 keputusan arsitektur beserta alasannya.
 - [`docs/design.md`](docs/design.md) — arah visual Doctor Doom, token warna, komponen, checklist audit.
 - [`docs/plan.md`](docs/plan.md) — rencana milestone M0–M7 dan rilis.
-- [`docs/catatan-rilis.md`](docs/catatan-rilis.md) — catatan rilis v1.0 + riwayat perubahan.
+- [`docs/catatan-rilis.md`](docs/catatan-rilis.md) — catatan rilis v1.1 + riwayat perubahan.
 - [`docs/README.md`](docs/README.md) — indeks seluruh dokumen (`audit-m6.md`, riset, mockup, ikon).
 
 ## Keamanan & data
@@ -117,4 +117,4 @@ Cakupan uji UI, jumlah assert, dan cara menemukan modul Playwright ada di [`test
 
 ## Status & lisensi
 
-Proyek **pribadi** milik pemilik repo; kode tersimpan publik di GitHub `LIinz27/sceatt` sebagai arsip, bukan untuk distribusi massal. Tidak ada file `LICENSE` — hak cipta dipegang pemilik repo; bukan lisensi terbuka. APK tidak lewat Play Store (ADR-001): dipasang manual (sideload), pembaruan = APK baru dengan `versionCode` naik. APK rilis terakhir yang tersimpan: `dist/rilis/keuangan-1.0-1.apk` (2.495.801 byte, sha256 `729307421667e86ed5c0dcb8c19593e210e7a151f6a671b1a540dc8ca3fdc8a1`) + `dist/rilis/SHA256SUMS` — build 22 Des 2026, sudah memuat nama Sceatt. sha256 berubah tiap build ulang karena `apksigner` memakai waktu tanda tangan.
+Proyek **pribadi** milik pemilik repo; kode tersimpan publik di GitHub `LIinz27/sceatt` sebagai arsip, bukan untuk distribusi massal. Tidak ada file `LICENSE` — hak cipta dipegang pemilik repo; bukan lisensi terbuka. APK tidak lewat Play Store (ADR-001): dipasang manual (sideload), pembaruan = APK baru dengan `versionCode` naik. APK rilis terakhir: `dist/rilis/keuangan-1.1-2.apk` (2.499.897 byte, sha256 `3cf2d399f0c7817c197cb8bfba0986b9caf3161cde52dba1a280e489c5dec2fb`) + `dist/rilis/SHA256SUMS`, juga diterbitkan sebagai aset GitHub release `v1.1` (`keuangan-1.1-2.apk`) — build 23 Des 2026. sha256 berubah tiap build ulang karena `apksigner` memakai waktu tanda tangan.

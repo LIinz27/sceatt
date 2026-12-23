@@ -2019,7 +2019,7 @@ async function ujiPengaturan(browser) {
     ok('teks izin aktif', (await ambil(page, 'setIzinTxt')).teks.includes('membaca notifikasi'), (await ambil(page, 'setIzinTxt')).teks);
     ok('harga emas tampil', (await ambil(page, 'setHarga')).teks.includes('Rp2.293.800'), (await ambil(page, 'setHarga')).teks);
     ok('sumber harga', (await ambil(page, 'setHargaTime')).teks.includes('UBS Lifestyle'));
-    ok('versi app tampil', (await page.evaluate(() => document.body.textContent)).includes('Versi 1.0 (1)'));
+    ok('versi app tampil', (await page.evaluate(() => document.body.textContent)).includes('Versi 1.1 (2)'));
     await page.click('#btnSetIzin');
     sama('helper buka pengaturan dari Pengaturan', await page.evaluate(() => window.__bukaPengaturan), 1);
     ok('tanpa console.error', errors.length === 0, errors.join(' | '));

@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=/dev/null
 source "$ROOT/scripts/env.sh"
 
-APK="${1:-$ROOT/dist/keuangan-1.0-1.apk}"
+APK="${1:-$ROOT/dist/keuangan-1.1-2.apk}"
 ASSETS="$ROOT/android/assets"
 BATAS_BYTE=$((6 * 1024 * 1024))   # 6 MB
 KS="${KEUANGAN_KEYSTORE:-$HOME/.android-keystore/keuangan.jks}"
@@ -47,8 +47,8 @@ cek_badging() { # $1 label, $2 pola grep
   if grep -q "$2" <<<"$BADGING"; then ok "$1" "$(grep -m1 -o "$2" <<<"$BADGING")"; else bad "$1" "tidak ditemukan ($2)"; fi
 }
 cek_badging "package"        "package: name='com\.liinz\.keuangan'"
-cek_badging "versionCode"    "versionCode='1'"
-cek_badging "versionName"    "versionName='1\.0'"
+cek_badging "versionCode"    "versionCode='2'"
+cek_badging "versionName"    "versionName='1\.1'"
 cek_badging "sdkVersion"     "sdkVersion:'24'"
 cek_badging "targetSdk"      "targetSdkVersion:'34'"
 

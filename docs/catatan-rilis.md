@@ -2,13 +2,44 @@
 tags: [rilis, keuangan, android, rust]
 status: selesai
 created: 2026-12-20
-judul: "Catatan rilis v1.0 (1) — aplikasi Keuangan"
+judul: "Catatan rilis v1.1 (2) — aplikasi Keuangan"
 jenis: rilis
 project: keuangan
-tanggal: 2026-12-20
+tanggal: 2026-12-23
 ---
 
-# Catatan rilis Keuangan v1.0 (1)
+# Catatan rilis Sceatt v1.1 (2)
+
+**Versi:** 1.1 · **versionCode:** 2 · **Tanggal:** 2026-12-23
+**APK:** `dist/rilis/keuangan-1.1-2.apk` (= aset GitHub release `v1.1`)
+**Ukuran:** 2.499.897 byte (2,384 MB)
+**sha256:** `3cf2d399f0c7817c197cb8bfba0986b9caf3161cde52dba1a280e489c5dec2fb`
+**SHA256SUMS:** `dist/rilis/SHA256SUMS` (`sha256sum -c` → OK)
+
+## Apa yang baru sejak v1.0 (1)
+
+**Fitur**
+- **Laporan: pembanding bulan ini vs bulan lalu** — kartu "Vs bulan lalu" di `#/laporan`: selisih Rp + persen, panah ▲/▼/=, warna naik/turun; blok `#pembanding` di ekspor CSV laporan. Detail di bagian fitur di bawah.
+- **Widget Beranda 2×1** "Total aset" di layar utama (tanpa AndroidX; diperbarui saat app memanggil bridge, bukan berkala).
+- **Target tabungan** — kartu progres di Beranda + layar `#/target` (target nominal/tenggat, sumber progres simpanan atau setoran manual, perkiraan tanggal tercapai).
+- **Draft form otomatis** — isian form tidak hilang saat pindah aplikasi (draft 24 jam, strip "Draft dipulihkan" + tombol buang); rute terakhir dipulihkan saat reload.
+- **Beranda** — header "Keuangan" di appbar dihapus; tinggal ikon lonceng notifikasi + pengaturan.
+- Anggaran, utang & piutang, transaksi berulang, backup/restore lokal, ekspor CSV semua tabel.
+
+**Perbaikan**
+- Emas: modal 2 g Rp5.050.000 dihitung benar (nominal bertitik dibaca dari input emas, bukan form transaksi).
+- Layout 360 px & 412 px: tanpa overflow horizontal, target sentuh ≥44 px, kontras teks ≥4,5:1 (audit layout uji UI).
+
+**Keamanan & sideload**
+- Izin APK tepat satu: `INTERNET` (hanya harga emas, HTTPS); data hanya di HP (`allowBackup=false`), tanpa akun/server/sync/telemetri; keystore + password tidak ada di repo.
+- Dipasang manual (sideload): aktifkan "Install unknown apps" untuk File Manager/browser; kalau Play Protect memperingatkan, pilih tetap lanjut.
+- Update menimpa app lama hanya bila keystore sama; beda keystore → harus uninstall dulu (data hilang → ekspor CSV dulu).
+
+**Syarat:** Android 7.0+ (API 24), HP 64-bit `arm64-v8a` (32-bit tidak didukung).
+
+**Uji:** `cargo test` 111 lulus / 0 gagal; uji UI headless 1048 lulus / 0 gagal; `scripts/audit.sh` LULUS (versionCode 2, versionName 1.1, apksigner Verifies v2+v3).
+
+## Riwayat: catatan rilis v1.0 (1) — 2026-12-20
 
 **Versi:** 1.0 · **versionCode:** 1 · **Tanggal:** 2026-12-20
 **APK:** `dist/rilis/keuangan-1.0-1.apk`
@@ -24,7 +55,7 @@ tanggal: 2026-12-20
 - Rust `rust/src/laporan.rs`: struct `Pembanding { bulan, pemasukan, pengeluaran, saldo }` + field `Laporan.sebelum` (`bulan` = `geser_bulan(&bulan, -1)`); bulan lalu tanpa transaksi → angka 0 (bukan null). `export_csv` menambah blok `#pembanding` (header `bulan,pemasukan,pengeluaran,saldo` + satu baris) setelah `#laporan_bulanan`; blok `#kategori`/`#tren` tetap.
 - UI `#/laporan`: kartu "Vs bulan lalu (Nov 2026)" di bawah ringkasan — baris Pemasukan & Pengeluaran, masing-masing bulan ini, bulan lalu, selisih Rp bertanda +/−, panah ▲/▼/=, persen selisih 1 desimal (dasar 0 → "—"), dan catatan "Bulan lalu belum ada data" bila bulan lalu keduanya 0. Selisih & persen dihitung di UI (`persenSelisih`, `barisBanding`), Rust hanya kirim angka mentah. Warna pakai token `.up` (cloak) / `.down` (danger) / `--muted`: pemasukan naik hijau, turun merah; pengeluaran naik merah, turun hijau.
 - Uji: `cargo test` 111 lulus / 0 gagal (102 core + 9 backup), termasuk 4 test pembanding baru (isi, bulan lalu kosong, Januari → Desember tahun lalu, bulan lalu tanpa pemasukan) + test CSV diperbarui untuk blok `#pembanding`. Uji UI headless 1048 lulus / 0 gagal (28 assert baru: teks selisih/persen, panah, kelas warna, 360 px tanpa overflow; negatif: panah dibalik → 6 assert gagal).
-- APK: 2.499.897 byte (2,384 MB), sha256 `865ed2e45a9ff890bf2424abb3c0bdfa4b7eb137970b820d1a283024e82f4570`; `scripts/audit.sh` LULUS. Belum di-commit (menunggu verifikasi direktur).
+- APK: 2.499.897 byte (2,384 MB), sha256 `865ed2e45a9ff890bf2424abb3c0bdfa4b7eb137970b820d1a283024e82f4570`; `scripts/audit.sh` LULUS. Termasuk dalam rilis v1.1 di atas.
 
 ## Fitur: Widget Beranda di layar utama (2026-12-22)
 
@@ -76,13 +107,13 @@ Dulu: ketik di form → pindah ke aplikasi lain → Android boleh mematikan pros
 
 ## Cara pasang (sideload)
 
-1. Salin `keuangan-1.0-1.apk` ke HP (USB/MTP, atau unduh langsung ke HP) lalu ketuk file-nya.
+1. Salin `keuangan-1.1-2.apk` ke HP (USB/MTP, atau unduh langsung ke HP) lalu ketuk file-nya.
 2. Saat pertama kali, Android minta izin **"Install unknown apps"** untuk app sumber (File Manager / browser):
    - Android 8+: Pengaturan → Aplikasi → (app yang membuka APK) → **Install unknown apps** → aktifkan.
    - Android 7: Pengaturan → Keamanan → **Unknown sources** → aktifkan.
 3. Ketuk **Install**. Kalau muncul peringatan Play Protect, pilih tetap lanjut.
-4. Buka app **Keuangan**.
-5. Untuk fitur notifikasi otomatis: buka tab **Notifikasi** → tombol ke Pengaturan HP → **Akses notifikasi** → aktifkan untuk **Keuangan** → kembali ke app.
+4. Buka app **Sceatt**.
+5. Untuk fitur notifikasi otomatis: buka tab **Notifikasi** → tombol ke Pengaturan HP → **Akses notifikasi** → aktifkan untuk **Sceatt** → kembali ke app.
 
 **Syarat:** Android 7.0 (API 24) ke atas, HP 64-bit (`arm64-v8a`). HP 32-bit (`armeabi-v7a`) tidak didukung.
 **Update:** APK baru bisa menimpa app lama hanya bila keystore sama (keystore tidak berubah). Beda keystore → harus uninstall dulu (data hilang → ekspor CSV dulu!).

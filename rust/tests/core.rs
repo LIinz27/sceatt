@@ -1963,6 +1963,62 @@ fn laporan_batas_bulan_wita_tepat_di_tanggal_transaksi() {
 }
 
 #[test]
+fn laporan_pembanding_isi_bulan_lalu() {
+    let conn = db_test();
+    transaksi::simpan(&conn, &trx("masuk", 800_000, 1, "2026-11-10", "Gaji")).unwrap();
+    transaksi::simpan(&conn, &trx("keluar", 600_000, 1, "2026-11-20", "Makan")).unwrap();
+    transaksi::simpan(&conn, &trx("masuk", 1_000_000, 1, "2026-12-01", "Gaji")).unwrap();
+    transaksi::simpan(&conn, &trx("keluar", 750_000, 1, "2026-12-05", "Makan")).unwrap();
+
+    let l = laporan::hitung(&conn, "2026-12").unwrap();
+    assert_eq!(
+        (l.sebelum.bulan.as_str(), l.sebelum.pemasukan, l.sebelum.pengeluaran, l.sebelum.saldo),
+        ("2026-11", 800_000, 600_000, 200_000)
+    );
+    assert_eq!((l.pemasukan, l.pengeluaran), (1_000_000, 750_000));
+}
+
+#[test]
+fn laporan_pembanding_bulan_lalu_kosong_nol() {
+    let conn = db_test();
+    transaksi::simpan(&conn, &trx("masuk", 500_000, 1, "2026-12-01", "Gaji")).unwrap();
+    let l = laporan::hitung(&conn, "2026-12").unwrap();
+    assert_eq!(
+        (l.sebelum.bulan.as_str(), l.sebelum.pemasukan, l.sebelum.pengeluaran, l.sebelum.saldo),
+        ("2026-11", 0, 0, 0),
+        "tanpa transaksi bulan lalu → 0, bukan null"
+    );
+}
+
+#[test]
+fn laporan_pembanding_januari_ke_desember_tahun_lalu() {
+    let conn = db_test();
+    transaksi::simpan(&conn, &trx("masuk", 300_000, 1, "2026-12-15", "Bonus")).unwrap();
+    transaksi::simpan(&conn, &trx("keluar", 120_000, 1, "2026-12-16", "Makan")).unwrap();
+    transaksi::simpan(&conn, &trx("masuk", 50_000, 1, "2027-01-03", "Gaji")).unwrap();
+
+    let jan = laporan::hitung(&conn, "2027-01").unwrap();
+    assert_eq!(
+        (jan.sebelum.bulan.as_str(), jan.sebelum.pemasukan, jan.sebelum.pengeluaran, jan.sebelum.saldo),
+        ("2026-12", 300_000, 120_000, 180_000)
+    );
+    assert_eq!((jan.pemasukan, jan.pengeluaran), (50_000, 0));
+}
+
+#[test]
+fn laporan_pembanding_bulan_lalu_tanpa_pemasukan() {
+    let conn = db_test();
+    transaksi::simpan(&conn, &trx("keluar", 90_000, 1, "2026-11-04", "Makan")).unwrap();
+    transaksi::simpan(&conn, &trx("masuk", 200_000, 1, "2026-12-01", "Gaji")).unwrap();
+    let l = laporan::hitung(&conn, "2026-12").unwrap();
+    assert_eq!(
+        (l.sebelum.pemasukan, l.sebelum.pengeluaran, l.sebelum.saldo),
+        (0, 90_000, -90_000),
+        "pemasukan 0 bulan lalu, saldo negatif"
+    );
+}
+
+#[test]
 fn laporan_geser_bulan_lintas_tahun() {
     assert_eq!(laporan::geser_bulan("2026-01", -1), "2025-12");
     assert_eq!(laporan::geser_bulan("2026-12", 1), "2027-01");
@@ -1996,13 +2052,16 @@ fn laporan_csv_blok_dan_quote_rfc4180() {
     assert_eq!(baris[1], "bulan,pemasukan,pengeluaran,saldo,persen_keluar");
     // 30.000×100/500.000 = 6%.
     assert_eq!(baris[2], "2026-12,500000,30000,470000,6");
-    assert_eq!(baris[3], "#kategori");
-    assert_eq!(baris[4], "kategori,jumlah,n,persen");
-    assert_eq!(baris[5], "\"Makan, Minum\",30000,1,6", "koma di kategori di-quote");
-    assert_eq!(baris[6], "#tren");
-    assert_eq!(baris[7], "bulan,pemasukan,pengeluaran");
-    assert_eq!(baris[8], "2026-07,0,0");
-    assert_eq!(baris[13], "2026-12,500000,30000");
+    assert_eq!(baris[3], "#pembanding");
+    assert_eq!(baris[4], "bulan,pemasukan,pengeluaran,saldo");
+    assert_eq!(baris[5], "2026-11,0,0,0", "bulan lalu tanpa transaksi → 0");
+    assert_eq!(baris[6], "#kategori");
+    assert_eq!(baris[7], "kategori,jumlah,n,persen");
+    assert_eq!(baris[8], "\"Makan, Minum\",30000,1,6", "koma di kategori di-quote");
+    assert_eq!(baris[9], "#tren");
+    assert_eq!(baris[10], "bulan,pemasukan,pengeluaran");
+    assert_eq!(baris[11], "2026-07,0,0");
+    assert_eq!(baris[16], "2026-12,500000,30000");
 
     // Path relatif ditolak, file tidak dibuat.
     assert!(is_invalid_input(laporan::export_csv(&conn, "2026-12", "relatif.csv").map(|_| ())));

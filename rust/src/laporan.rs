@@ -41,6 +41,18 @@ pub struct TrenBulan {
     pub pengeluaran: i64,
 }
 
+/// Angka bulan sebelum `bulan` (pembanding di layar Laporan). Tanpa transaksi
+/// di bulan itu → semua angka 0 (bukan null). Selisih & persen dihitung di UI.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Pembanding {
+    /// Bulan sebelum `bulan` (YYYY-MM), lewat `geser_bulan(bulan, -1)`.
+    pub bulan: String,
+    pub pemasukan: i64,
+    pub pengeluaran: i64,
+    /// pemasukan − pengeluaran (boleh negatif).
+    pub saldo: i64,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Laporan {
     pub bulan: String,
@@ -48,6 +60,8 @@ pub struct Laporan {
     pub pengeluaran: i64,
     /// pemasukan − pengeluaran (boleh negatif).
     pub saldo: i64,
+    /// Angka bulan sebelumnya untuk pembanding (0 bila tidak ada transaksi).
+    pub sebelum: Pembanding,
     /// pengeluaran × 100 / pemasukan (ke bawah); NULL bila pemasukan 0.
     pub persen_keluar: Option<i64>,
     /// Pengeluaran per kategori, jumlah terbesar dulu.
@@ -132,9 +146,18 @@ pub fn hitung(conn: &Connection, bulan: &str) -> Result<Laporan> {
         })
         .collect();
 
+    let bulan_lalu = geser_bulan(&bulan, -1);
+    let (pemasukan_lalu, pengeluaran_lalu) = crate::transaksi::total_bulan(conn, &bulan_lalu)?;
+
     Ok(Laporan {
         persen_keluar: persen(pengeluaran, pemasukan),
         saldo: pemasukan - pengeluaran,
+        sebelum: Pembanding {
+            bulan: bulan_lalu,
+            pemasukan: pemasukan_lalu,
+            pengeluaran: pengeluaran_lalu,
+            saldo: pemasukan_lalu - pengeluaran_lalu,
+        },
         bulan,
         pemasukan,
         pengeluaran,
@@ -148,7 +171,7 @@ fn io(e: std::io::Error) -> Error {
 }
 
 /// Tulis CSV laporan bulan `bulan` ke `dest` (path absolut).
-/// Blok: `#laporan_bulanan`, `#kategori`, `#tren`.
+/// Blok: `#laporan_bulanan`, `#pembanding`, `#kategori`, `#tren`.
 pub fn export_csv(conn: &Connection, bulan: &str, dest: &str) -> Result<HasilLaporanCsv> {
     if !Path::new(dest).is_absolute() {
         return Err(Error::invalid("Path tujuan ekspor harus absolut"));
@@ -167,6 +190,18 @@ pub fn export_csv(conn: &Connection, bulan: &str, dest: &str) -> Result<HasilLap
         l.pengeluaran,
         l.saldo,
         l.persen_keluar.map(|p| p.to_string()).unwrap_or_default()
+    )
+    .map_err(io)?;
+
+    writeln!(w, "#pembanding").map_err(io)?;
+    writeln!(w, "bulan,pemasukan,pengeluaran,saldo").map_err(io)?;
+    writeln!(
+        w,
+        "{},{},{},{}",
+        sel(&l.sebelum.bulan),
+        l.sebelum.pemasukan,
+        l.sebelum.pengeluaran,
+        l.sebelum.saldo
     )
     .map_err(io)?;
 

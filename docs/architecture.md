@@ -57,7 +57,7 @@ Dependency: `rusqlite` (feature `bundled` — SQLite ikut dikompilasi), `serde` 
 | `utang.rs` | utang/piutang per pihak | `list(conn)`, `simpan(conn, input)`, `hapus(conn, id)`, `lunasi(conn, id, lunas, tanggal) -> Utang` (idempoten), `list_tampil(conn, hari) -> [UtangTampil]` (+ `hari_ke_jatuh_tempo`, `status_jatuh_tempo`), `ringkas(conn, hari) -> RingkasanUtang` (piutang/utang belum lunas, saldo, dekat jatuh tempo) |
 | `anggaran.rs` | batas bulanan per kategori | `list(conn)`, `simpan(conn, input)`, `hapus(conn, id)`, `status(conn, bulan) -> [StatusAnggaran]` (terpakai/persen/sisa, ambang peringatan 80%) |
 | `target.rs` | target tabungan (progres otomatis) | `list(conn)`, `ambil(conn, id)`, `simpan(conn, input)`, `hapus(conn, id)`, `list_setoran(conn, target_id)`, `simpan_setoran(conn, target_id, nominal, tanggal)`, `hapus_setoran(conn, id)`, `tampil(conn, t, hari) -> TargetTampil` (progres di-cap, persen 1 desimal, perkiraan tanggal), `list_tampil(conn, hari)` |
-| `laporan.rs` | laporan bulanan | `hitung(conn, bulan) -> Laporan` (per kategori + total masuk/keluar + saldo + persen + tren 6 bulan), `geser_bulan(bulan, delta)`, `export_csv(conn, bulan, dest) -> HasilLaporanCsv` (blok `#laporan_bulanan`, `#kategori`, `#tren`) |
+| `laporan.rs` | laporan bulanan | `hitung(conn, bulan) -> Laporan` (per kategori + total masuk/keluar + saldo + persen + pembanding bulan sebelumnya `sebelum` + tren 6 bulan), `geser_bulan(bulan, delta)`, `export_csv(conn, bulan, dest) -> HasilLaporanCsv` (blok `#laporan_bulanan`, `#pembanding`, `#kategori`, `#tren`) |
 | `csv.rs` | ekspor | `export_csv(conn, dest) -> JumlahBaris` (UTF-8, blok per tabel, RFC 4180) |
 | `error.rs` | error terstruktur | `Error { code, message }` → amplop JSON |
 

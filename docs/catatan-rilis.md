@@ -18,6 +18,14 @@ tanggal: 2026-12-20
 
 > Catatan: angka di atas diukur ulang 2026-12-20 12:15 pada APK final di VM103 (build setelah perbaikan emas: modal benar, edit/hapus, harga per pecahan). APK kandidat yang diaudit M6 (`109cf8db…`, 2.597.650 byte) digantikan build yang sama setelah strip `.so` (kartu t_e17d5015). Gerbang audit dijalankan ulang pada APK final dan LULUS.
 
+## Fitur: Laporan — pembanding bulan ini vs bulan lalu (2026-12-23)
+
+- Permintaan Sir: di layar Laporan, pemasukan & pengeluaran bulan terpilih dibanding bulan sebelumnya (naik/turun).
+- Rust `rust/src/laporan.rs`: struct `Pembanding { bulan, pemasukan, pengeluaran, saldo }` + field `Laporan.sebelum` (`bulan` = `geser_bulan(&bulan, -1)`); bulan lalu tanpa transaksi → angka 0 (bukan null). `export_csv` menambah blok `#pembanding` (header `bulan,pemasukan,pengeluaran,saldo` + satu baris) setelah `#laporan_bulanan`; blok `#kategori`/`#tren` tetap.
+- UI `#/laporan`: kartu "Vs bulan lalu (Nov 2026)" di bawah ringkasan — baris Pemasukan & Pengeluaran, masing-masing bulan ini, bulan lalu, selisih Rp bertanda +/−, panah ▲/▼/=, persen selisih 1 desimal (dasar 0 → "—"), dan catatan "Bulan lalu belum ada data" bila bulan lalu keduanya 0. Selisih & persen dihitung di UI (`persenSelisih`, `barisBanding`), Rust hanya kirim angka mentah. Warna pakai token `.up` (cloak) / `.down` (danger) / `--muted`: pemasukan naik hijau, turun merah; pengeluaran naik merah, turun hijau.
+- Uji: `cargo test` 111 lulus / 0 gagal (102 core + 9 backup), termasuk 4 test pembanding baru (isi, bulan lalu kosong, Januari → Desember tahun lalu, bulan lalu tanpa pemasukan) + test CSV diperbarui untuk blok `#pembanding`. Uji UI headless 1048 lulus / 0 gagal (28 assert baru: teks selisih/persen, panah, kelas warna, 360 px tanpa overflow; negatif: panah dibalik → 6 assert gagal).
+- APK: 2.499.897 byte (2,384 MB), sha256 `865ed2e45a9ff890bf2424abb3c0bdfa4b7eb137970b820d1a283024e82f4570`; `scripts/audit.sh` LULUS. Belum di-commit (menunggu verifikasi direktur).
+
 ## Fitur: Widget Beranda di layar utama (2026-12-22)
 
 - Widget 2×1 (`WidgetProvider extends AppWidgetProvider`, tanpa AndroidX): total aset besar + baris kecil `Dompet … · Emas … · Simpanan …`, latar pelat besi (surface + garis border, radius 2dp). Ketuk → buka app.

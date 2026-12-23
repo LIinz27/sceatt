@@ -865,7 +865,14 @@ const MOCK_M3C = (sk) => {
         const akhir = tren[tren.length - 1];
         akhir.pemasukan = masuk;
         akhir.pengeluaran = keluar;
-        return balas({ bulan: p.bulan, pemasukan: masuk, pengeluaran: keluar, saldo: masuk - keluar, persen_keluar: persen(keluar), kategori: kat, tren: tren });
+        const pd = new Date(Date.UTC(parseInt(p.bulan.slice(0, 4), 10), parseInt(p.bulan.slice(5, 7), 10) - 2, 1));
+        const bulanLalu = pd.getUTCFullYear() + '-' + ('0' + (pd.getUTCMonth() + 1)).slice(-2);
+        const se = sk.laporanSebelum || {};
+        const seMasuk = se.pemasukan || 0;
+        const seKeluar = se.pengeluaran || 0;
+        return balas({ bulan: p.bulan, pemasukan: masuk, pengeluaran: keluar, saldo: masuk - keluar,
+          sebelum: { bulan: bulanLalu, pemasukan: seMasuk, pengeluaran: seKeluar, saldo: seMasuk - seKeluar },
+          persen_keluar: persen(keluar), kategori: kat, tren: tren });
       }
       if (method === 'laporanCsv') {
         if (sk.laporanCsvError) return gagal('IO_ERROR', sk.laporanCsvError);
@@ -3474,6 +3481,94 @@ async function ujiLaporan(browser) {
     sama('persen meta kosong', (await ambil(page, 'lapPersenMeta')).teks, 'Pengeluaran dari pemasukan: — (pemasukan 0)');
     ok('state kosong tampil', (await ambil(page, 'lapKatKosong')).tampil);
     sama('meta kategori 0', (await ambil(page, 'lapKatMeta')).teks, '0 kategori');
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Laporan: pembanding vs bulan lalu — naik (pemasukan hijau, pengeluaran merah) ==');
+  {
+    const { page, errors } = await halamanM3c(browser, Object.assign({}, sk, { laporanSebelum: { pemasukan: 800000, pengeluaran: 600000 } }));
+    await bukaRute(page, '#/laporan');
+    sama('judul pembanding', (await ambil(page, 'lapBandingJudul')).teks, 'Vs bulan lalu (November 2026)');
+    const item = await page.evaluate(() => [...document.querySelectorAll('#lapBandingList .banding__item')].map((b) => {
+      const d = b.querySelector('.banding__delta');
+      return {
+        kat: b.querySelector('.banding__kat').textContent,
+        delta: d.textContent,
+        cls: d.className,
+        arah: d.getAttribute('data-arah'),
+        meta: b.querySelector('.card__meta').textContent,
+      };
+    }));
+    sama('2 baris pembanding', item.length, 2);
+    sama('pemasukan naik: panah + selisih + persen', item[0].delta, '▲ +Rp200.000 · +25,0%');
+    sama('pemasukan naik: kelas hijau', [item[0].cls, item[0].arah], ['banding__delta up', 'naik']);
+    sama('pemasukan: bulan ini & bulan lalu', item[0].meta, 'Bulan ini Rp1.000.000 · bulan lalu Rp800.000');
+    sama('pengeluaran naik: panah + selisih + persen', item[1].delta, '▲ +Rp150.000 · +25,0%');
+    sama('pengeluaran naik: kelas merah (bahaya)', [item[1].kat, item[1].cls, item[1].arah], ['Pengeluaran', 'banding__delta down', 'naik']);
+    sama('pengeluaran: bulan ini & bulan lalu', item[1].meta, 'Bulan ini Rp750.000 · bulan lalu Rp600.000');
+    ok('catatan bulan lalu sembunyi', !(await ambil(page, 'lapBandingKosong')).tampil);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Laporan: pembanding — turun (pemasukan merah, pengeluaran hijau) ==');
+  {
+    const { page, errors } = await halamanM3c(browser, Object.assign({}, sk, { laporanSebelum: { pemasukan: 1250000, pengeluaran: 1000000 } }));
+    await bukaRute(page, '#/laporan');
+    const item = await page.evaluate(() => [...document.querySelectorAll('#lapBandingList .banding__item')].map((b) => {
+      const d = b.querySelector('.banding__delta');
+      return { delta: d.textContent, cls: d.className, arah: d.getAttribute('data-arah') };
+    }));
+    sama('pemasukan turun: teks + persen negatif', item[0].delta, '▼ −Rp250.000 · −20,0%');
+    sama('pemasukan turun: kelas merah', [item[0].cls, item[0].arah], ['banding__delta down', 'turun']);
+    sama('pengeluaran turun: teks + persen negatif', item[1].delta, '▼ −Rp250.000 · −25,0%');
+    sama('pengeluaran turun: kelas hijau', [item[1].cls, item[1].arah], ['banding__delta up', 'turun']);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Laporan: pembanding — bulan lalu kosong (dasar 0 → persen \"—\") ==');
+  {
+    const { page, errors } = await halamanM3c(browser, sk);
+    await bukaRute(page, '#/laporan');
+    ok('catatan "bulan lalu belum ada data" tampil', (await ambil(page, 'lapBandingKosong')).tampil);
+    sama('teks catatan', (await ambil(page, 'lapBandingKosong')).teks, 'Bulan lalu belum ada data');
+    const item = await page.evaluate(() => [...document.querySelectorAll('#lapBandingList .banding__delta')].map((d) => d.textContent));
+    sama('persen tanpa dasar → —', item, ['▲ +Rp1.000.000 · —', '▲ +Rp750.000 · —']);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+  {
+    const { page, errors } = await halamanM3c(browser, { laporanMasuk: 0, laporanKat: [] });
+    await bukaRute(page, '#/laporan');
+    ok('catatan kosong tetap tampil', (await ambil(page, 'lapBandingKosong')).tampil);
+    const item = await page.evaluate(() => [...document.querySelectorAll('#lapBandingList .banding__item')].map((b) => {
+      const d = b.querySelector('.banding__delta');
+      return { delta: d.textContent, cls: d.className, arah: d.getAttribute('data-arah') };
+    }));
+    sama('dua-duanya 0: tanda = + Netral', item.map((x) => [x.delta, x.cls, x.arah]), [
+      ['= Rp0 · —', 'banding__delta banding__delta--rata', 'sama'],
+      ['= Rp0 · —', 'banding__delta banding__delta--rata', 'sama'],
+    ]);
+    ok('tanpa console.error', errors.length === 0, errors.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n== Laporan: pembanding panjang di 360 px tanpa overflow ==');
+  {
+    const { page, errors } = await halamanM3c(browser, {
+      laporanMasuk: 987654321,
+      laporanKat: [{ kategori: 'Makan', jumlah: 999999999, n: 12 }],
+      laporanSebelum: { pemasukan: 123456789, pengeluaran: 888888888 },
+    });
+    await bukaRute(page, '#/laporan');
+    const item = await page.evaluate(() => [...document.querySelectorAll('#lapBandingList .banding__delta')].map((d) => d.textContent));
+    sama('selisih + persen angka besar', item, ['▲ +Rp864.197.532 · +700,0%', '▲ +Rp111.111.111 · +12,5%']);
+    const cek = await page.evaluate(CEK_HALAMAN);
+    ok('overflow horizontal 0', cek.overflow.length === 0, cek.overflow.join('; '));
+    ok('kontras teks ≥4,5', cek.kontras.length === 0, cek.kontras.join('; '));
+    ok('font dari skala', cek.font.every((f) => ['15px', '18px', '22px', '27px'].includes(f)), cek.font.join(','));
     ok('tanpa console.error', errors.length === 0, errors.join(' | '));
     await page.close();
   }

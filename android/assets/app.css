@@ -264,3 +264,10 @@ a{color:var(--primary)}
 .tren__bar{width:8px;min-height:2px;border-radius:var(--r-1) var(--r-1) 0 0;background:var(--cloak)}
 .tren__bar--keluar{background:var(--danger)}
 .tren__label{font-size:var(--fs-sm);line-height:var(--lh-tight);color:var(--muted);white-space:nowrap}
+/* laporan: pembanding bulan ini vs bulan lalu (selisih + persen) */
+.banding{display:flex;flex-direction:column;gap:var(--sp-3)}
+.banding__item{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.banding__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-2);min-width:0}
+.banding__kat{font-size:var(--fs-md);line-height:var(--lh-tight);font-weight:var(--fw-bold)}
+.banding__delta{min-width:0;font-size:var(--fs-sm);line-height:var(--lh-normal);font-weight:var(--fw-bold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.banding__delta--rata{color:var(--muted)}

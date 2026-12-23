@@ -2802,6 +2802,45 @@
     });
   }
 
+  // Selisih + persen pembanding dihitung di UI dari angka mentah Rust
+  // (satu tempat; Rust hanya kirim angka bulan ini & bulan lalu).
+  function persenSelisih(delta, dasar) {
+    if (!(dasar > 0)) return '—';
+    var v = delta * 100 / dasar;
+    var s = Math.abs(v).toFixed(1).replace('.', ',') + '%';
+    if (v > 0) return '+' + s;
+    if (v < 0) return '−' + s;
+    return s;
+  }
+
+  function barisBanding(kat, kini, lalu, naikBaik) {
+    var delta = kini - lalu;
+    var item = el('div', 'banding__item');
+    var head = el('div', 'banding__head');
+    head.appendChild(el('span', 'banding__kat', kat));
+    var panah = delta > 0 ? '▲' : (delta < 0 ? '▼' : '=');
+    var kelas = 'banding__delta' + (delta === 0
+      ? ' banding__delta--rata'
+      : ((delta > 0) === naikBaik ? ' up' : ' down'));
+    var d = el('span', kelas, panah + ' ' + rpTanda(delta) + ' · ' + persenSelisih(delta, lalu));
+    d.setAttribute('data-arah', delta > 0 ? 'naik' : (delta < 0 ? 'turun' : 'sama'));
+    head.appendChild(d);
+    item.appendChild(head);
+    item.appendChild(el('p', 'card__meta', 'Bulan ini ' + rp(kini) + ' · bulan lalu ' + rp(lalu)));
+    return item;
+  }
+
+  function renderBanding(d) {
+    var s = d.sebelum;
+    if (!s) s = { bulan: geserBulanJs(d.bulan, -1), pemasukan: 0, pengeluaran: 0, saldo: 0 };
+    $('lapBandingJudul').textContent = 'Vs bulan lalu (' + namaBulan(s.bulan) + ')';
+    var list = $('lapBandingList');
+    kosongkan(list);
+    list.appendChild(barisBanding('Pemasukan', d.pemasukan, s.pemasukan, true));
+    list.appendChild(barisBanding('Pengeluaran', d.pengeluaran, s.pengeluaran, false));
+    tampil($('lapBandingKosong'), s.pemasukan === 0 && s.pengeluaran === 0);
+  }
+
   function renderLaporan(d) {
     $('lapBulan').textContent = namaBulan(d.bulan);
     $('lapMasuk').textContent = '+' + rp(d.pemasukan);
@@ -2812,6 +2851,7 @@
       ? 'Pengeluaran dari pemasukan: — (pemasukan 0)'
       : 'Pengeluaran ' + d.persen_keluar + '% dari pemasukan';
 
+    renderBanding(d);
     renderTren(d.tren || []);
 
     var list = $('lapKatList');

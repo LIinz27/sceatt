@@ -28,7 +28,7 @@ Mockup v2 (`docs/mockup/`, 18 Des 2026) — acuan visual yang disetujui. Belum a
 - **Notifikasi otomatis** — `NotificationListenerService` membaca notifikasi mutasi dari package whitelist (`com.bcadigital.blu`, `com.jago.digitalBanking`, `com.gojek.gopay`) → usulan transaksi; selalu dikonfirmasi **Catat / Abaikan**; dedupe 10 menit; pasangan keluar+masuk bernominal sama dalam 10 menit direkonsiliasi sebagai transfer antar dompet.
 - **Auto-kategori** — aturan pola teks notifikasi → kategori (prioritas tertinggi menang).
 - **Anggaran** — batas per kategori per bulan (atau berlaku tiap bulan), status terpakai/sisa, peringatan saat mendekati/melewati batas.
-- **Laporan bulanan** — pemasukan/pengeluaran/saldo, pengeluaran per kategori, tren 6 bulan, ekspor CSV laporan.
+- **Laporan bulanan** — pemasukan/pengeluaran/saldo, pembanding vs bulan lalu (selisih Rp + persen, naik/turun), pengeluaran per kategori, tren 6 bulan, ekspor CSV laporan.
 - **Transaksi berulang** — template jadwal bulanan/mingguan/tahunan; kartu "Tagihan mendatang"; dicatat hanya setelah konfirmasi.
 - **Utang & piutang** — arah, nominal, jatuh tempo, lunas/batal lunas; ringkasan neto.
 - **Target tabungan** — target nominal + tenggat, progres dari simpanan atau setoran manual, perkiraan tanggal tercapai.
